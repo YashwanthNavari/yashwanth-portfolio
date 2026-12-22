@@ -26,6 +26,8 @@
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link rel="stylesheet" href="css/premium-effects.css">
     <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/skills-aurora.css">
+    <link rel="stylesheet" href="css/flip-cards.css">
     <script src="js/theme.js"></script>
 
     <script id="tailwind-config">
@@ -178,686 +180,557 @@
         .tech-chip:hover {
             transform: translateY(-3px) scale(1.04);
         }
+        .exp-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.375rem 0.85rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(203, 213, 225, 0.78);
+            color: #1e293b;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            transition: transform 200ms ease, border-color 200ms ease, background-color 200ms ease, color 200ms ease;
+        }
+        .exp-pill:hover {
+            transform: translateY(-2px);
+            border-color: rgba(37, 99, 235, 0.45);
+            background: rgba(239, 246, 255, 0.95);
+            color: #1d4ed8;
+        }
+        .dark .exp-pill {
+            background: rgba(30, 41, 59, 0.78);
+            border-color: rgba(71, 85, 105, 0.7);
+            color: #e2e8f0;
+        }
+        .dark .exp-pill:hover {
+            border-color: rgba(56, 189, 248, 0.5);
+            color: #93c5fd;
+        }
+        .exp-cred-card {
+            transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1), border-color 300ms ease, box-shadow 300ms ease;
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .exp-cred-card:hover {
+                transform: perspective(900px) rotateX(1.5deg) rotateY(-1.5deg) translateY(-4px);
+            }
+        }
+        .exp-reveal {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 560ms cubic-bezier(0.22, 1, 0.36, 1), transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .exp-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .exp-reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+            .exp-cred-card:hover {
+                transform: none;
+            }
+        }
     </style>
     <script src="js/nav.js"></script>
 </head>
 
-<body class="bg-background-light dark:bg-background-dark font-body text-slate-900 dark:text-slate-100 antialiased selection:bg-primary/20 selection:text-primary min-h-screen relative tech-grid-bg overflow-x-hidden">
+<body class="skills-aurora-bg font-body text-slate-900 dark:text-slate-100 antialiased selection:bg-primary/20 selection:text-primary min-h-screen relative overflow-x-hidden">
 
-    <!-- Ambient Mesh Orbs -->
-    <div class="bg-mesh-glow">
-        <div class="mesh-circle-1"></div>
-        <div class="mesh-circle-2"></div>
-        <div class="mesh-circle-3"></div>
-    </div>
+    <main class="relative z-10 flex flex-col w-full">
 
-    <div class="layout-container relative z-10 flex h-full grow flex-col">
-        <div class="flex flex-1 justify-center pt-6 sm:pt-10 pb-20 px-4 md:px-8 lg:px-16">
-            <div class="layout-content-container flex flex-col max-w-[1100px] flex-1 gap-10">
+        <!-- HERO & STATISTICS -->
+        <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-8 flex flex-col gap-8">
+            <!-- Breadcrumb -->
+            <nav class="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400" aria-label="Breadcrumb">
+                <a href="index.html" class="hover:text-blue-600 transition-colors flex items-center gap-1.5">
+                    <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    <span>Home</span>
+                </a>
+                <svg class="size-3 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                <span class="text-blue-600 dark:text-blue-400 font-bold">Professional Experience</span>
+            </nav>
 
-                <!-- Breadcrumb -->
-                <nav class="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400" aria-label="Breadcrumb">
-                    <a href="index.html" class="hover:text-primary transition-colors flex items-center gap-1">
-                        <span class="material-symbols-outlined text-[14px]">home</span> Home
-                    </a>
-                    <span class="material-symbols-outlined text-[10px]">chevron_right</span>
-                    <span class="text-primary font-bold">Professional Experience</span>
-                </nav>
-
-                <!-- Page Header: Professional Experience -->
-                <div class="page-title-header flex flex-col gap-4">
-                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-2 border-b border-slate-200/80 dark:border-slate-800/80">
-                        <div class="flex flex-col gap-3 max-w-3xl">
-                            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-500/10 via-emerald-500/10 to-purple-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 text-xs font-black uppercase tracking-widest w-fit shadow-sm">
-                                <span class="material-symbols-outlined text-sm text-emerald-500">work_history</span> Real-World Industry Experience &amp; Internships
-                            </div>
-                            <h1 class="text-3xl sm:text-5xl font-black leading-tight tracking-tight font-display text-slate-900 dark:text-white">
-                                PROFESSIONAL <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 dark:from-blue-400 dark:via-indigo-400 dark:to-cyan-400">EXPERIENCE</span>
-                            </h1>
-                            <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg font-normal leading-relaxed">
-                                Turning academic knowledge into real-world AI, Machine Learning, and Generative AI solutions.
-                            </p>
-                        </div>
-
-                        <!-- Interactive Filter Tabs -->
-                        <div class="flex flex-wrap gap-2 p-1.5 rounded-2xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 backdrop-blur-xl shadow-sm self-start lg:self-end" id="exp-filter-bar">
-                            <button onclick="filterExperience('all', this)" class="exp-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-primary text-white shadow-md shadow-blue-500/20">
-                                All (4)
-                            </button>
-                            <button onclick="filterExperience('internship', this)" class="exp-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
-                                💼 Internships (2)
-                            </button>
-                            <button onclick="filterExperience('patent', this)" class="exp-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
-                                📜 Patent &amp; IP
-                            </button>
-                            <button onclick="filterExperience('ai', this)" class="exp-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
-                                🧠 Applied AI
-                            </button>
-                        </div>
-                    </div>
+            <!-- Page Header -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-slate-200/70 dark:border-slate-800/80">
+                <div class="flex flex-col gap-3 max-w-3xl">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-600/10 border border-blue-500/25 text-blue-700 dark:text-blue-300 text-[11px] font-black uppercase tracking-widest w-fit" data-shuffle-text>
+                        Real-World Industry Experience &amp; Internships
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.06] tracking-tight font-display text-[#0F172A] dark:text-white">
+                        <span class="masked-heading"><span class="masked-heading-inner">Professional <span class="bg-gradient-to-r from-blue-600 via-sky-500 to-cyan-500 bg-clip-text text-transparent">Experience</span></span></span>
+                    </h1>
+                    <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg font-normal leading-relaxed">
+                        Turning academic knowledge into real-world AI, Machine Learning, and Generative AI solutions.
+                    </p>
                 </div>
 
-                <!-- ══════════════════════════════════════════════════════ -->
-                <!-- IMPACT SECTION: ANIMATED STATISTICS                   -->
-                <!-- ══════════════════════════════════════════════════════ -->
-                <section class="grid grid-cols-2 lg:grid-cols-4 gap-4" aria-label="Key Career Metrics">
-                    <!-- Stat 1 -->
-                    <div class="p-6 rounded-3xl bg-white/90 dark:bg-[#131e36]/80 border border-slate-200/80 dark:border-slate-700/80 backdrop-blur-xl shadow-sm hover:-translate-y-1 transition-transform group">
-                        <div class="flex items-center justify-between text-blue-500 mb-2">
-                            <span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">hourglass_top</span>
-                            <span class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">Duration</span>
-                        </div>
-                        <div class="text-3xl sm:text-4xl font-black font-display text-slate-900 dark:text-white flex items-baseline gap-1">
-                            <span class="counter" data-target="3">0</span><span class="text-blue-500 text-2xl">+</span>
-                            <span class="text-base font-semibold text-slate-500 dark:text-slate-400 ml-1">Months</span>
-                        </div>
-                        <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Industry Experience</p>
-                    </div>
-
-                    <!-- Stat 2 -->
-                    <div class="p-6 rounded-3xl bg-white/90 dark:bg-[#131e36]/80 border border-slate-200/80 dark:border-slate-700/80 backdrop-blur-xl shadow-sm hover:-translate-y-1 transition-transform group">
-                        <div class="flex items-center justify-between text-emerald-500 mb-2">
-                            <span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">neurology</span>
-                            <span class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">Portfolio</span>
-                        </div>
-                        <div class="text-3xl sm:text-4xl font-black font-display text-slate-900 dark:text-white flex items-baseline gap-1">
-                            <span class="counter" data-target="5">0</span><span class="text-emerald-500 text-2xl">+</span>
-                            <span class="text-base font-semibold text-slate-500 dark:text-slate-400 ml-1">Projects</span>
-                        </div>
-                        <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">AI &amp; Gen AI Systems Built</p>
-                    </div>
-
-                    <!-- Stat 3 -->
-                    <div class="p-6 rounded-3xl bg-white/90 dark:bg-[#131e36]/80 border border-slate-200/80 dark:border-slate-700/80 backdrop-blur-xl shadow-sm hover:-translate-y-1 transition-transform group">
-                        <div class="flex items-center justify-between text-purple-500 mb-2">
-                            <span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">auto_awesome</span>
-                            <span class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500">Specialization</span>
-                        </div>
-                        <div class="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white">
-                            Gen AI &amp; LLM
-                        </div>
-                        <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Deep Learning &amp; Models</p>
-                    </div>
-
-                    <!-- Stat 4 -->
-                    <div class="p-6 rounded-3xl bg-white/90 dark:bg-[#131e36]/80 border border-amber-500/30 dark:border-amber-500/30 backdrop-blur-xl shadow-sm hover:-translate-y-1 transition-transform group">
-                        <div class="flex items-center justify-between text-amber-500 mb-2">
-                            <span class="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">workspace_premium</span>
-                            <span class="text-[10px] font-black uppercase tracking-widest text-amber-500">Patent IP</span>
-                        </div>
-                        <div class="text-3xl sm:text-4xl font-black font-display text-amber-500 flex items-baseline gap-1">
-                            <span class="counter" data-target="1">0</span>
-                            <span class="text-base font-semibold text-slate-500 dark:text-slate-400 ml-1">Granted</span>
-                        </div>
-                        <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Govt. of India Issued</p>
-                    </div>
-                </section>
-
-                <!-- ══════════════════════════════════════════════════════ -->
-                <!-- ANIMATED TIMELINE CONTAINER                           -->
-                <!-- ══════════════════════════════════════════════════════ -->
-                <div class="flex flex-col gap-12 mt-4 relative">
-                    
-                    <!-- Timeline Year Indicator -->
-                    <div class="flex items-center gap-4 ml-2 sm:ml-4">
-                        <div class="flex items-center justify-center px-4 py-1.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-display font-black text-sm shadow-md">
-                            2026
-                        </div>
-                        <div class="h-0.5 flex-1 bg-gradient-to-r from-slate-400/40 via-blue-500/40 to-transparent"></div>
-                    </div>
-
-                    <!-- Timeline Vertical Stem -->
-                    <div class="relative border-l-2 border-slate-300 dark:border-slate-800 ml-5 sm:ml-7 space-y-16 before:absolute before:inset-0 before:-left-[1px] before:w-[2px] before:bg-gradient-to-b before:from-emerald-500 before:via-blue-500 before:to-indigo-500">
-
-                        <!-- ══════════════════════════════════════════════════════ -->
-                        <!-- FEATURED CARD: INNOVEXIS GEN AI INTERNSHIP (COMPLETED)   -->
-                        <!-- ══════════════════════════════════════════════════════ -->
-                        <div class="exp-card relative pl-6 sm:pl-10 group" data-category="internship completed ai">
-                            
-                            <!-- Timeline Completed Emerald Beacon -->
-                            <div class="absolute -left-[11px] top-8 size-5 rounded-full bg-emerald-500 ring-4 ring-white dark:ring-[#0b1120] z-20 flex items-center justify-center text-white shadow-md shadow-emerald-500/50">
-                                <span class="material-symbols-outlined text-[13px] font-black">check</span>
-                            </div>
-
-                            <!-- Mega Featured Glassmorphism Card -->
-                            <div class="glass-featured-card rounded-3xl p-6 sm:p-10 transition-all duration-500 hover:shadow-2xl overflow-hidden backdrop-blur-2xl">
-                                
-                                <!-- Card Header Row -->
-                                <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-8 border-b border-slate-200/80 dark:border-slate-700/60">
-                                    
-                                    <!-- Company Logo + Role Title -->
-                                    <div class="flex items-start gap-5">
-                                        
-                                        <!-- Innovexis Company Logo with Zoom Hover -->
-                                        <div class="relative size-16 sm:size-20 rounded-2xl bg-gradient-to-tr from-blue-700 via-indigo-600 to-cyan-500 p-0.5 shadow-xl shadow-blue-500/20 shrink-0 group-hover:scale-105 transition-transform duration-500">
-                                            <div class="w-full h-full rounded-[14px] bg-slate-900 flex flex-col items-center justify-center text-white overflow-hidden relative">
-                                                <!-- Circuit / Tech Visual inside logo -->
-                                                <div class="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-emerald-500/20"></div>
-                                                <span class="font-display font-black text-2xl sm:text-3xl tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-white to-emerald-400">IX</span>
-                                                <span class="text-[8px] font-mono uppercase tracking-widest text-cyan-300 font-bold -mt-1">INNOVEXIS</span>
-                                            </div>
-                                        </div>
-
-                                        <div class="flex flex-col gap-1.5">
-                                            <!-- Completed & Verified Badge -->
-                                            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-black uppercase tracking-wider w-fit">
-                                                <span class="material-symbols-outlined text-sm text-emerald-500">verified</span>
-                                                <span>COMPLETED &amp; VERIFIED INTERNSHIP</span>
-                                            </div>
-
-                                            <h2 class="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white leading-tight">
-                                                Data Science with Gen AI Intern
-                                            </h2>
-
-                                            <div class="flex flex-wrap items-center gap-y-1 gap-x-3 text-sm text-slate-600 dark:text-slate-300 font-semibold">
-                                                <span class="text-primary font-bold flex items-center gap-1">
-                                                    <span class="material-symbols-outlined text-base">domain</span> Innovexis Pvt. Ltd.
-                                                </span>
-                                                <span class="text-slate-400">•</span>
-                                                <span class="flex items-center gap-1 text-slate-500 dark:text-slate-400 font-medium">
-                                                    <span class="material-symbols-outlined text-base text-rose-500">location_on</span> Remote
-                                                </span>
-                                                <span class="text-slate-400">•</span>
-                                                <span class="flex items-center gap-1 text-slate-500 dark:text-slate-400 font-medium">
-                                                    <span class="material-symbols-outlined text-base text-amber-500">calendar_month</span> 01-Jul-2026 – 01-Oct-2026
-                                                </span>
-                                                <span class="text-slate-400">•</span>
-                                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold text-xs flex items-center gap-1">
-                                                    <span>🏆</span> 3 Months Completed
-                                                </span>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Quick Summary Pill & Registration -->
-                                    <div class="lg:self-center shrink-0 flex flex-col items-start lg:items-end gap-1.5">
-                                        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-300 shadow-sm">
-                                            <span class="material-symbols-outlined text-sm text-cyan-500">psychology</span>
-                                            AI &amp; Generative Solutions
-                                        </span>
-                                        <span class="text-[10px] font-mono text-slate-400">
-                                            CIN: U78300MH2024PTC426350
-                                        </span>
-                                    </div>
-                                </div>
-
-                                <!-- Executive Role Narrative -->
-                                <div class="my-6">
-                                    <p class="text-slate-700 dark:text-slate-200 text-base sm:text-lg leading-relaxed font-normal">
-                                        Successfully completed an intensive 3-month production internship at <strong>Innovexis Pvt. Ltd.</strong> (backed by IntelliHire Staffing Solution Pvt. Ltd.). Spearheaded end-to-end data pipelines, predictive machine learning models, statistical analyses, and Generative AI application workflows. Collaborated with cross-functional engineering teams using Python, Pandas, NumPy, Scikit-learn, and SQL. Awarded both an official <strong>Certificate of Internship</strong> and a distinguished <strong>Letter of Recommendation (LOR)</strong> from Founder / CEO Arushi Mittal commending technical expertise, problem-solving mindset, and dedication.
-                                    </p>
-                                </div>
-
-                                <!-- ══════════════════════════════════════════════════════ -->
-                                <!-- RESPONSIBILITIES / AREAS OF WORK (6 INTERACTIVE CARDS) -->
-                                <!-- ══════════════════════════════════════════════════════ -->
-                                <div class="my-8">
-                                    <div class="flex items-center gap-2 mb-4">
-                                        <span class="material-symbols-outlined text-amber-500 text-lg">bolt</span>
-                                        <h3 class="text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
-                                            Key Responsibilities &amp; Core Areas of Work
-                                        </h3>
-                                    </div>
-
-                                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                                        
-                                        <!-- Area 1: Generative AI -->
-                                        <div class="area-card p-4 sm:p-5 rounded-2xl bg-white/60 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-800 hover:border-blue-500/50 hover:bg-blue-500/[0.03] dark:hover:bg-blue-500/[0.06] transition-all duration-300 flex flex-col gap-2 group/area">
-                                            <div class="flex items-center gap-3">
-                                                <div class="area-icon size-9 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-lg">
-                                                    🤖
-                                                </div>
-                                                <h4 class="font-bold text-sm text-slate-900 dark:text-white">Generative AI</h4>
-                                            </div>
-                                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                                                Developing generative AI applications and innovative prompt architectures.
-                                            </p>
-                                        </div>
-
-                                        <!-- Area 2: Machine Learning -->
-                                        <div class="area-card p-4 sm:p-5 rounded-2xl bg-white/60 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-800 hover:border-emerald-500/50 hover:bg-emerald-500/[0.03] dark:hover:bg-emerald-500/[0.06] transition-all duration-300 flex flex-col gap-2 group/area">
-                                            <div class="flex items-center gap-3">
-                                                <div class="area-icon size-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-lg">
-                                                    🧠
-                                                </div>
-                                                <h4 class="font-bold text-sm text-slate-900 dark:text-white">Machine Learning</h4>
-                                            </div>
-                                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                                                Developing machine learning &amp; deep learning predictive models and algorithms.
-                                            </p>
-                                        </div>
-
-                                        <!-- Area 3: LLM Applications -->
-                                        <div class="area-card p-4 sm:p-5 rounded-2xl bg-white/60 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-800 hover:border-purple-500/50 hover:bg-purple-500/[0.03] dark:hover:bg-purple-500/[0.06] transition-all duration-300 flex flex-col gap-2 group/area">
-                                            <div class="flex items-center gap-3">
-                                                <div class="area-icon size-9 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold text-lg">
-                                                    ⚡
-                                                </div>
-                                                <h4 class="font-bold text-sm text-slate-900 dark:text-white">LLM Applications</h4>
-                                            </div>
-                                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                                                Implementing LLM-based autonomous systems and intelligent workflow automation.
-                                            </p>
-                                        </div>
-
-                                        <!-- Area 4: Data Science Workflows -->
-                                        <div class="area-card p-4 sm:p-5 rounded-2xl bg-white/60 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-800 hover:border-amber-500/50 hover:bg-amber-500/[0.03] dark:hover:bg-amber-500/[0.06] transition-all duration-300 flex flex-col gap-2 group/area">
-                                            <div class="flex items-center gap-3">
-                                                <div class="area-icon size-9 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold text-lg">
-                                                    📊
-                                                </div>
-                                                <h4 class="font-bold text-sm text-slate-900 dark:text-white">Data Science Workflows</h4>
-                                            </div>
-                                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                                                Building and optimizing end-to-end data processing pipelines and feature engineering.
-                                            </p>
-                                        </div>
-
-                                        <!-- Area 5: Data Analysis & Evaluation -->
-                                        <div class="area-card p-4 sm:p-5 rounded-2xl bg-white/60 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-800 hover:border-cyan-500/50 hover:bg-cyan-500/[0.03] dark:hover:bg-cyan-500/[0.06] transition-all duration-300 flex flex-col gap-2 group/area">
-                                            <div class="flex items-center gap-3">
-                                                <div class="area-icon size-9 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center font-bold text-lg">
-                                                    🔍
-                                                </div>
-                                                <h4 class="font-bold text-sm text-slate-900 dark:text-white">Data Analysis &amp; Evaluation</h4>
-                                            </div>
-                                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                                                Conducting data preprocessing, rigorous model evaluation, and performance benchmarking.
-                                            </p>
-                                        </div>
-
-                                        <!-- Area 6: Real-World AI Development -->
-                                        <div class="area-card p-4 sm:p-5 rounded-2xl bg-white/60 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-800 hover:border-rose-500/50 hover:bg-rose-500/[0.03] dark:hover:bg-rose-500/[0.06] transition-all duration-300 flex flex-col gap-2 group/area">
-                                            <div class="flex items-center gap-3">
-                                                <div class="area-icon size-9 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center font-bold text-lg">
-                                                    🚀
-                                                </div>
-                                                <h4 class="font-bold text-sm text-slate-900 dark:text-white">AI Development &amp; Team</h4>
-                                            </div>
-                                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                                                Collaborating with engineers to build intelligent solutions in professional environments.
-                                            </p>
-                                        </div>
-
-                                    </div>
-                                </div>
-
-                                <!-- ══════════════════════════════════════════════════════ -->
-                                <!-- TECH STACK CHIPS SECTION                              -->
-                                <!-- ══════════════════════════════════════════════════════ -->
-                                <div class="pt-6 border-t border-slate-200/80 dark:border-slate-700/60 flex flex-col gap-3">
-                                    <div class="flex items-center gap-2">
-                                        <span class="material-symbols-outlined text-primary text-base">construction</span>
-                                        <span class="text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
-                                            Technologies &amp; Core Stack
-                                        </span>
-                                    </div>
-
-                                    <div class="flex flex-wrap gap-2.5">
-                                        <span class="tech-chip px-3.5 py-1.5 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 text-xs font-extrabold flex items-center gap-1.5 shadow-sm">
-                                            <span>🐍</span> Python
-                                        </span>
-                                        <span class="tech-chip px-3.5 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-xs font-extrabold flex items-center gap-1.5 shadow-sm">
-                                            <span>🧠</span> Machine Learning
-                                        </span>
-                                        <span class="tech-chip px-3.5 py-1.5 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 text-xs font-extrabold flex items-center gap-1.5 shadow-sm">
-                                            <span>🔮</span> Deep Learning
-                                        </span>
-                                        <span class="tech-chip px-3.5 py-1.5 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20 text-xs font-extrabold flex items-center gap-1.5 shadow-sm">
-                                            <span>🤖</span> Generative AI
-                                        </span>
-                                        <span class="tech-chip px-3.5 py-1.5 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 text-xs font-extrabold flex items-center gap-1.5 shadow-sm">
-                                            <span>⚡</span> LLMs
-                                        </span>
-                                        <span class="tech-chip px-3.5 py-1.5 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 text-xs font-extrabold flex items-center gap-1.5 shadow-sm">
-                                            <span>📊</span> Data Science
-                                        </span>
-                                        <span class="tech-chip px-3.5 py-1.5 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 text-xs font-extrabold flex items-center gap-1.5 shadow-sm">
-                                            <span>📈</span> Data Analysis
-                                        </span>
-                                    </div>
-                                </div>
-
-                                <!-- ══════════════════════════════════════════════════════ -->
-                                <!-- ATTACHED CREDENTIALS: CERTIFICATE & LOR SHOWCASE        -->
-                                <!-- ══════════════════════════════════════════════════════ -->
-                                <div class="pt-8 mt-6 border-t border-slate-200/80 dark:border-slate-700/60 flex flex-col gap-5">
-                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                                        <div class="flex items-center gap-2">
-                                            <span class="material-symbols-outlined text-emerald-500 text-xl">verified_user</span>
-                                            <h3 class="text-sm font-black uppercase tracking-wider text-slate-900 dark:text-white font-display">
-                                                Official Internship Credentials &amp; Recommendation
-                                            </h3>
-                                        </div>
-                                        <span class="text-xs font-mono text-slate-500 dark:text-slate-400">
-                                            Backed by IntelliHire Staffing Solution Pvt. Ltd.
-                                        </span>
-                                    </div>
-
-                                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                                        
-                                        <!-- CARD 1: CERTIFICATE OF INTERNSHIP -->
-                                        <div class="rounded-2xl p-5 sm:p-6 border border-emerald-500/30 bg-gradient-to-br from-emerald-50/50 via-white to-slate-50/60 dark:from-slate-900/90 dark:via-[#0c1829] dark:to-slate-900/90 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col justify-between group/cert">
-                                            <div class="flex flex-col gap-4">
-                                                <div class="flex items-center justify-between">
-                                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-[11px] font-black uppercase tracking-wider">
-                                                        <span class="material-symbols-outlined text-sm">verified</span> Verified Certificate
-                                                    </span>
-                                                    <span class="text-[11px] font-mono text-slate-400">
-                                                        Date: 02.10.2026
-                                                    </span>
-                                                </div>
-
-                                                <!-- Preview Thumbnail Frame -->
-                                                <div class="relative aspect-[16/11] rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-950 shadow-md group-hover/cert:border-emerald-500/50 transition-all cursor-pointer" onclick="openDocPreview('images/certs/innovexis_internship_certificate.png', 'Innovexis Pvt. Ltd. - Certificate of Internship')">
-                                                    <img src="images/certs/innovexis_internship_certificate.png" alt="Navari Yashwanth Reddy - Innovexis Certificate of Internship" class="w-full h-full object-contain p-1 group-hover/cert:scale-[1.03] transition-transform duration-500" />
-                                                    <div class="absolute inset-0 bg-slate-950/60 opacity-0 group-hover/cert:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white text-xs font-bold backdrop-blur-[2px]">
-                                                        <span class="material-symbols-outlined text-lg">zoom_in</span> Click to Enlarge Preview
-                                                    </div>
-                                                </div>
-
-                                                <div>
-                                                    <h4 class="text-base sm:text-lg font-black text-slate-900 dark:text-white leading-tight">
-                                                        Certificate of Internship
-                                                    </h4>
-                                                    <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
-                                                        Awarded to <strong>Navari Yashwanth Reddy</strong> for successfully finishing the 03-month Data Science with Gen AI Internship at <strong>Innovexis Pvt. Ltd.</strong>
-                                                    </p>
-                                                    <div class="mt-2.5 pt-2.5 border-t border-slate-200/60 dark:border-slate-800 flex flex-wrap items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-mono gap-2">
-                                                        <span>Signatory: <b>Arushi Mittal</b> (Founder / CEO)</span>
-                                                        <span>CIN: U78300MH2024PTC426350</span>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <!-- Action Buttons -->
-                                            <div class="flex flex-wrap items-center gap-2.5 pt-4 mt-4 border-t border-slate-200/60 dark:border-slate-800">
-                                                <a href="images/certs/innovexis_internship_certificate.pdf" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs shadow-md shadow-emerald-500/20 transition-all hover:scale-[1.02]">
-                                                    <span class="material-symbols-outlined text-base">visibility</span> View Certificate PDF
-                                                </a>
-                                                <a href="Navari_Yashwanth_Reddy_navariyashwanthreddy_f214a5_Certificate.pdf" download class="inline-flex items-center justify-center gap-1 px-3 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl font-bold text-xs transition-all border border-slate-200 dark:border-slate-700" title="Download Official Certificate PDF">
-                                                    <span class="material-symbols-outlined text-base">download</span>
-                                                </a>
-                                            </div>
-                                        </div>
-
-                                        <!-- CARD 2: LETTER OF RECOMMENDATION (LOR) -->
-                                        <div class="rounded-2xl p-5 sm:p-6 border border-blue-500/30 bg-gradient-to-br from-blue-50/50 via-white to-slate-50/60 dark:from-slate-900/90 dark:via-[#09152b] dark:to-slate-900/90 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col justify-between group/lor">
-                                            <div class="flex flex-col gap-4">
-                                                <div class="flex items-center justify-between">
-                                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/25 text-blue-600 dark:text-blue-400 text-[11px] font-black uppercase tracking-wider">
-                                                        <span class="material-symbols-outlined text-sm">recommend</span> Executive LOR
-                                                    </span>
-                                                    <span class="text-[11px] font-mono text-slate-400">
-                                                        Date: 2 October 2026
-                                                    </span>
-                                                </div>
-
-                                                <!-- Preview Thumbnail Frame -->
-                                                <div class="relative aspect-[16/11] rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-950 shadow-md group-hover/lor:border-blue-500/50 transition-all cursor-pointer" onclick="openDocPreview('images/certs/innovexis_internship_letter.png', 'Innovexis Leadership - Letter Of Recommendation')">
-                                                    <img src="images/certs/innovexis_internship_letter.png" alt="Navari Yashwanth Reddy - Innovexis Letter Of Recommendation" class="w-full h-full object-contain p-1 group-hover/lor:scale-[1.03] transition-transform duration-500" />
-                                                    <div class="absolute inset-0 bg-slate-950/60 opacity-0 group-hover/lor:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white text-xs font-bold backdrop-blur-[2px]">
-                                                        <span class="material-symbols-outlined text-lg">zoom_in</span> Click to Enlarge Preview
-                                                    </div>
-                                                </div>
-
-                                                <div>
-                                                    <h4 class="text-base sm:text-lg font-black text-slate-900 dark:text-white leading-tight">
-                                                        Letter Of Recommendation (LOR)
-                                                    </h4>
-                                                    
-                                                    <!-- Leadership Quote Blockquote -->
-                                                    <div class="p-3 my-2 rounded-xl bg-blue-50/80 dark:bg-slate-800/60 border-l-4 border-blue-500 text-xs italic text-slate-700 dark:text-slate-300 leading-relaxed">
-                                                        &ldquo;Demonstrated an excellent understanding of statistical analysis, machine learning algorithms, and data-driven decision-making... proactive, detail-oriented... highly recommend Navari for any role in Data Science.&rdquo;
-                                                    </div>
-
-                                                    <div class="pt-2 flex flex-wrap items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 font-mono gap-2">
-                                                        <span>Endorser: <b>Arushi Mittal</b> (Founder / CEO)</span>
-                                                        <span>Period: 01-Jul-2026 to 01-Oct-2026</span>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <!-- Action Buttons -->
-                                            <div class="flex flex-wrap items-center gap-2.5 pt-4 mt-4 border-t border-slate-200/60 dark:border-slate-800">
-                                                <a href="images/certs/innovexis_internship_letter.pdf" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-xs shadow-md shadow-blue-500/20 transition-all hover:scale-[1.02]">
-                                                    <span class="material-symbols-outlined text-base">description</span> View Official LOR PDF
-                                                </a>
-                                                <a href="Navari_Yashwanth_Reddy_navariyashwanthreddy_f214a5_letter.pdf" download class="inline-flex items-center justify-center gap-1 px-3 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl font-bold text-xs transition-all border border-slate-200 dark:border-slate-700" title="Download Official Letter PDF">
-                                                    <span class="material-symbols-outlined text-base">download</span>
-                                                </a>
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-
-                        <!-- ══════════════════════════════════════════════════════ -->
-                        <!-- EXPERIENCE ITEM 2: InAmigos Foundation Internship     -->
-                        <!-- ══════════════════════════════════════════════════════ -->
-                        <div class="exp-card relative pl-6 sm:pl-10 group" data-category="internship">
-                            <!-- Stepper Dot -->
-                            <div class="absolute -left-[9px] top-8 size-4 rounded-full bg-blue-600 ring-4 ring-white dark:ring-[#0b1120] z-10 transition-transform group-hover:scale-125"></div>
-
-                            <div class="p-6 sm:p-8 rounded-3xl bg-white/90 dark:bg-[#131e36]/80 border border-slate-200/80 dark:border-slate-700/80 backdrop-blur-xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col gap-6">
-                                
-                                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
-                                    <div class="flex items-center gap-4">
-                                        <div class="size-14 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-600 text-white flex items-center justify-center font-black text-xl shadow-md shadow-blue-500/20 shrink-0 font-display">
-                                            IAF
-                                        </div>
-                                        <div>
-                                            <h3 class="text-xl sm:text-2xl font-black font-display text-slate-900 dark:text-white leading-tight">
-                                                AI Web Development Intern
-                                            </h3>
-                                            <div class="flex flex-wrap items-center gap-2 mt-1">
-                                                <span class="text-sm font-bold text-blue-600 dark:text-blue-400">InAmigos Foundation (IAF)</span>
-                                                <span class="inline-block size-1.5 rounded-full bg-emerald-500"></span>
-                                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">Verified Internship</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="px-3.5 py-1.5 bg-blue-500/10 border border-blue-500/20 rounded-full text-blue-600 dark:text-blue-400 font-extrabold text-xs shrink-0">
-                                        📅 23/06/2026 – 06/07/2026
-                                    </div>
-                                </div>
-
-                                <p class="text-slate-600 dark:text-slate-300 text-base leading-relaxed">
-                                    Completed an intensive production internship at <strong>InAmigos Foundation (IAF)</strong> focusing on building modern, intelligent web applications. Architected responsive frontend components, optimized API data flows, and seamlessly embedded artificial intelligence models into full-stack web platforms.
-                                </p>
-
-                                <!-- Core Deliverables Matrix -->
-                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex flex-col gap-1">
-                                        <div class="flex items-center gap-1.5 text-blue-500 font-bold text-xs uppercase tracking-wider">
-                                            <span class="material-symbols-outlined text-sm">smart_toy</span> AI Integration
-                                        </div>
-                                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-snug">Embedded predictive algorithms and prompt workflows into web interfaces.</p>
-                                    </div>
-
-                                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex flex-col gap-1">
-                                        <div class="flex items-center gap-1.5 text-emerald-500 font-bold text-xs uppercase tracking-wider">
-                                            <span class="material-symbols-outlined text-sm">code_blocks</span> Frontend Stack
-                                        </div>
-                                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-snug">Built reactive UI components with modern React and JavaScript.</p>
-                                    </div>
-
-                                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex flex-col gap-1">
-                                        <div class="flex items-center gap-1.5 text-indigo-500 font-bold text-xs uppercase tracking-wider">
-                                            <span class="material-symbols-outlined text-sm">api</span> Backend &amp; APIs
-                                        </div>
-                                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-snug">Designed clean REST API endpoints for seamless data synchronization.</p>
-                                    </div>
-                                </div>
-
-                                <!-- Tech Stack Tags -->
-                                <div class="flex flex-wrap gap-2 pt-2">
-                                    <span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-bold flex items-center gap-1.5"><span>⚛️</span> React.js</span>
-                                    <span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-bold flex items-center gap-1.5"><span>⚡</span> JavaScript</span>
-                                    <span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-bold flex items-center gap-1.5"><span>🐍</span> Python</span>
-                                    <span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-bold flex items-center gap-1.5"><span>🤖</span> AI Models</span>
-                                    <span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-bold flex items-center gap-1.5"><span>🔌</span> REST APIs</span>
-                                </div>
-
-                                <!-- CERTIFICATE LIGHTBOX PREVIEW -->
-                                <div class="p-6 rounded-2xl border border-blue-500/30 bg-gradient-to-r from-blue-50/70 via-indigo-50/40 to-slate-50/70 dark:from-slate-900/80 dark:via-blue-950/40 dark:to-slate-900/80 shadow-lg mt-2">
-                                    <div class="flex flex-col md:flex-row items-center gap-6">
-                                        <div class="w-full md:w-5/12 aspect-[4/3] rounded-xl overflow-hidden border-2 border-white dark:border-slate-700 shadow-md relative group cursor-pointer" onclick="window.open('images/certs/inamigos_internship.png', '_blank')">
-                                            <img src="images/certs/inamigos_internship.png" alt="InAmigos Foundation Certificate of Internship" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                                            <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white gap-2 text-xs font-bold backdrop-blur-[2px]">
-                                                <span class="material-symbols-outlined text-lg">zoom_in</span> Click to Enlarge
-                                            </div>
-                                        </div>
-                                        <div class="w-full md:w-7/12 flex flex-col justify-center">
-                                            <div class="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-1">
-                                                <span class="material-symbols-outlined text-base">verified</span> CERTIFICATE OF INTERNSHIP
-                                            </div>
-                                            <h4 class="text-xl font-black text-slate-900 dark:text-white mb-2">InAmigos Foundation (IAF)</h4>
-                                            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-                                                Issued on <strong>18/07/2026</strong> by HR Head Shiwani.<br/>
-                                                <span class="font-mono text-[11px] text-slate-500">Regd No: U85300CT2020NPL010641 · CSR-1: CSR00083159</span>
-                                            </p>
-                                            <a href="images/certs/inamigos_internship.png" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 bg-primary hover:bg-blue-700 text-white rounded-xl font-bold text-xs shadow-md shadow-blue-500/20 transition-all w-fit hover:scale-105">
-                                                <span class="material-symbols-outlined text-base">visibility</span> View Certificate Document
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- ══════════════════════════════════════════════════════ -->
-                        <!-- EXPERIENCE ITEM 3: Govt of India IoT Design Patent    -->
-                        <!-- ══════════════════════════════════════════════════════ -->
-                        <div class="exp-card relative pl-6 sm:pl-10 group" data-category="patent">
-                            <!-- Stepper Dot -->
-                            <div class="absolute -left-[9px] top-8 size-4 rounded-full bg-amber-500 ring-4 ring-white dark:ring-[#0b1120] z-10 transition-transform group-hover:scale-125"></div>
-
-                            <div class="p-6 sm:p-8 rounded-3xl bg-white/90 dark:bg-[#131e36]/80 border border-amber-500/30 backdrop-blur-xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col gap-6">
-                                
-                                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-amber-500/20">
-                                    <div class="flex items-center gap-4">
-                                        <div class="size-14 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center font-black text-2xl shadow-md shadow-amber-500/20 shrink-0">
-                                            <span class="material-symbols-outlined text-3xl">workspace_premium</span>
-                                        </div>
-                                        <div>
-                                            <h3 class="text-xl sm:text-2xl font-black font-display text-slate-900 dark:text-white leading-tight">
-                                                IoT Hardware &amp; ML Developer
-                                            </h3>
-                                            <div class="flex flex-wrap items-center gap-2 mt-1">
-                                                <span class="text-sm font-bold text-amber-600 dark:text-amber-400">Independent Hardware Research</span>
-                                                <span class="inline-block size-1.5 rounded-full bg-amber-500"></span>
-                                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-300 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/30">Official Patent Granted</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="px-3.5 py-1.5 bg-amber-500/10 border border-amber-500/30 rounded-full text-amber-600 dark:text-amber-400 font-extrabold text-xs shrink-0">
-                                        📜 Patent Issued: Aug 19, 2025
-                                    </div>
-                                </div>
-
-                                <p class="text-slate-600 dark:text-slate-300 text-base leading-relaxed">
-                                    Researched, prototyped, and patented an <strong>IoT Connectivity Device Architecture</strong> officially granted by the <strong>Intellectual Property Office, Government of India</strong> (Design No. 470097-001). Engineered hardware communication protocols enabling low-latency telemetry and edge data validation.
-                                </p>
-
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                    <div class="p-4 sm:p-5 rounded-2xl bg-amber-500/5 border border-amber-500/20 flex items-start gap-2.5">
-                                        <span class="material-symbols-outlined text-amber-500 text-lg shrink-0 mt-0.5">verified_user</span>
-                                        <div>
-                                            <h4 class="text-xs font-black uppercase tracking-wider text-amber-700 dark:text-amber-400">Govt. of India Granted</h4>
-                                            <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Protected under Designs Act, 2000 as an original technological design innovation.</p>
-                                        </div>
-                                    </div>
-                                    <div class="p-4 sm:p-5 rounded-2xl bg-amber-500/5 border border-amber-500/20 flex items-start gap-2.5">
-                                        <span class="material-symbols-outlined text-amber-500 text-lg shrink-0 mt-0.5">router</span>
-                                        <div>
-                                            <h4 class="text-xs font-black uppercase tracking-wider text-amber-700 dark:text-amber-400">M2M Hardware Telemetry</h4>
-                                            <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Engineered sensor array hardware for resilient edge computing and low latency.</p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="flex items-center gap-3 pt-2">
-                                    <a href="images/certs/patent.jpg" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl font-bold text-xs shadow-md transition-all">
-                                        <span class="material-symbols-outlined text-base">workspace_premium</span> View Patent Certificate
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- ══════════════════════════════════════════════════════ -->
-                        <!-- EXPERIENCE ITEM 4: Applied AI Systems Developer       -->
-                        <!-- ══════════════════════════════════════════════════════ -->
-                        <div class="exp-card relative pl-6 sm:pl-10 group" data-category="ai internship">
-                            <!-- Stepper Dot -->
-                            <div class="absolute -left-[9px] top-8 size-4 rounded-full bg-indigo-600 ring-4 ring-white dark:ring-[#0b1120] z-10 transition-transform group-hover:scale-125"></div>
-
-                            <div class="p-6 sm:p-8 rounded-3xl bg-white/90 dark:bg-[#131e36]/80 border border-slate-200/80 dark:border-slate-700/80 backdrop-blur-xl shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col gap-6">
-                                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
-                                    <div class="flex items-center gap-4">
-                                        <div class="size-14 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white flex items-center justify-center font-black text-2xl shadow-md shadow-indigo-500/20 shrink-0">
-                                            <span class="material-symbols-outlined text-3xl">psychology</span>
-                                        </div>
-                                        <div>
-                                            <h3 class="text-xl sm:text-2xl font-black font-display text-slate-900 dark:text-white leading-tight">
-                                                Applied AI &amp; Data Science Systems
-                                            </h3>
-                                            <div class="flex flex-wrap items-center gap-2 mt-1">
-                                                <span class="text-sm font-bold text-indigo-600 dark:text-indigo-400">Applied AI &amp; Research Projects</span>
-                                                <span class="inline-block size-1.5 rounded-full bg-indigo-500"></span>
-                                                <span class="text-xs font-medium text-slate-500">Woxsen University</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="px-3.5 py-1.5 bg-indigo-500/10 border border-indigo-500/20 rounded-full text-indigo-600 dark:text-indigo-400 font-extrabold text-xs shrink-0">
-                                        2023 – Present
-                                    </div>
-                                </div>
-
-                                <p class="text-slate-600 dark:text-slate-300 text-base leading-relaxed">
-                                    Architected machine learning and predictive data pipelines. Developed <strong>StrokeGuard.ai</strong> (ML ensemble classification achieving 98% prediction accuracy), <strong>AgriSathi</strong> (AI intelligent crop &amp; fertilizer advisor), and Computer Vision anomaly detection models.
-                                </p>
-
-                                <div class="flex flex-wrap gap-2 pt-2">
-                                    <span class="px-3 py-1 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-lg text-xs font-bold">PyTorch</span>
-                                    <span class="px-3 py-1 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-lg text-xs font-bold">Scikit-Learn</span>
-                                    <span class="px-3 py-1 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-lg text-xs font-bold">Pandas &amp; NumPy</span>
-                                    <span class="px-3 py-1 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-lg text-xs font-bold">TensorFlow</span>
-                                    <span class="px-3 py-1 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-lg text-xs font-bold">Random Forest</span>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <!-- Bottom Call To Action Banner -->
-                    <div class="mt-8 flex flex-col sm:flex-row items-center justify-between p-8 rounded-3xl bg-gradient-to-r from-blue-900 via-indigo-950 to-slate-900 text-white shadow-2xl gap-6 border border-blue-500/20">
-                        <div class="flex items-center gap-4">
-                            <div class="size-14 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
-                                <span class="material-symbols-outlined text-3xl">rocket_launch</span>
-                            </div>
-                            <div>
-                                <h4 class="font-black font-display text-xl">Interested in Collaboration or Hiring?</h4>
-                                <p class="text-xs sm:text-sm text-slate-300 font-medium mt-0.5">Explore my verified production repositories, patent filings, or download my resume.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-3 shrink-0">
-                            <a href="projects.html" class="px-6 py-3 rounded-2xl bg-white text-slate-900 font-bold text-xs shadow-lg hover:bg-slate-100 hover:scale-105 transition-all">
-                                Explore Projects
-                            </a>
-                            <a href="resume.html" class="px-6 py-3 rounded-2xl bg-primary hover:bg-blue-600 text-white font-bold text-xs shadow-lg hover:scale-105 transition-all">
-                                View Resume
-                            </a>
-                        </div>
-                    </div>
-
+                <!-- Interactive Filter Tabs -->
+                <div class="aurora-stats-panel rounded-2xl p-1.5 flex flex-wrap gap-1.5 self-start lg:self-end" id="exp-filter-bar" role="group" aria-label="Filter experience items">
+                    <button type="button" onclick="filterExperience('all', this)" class="exp-tab-btn aurora-filter-btn active-filter px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
+                        All (4)
+                    </button>
+                    <button type="button" onclick="filterExperience('internship', this)" class="exp-tab-btn aurora-filter-btn px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
+                        Internships (2)
+                    </button>
+                    <button type="button" onclick="filterExperience('patent', this)" class="exp-tab-btn aurora-filter-btn px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
+                        Patent &amp; IP
+                    </button>
+                    <button type="button" onclick="filterExperience('ai', this)" class="exp-tab-btn aurora-filter-btn px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
+                        Applied AI
+                    </button>
                 </div>
             </div>
-        </div>
-    </div>
+
+            <!-- Statistics Panel -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5" aria-label="Key Career Metrics">
+                <div class="aurora-glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="size-10 rounded-xl bg-blue-600/10 text-blue-600 dark:text-blue-400 flex items-center justify-center border border-blue-500/20">
+                            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </span>
+                        <span class="text-[10px] font-black uppercase tracking-widest text-slate-400">Duration</span>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <div class="flex items-center gap-1" data-split-flap="03+" aria-label="3+ Months"></div>
+                        <span class="text-sm font-bold text-slate-500 dark:text-slate-400">Months</span>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">Industry Experience</p>
+                </div>
+
+                <div class="aurora-glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="size-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-500/20">
+                            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                        </span>
+                        <span class="text-[10px] font-black uppercase tracking-widest text-slate-400">Portfolio</span>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <div class="flex items-center gap-1" data-split-flap="05+" aria-label="5+ Projects"></div>
+                        <span class="text-sm font-bold text-slate-500 dark:text-slate-400">Projects</span>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">AI &amp; Gen AI Systems Built</p>
+                </div>
+
+                <div class="aurora-glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="size-10 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center border border-purple-500/20">
+                            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4Z"/><path d="M16 14v2a4 4 0 0 1-8 0v-2"/><path d="M12 14v8"/><path d="M8 22h8"/></svg>
+                        </span>
+                        <span class="text-[10px] font-black uppercase tracking-widest text-slate-400">Focus</span>
+                    </div>
+                    <div class="text-2xl sm:text-[26px] font-black font-display text-[#0F172A] dark:text-white leading-tight">
+                        Gen AI &amp; LLM
+                    </div>
+                    <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">Deep Learning &amp; Models</p>
+                </div>
+
+                <div class="credential-showcase-card is-patent rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="size-10 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center border border-amber-500/25">
+                            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                        </span>
+                        <span class="text-[10px] font-black uppercase tracking-widest text-amber-600 dark:text-amber-400">Patent IP</span>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <div class="flex items-center gap-1" data-split-flap="01" aria-label="1 Granted Patent"></div>
+                        <span class="text-sm font-bold text-amber-700 dark:text-amber-400">Granted</span>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">Govt. of India Issued</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FULL-WIDTH EDGE-TO-EDGE TEXT RIBBON -->
+        <section class="full-bleed-text-ribbon my-2" aria-label="Engineering experience competencies ribbon">
+            <svg class="ribbon-svg" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                    <linearGradient id="expRibbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#1D4ED8" />
+                        <stop offset="48%" stop-color="#4F46E5" />
+                        <stop offset="100%" stop-color="#7C3AED" />
+                    </linearGradient>
+                    <path id="expRibbonPath" d="M -220 90 Q 160 22, 540 90 T 1300 90 T 2060 90" />
+                </defs>
+                <use href="#expRibbonPath" fill="none" stroke="url(#expRibbonGrad)" stroke-width="58" stroke-linecap="round" />
+                <text class="ribbon-text" dy="8" text-anchor="start">
+                    <textPath id="exp-ribbon-textpath" href="#expRibbonPath" startOffset="0%" data-curved-text-loop>
+                        SOFTWARE ENGINEERING &#10022; ARTIFICIAL INTELLIGENCE &#10022; GENERATIVE AI &#10022; MACHINE LEARNING &#10022; INDUSTRY EXPERIENCE &#10022; INNOVATION &#10022; SOFTWARE ENGINEERING &#10022; ARTIFICIAL INTELLIGENCE &#10022; GENERATIVE AI &#10022;
+                    </textPath>
+                </text>
+            </svg>
+        </section>
+
+        <!-- TIMELINE SECTION -->
+        <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-10">
+            <!-- Timeline Year Indicator -->
+            <div class="flex items-center gap-4">
+                <span class="px-4 py-1.5 rounded-full bg-[#0F172A] dark:bg-white text-white dark:text-slate-900 font-display font-black text-sm shadow-sm">
+                    2026
+                </span>
+                <div class="h-0.5 flex-1 bg-gradient-to-r from-blue-600/40 via-indigo-500/30 to-transparent"></div>
+            </div>
+
+            <!-- Timeline Stem -->
+            <div class="relative border-l-2 border-blue-500/30 dark:border-slate-800 ml-3 sm:ml-5 space-y-12">
+
+                <!-- 1. FEATURED CENTERPIECE: INNOVEXIS GEN AI INTERNSHIP -->
+                <article class="exp-card exp-reveal relative pl-6 sm:pl-10" data-category="internship completed ai">
+                    <div class="absolute -left-[11px] top-8 size-5 rounded-full bg-emerald-500 ring-4 ring-white dark:ring-[#0b1120] z-20 flex items-center justify-center text-white shadow-md shadow-emerald-500/40">
+                        <svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+
+                    <div class="aurora-glass-card rounded-3xl p-6 sm:p-9 border border-blue-500/25 space-y-7">
+                        <!-- Top Header -->
+                        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-slate-200/70 dark:border-slate-800">
+                            <div class="flex items-start gap-4 sm:gap-5">
+                                <div class="size-16 sm:size-20 rounded-2xl bg-gradient-to-tr from-blue-700 via-indigo-600 to-cyan-500 p-0.5 shadow-lg shrink-0">
+                                    <div class="w-full h-full rounded-[14px] bg-slate-900 flex flex-col items-center justify-center text-white">
+                                        <span class="font-display font-black text-2xl sm:text-3xl tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-white to-emerald-400">IX</span>
+                                        <span class="text-[8px] font-mono uppercase tracking-widest text-cyan-300 font-bold -mt-1">INNOVEXIS</span>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-1.5">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-[11px] font-black uppercase tracking-wider w-fit">
+                                        Completed &amp; Verified Internship
+                                    </span>
+                                    <h2 class="text-2xl sm:text-3xl font-black font-display text-[#0F172A] dark:text-white leading-tight">
+                                        <span class="masked-heading"><span class="masked-heading-inner">Data Science with Gen AI Intern</span></span>
+                                    </h2>
+                                    <div class="flex flex-wrap items-center gap-y-1 gap-x-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-semibold">
+                                        <span class="text-blue-600 dark:text-blue-400 font-bold">Innovexis Pvt. Ltd.</span>
+                                        <span class="text-slate-400">·</span>
+                                        <span>Remote</span>
+                                        <span class="text-slate-400">·</span>
+                                        <span class="font-mono text-xs">01-Jul-2026 – 01-Oct-2026</span>
+                                        <span class="text-slate-400">·</span>
+                                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-bold text-xs">3 Months Completed</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="lg:self-center shrink-0 flex flex-col items-start lg:items-end gap-1.5">
+                                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-300">
+                                    AI &amp; Generative Solutions
+                                </span>
+                                <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">CIN: U78300MH2024PTC426350</span>
+                            </div>
+                        </div>
+
+                        <!-- Narrative -->
+                        <p class="text-slate-700 dark:text-slate-200 text-sm sm:text-base leading-relaxed">
+                            Successfully completed an intensive 3-month production internship at <strong>Innovexis Pvt. Ltd.</strong> (backed by IntelliHire Staffing Solution Pvt. Ltd.). Spearheaded end-to-end data pipelines, predictive machine learning models, statistical analyses, and Generative AI application workflows. Collaborated with cross-functional engineering teams using Python, Pandas, NumPy, Scikit-learn, and SQL. Awarded both an official <strong>Certificate of Internship</strong> and a distinguished <strong>Letter of Recommendation (LOR)</strong> from Founder / CEO Arushi Mittal commending technical expertise, problem-solving mindset, and dedication.
+                        </p>
+
+                        <!-- 6 Responsibilities -->
+                        <div class="space-y-4">
+                            <h3 class="text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                                <span class="masked-heading"><span class="masked-heading-inner">Key Responsibilities &amp; Core Areas of Work</span></span>
+                            </h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                                <div class="p-4 rounded-2xl bg-white/70 dark:bg-slate-900/55 border border-white/90 dark:border-slate-800 space-y-1.5">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="size-8 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg></span>
+                                        <h4 class="font-bold text-sm text-[#0F172A] dark:text-white">Generative AI</h4>
+                                    </div>
+                                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Developing generative AI applications and innovative prompt architectures.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-white/70 dark:bg-slate-900/55 border border-white/90 dark:border-slate-800 space-y-1.5">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="size-8 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4Z"/><path d="M16 14v2a4 4 0 0 1-8 0v-2"/></svg></span>
+                                        <h4 class="font-bold text-sm text-[#0F172A] dark:text-white">Machine Learning</h4>
+                                    </div>
+                                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Developing machine learning &amp; deep learning predictive models and algorithms.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-white/70 dark:bg-slate-900/55 border border-white/90 dark:border-slate-800 space-y-1.5">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="size-8 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+                                        <h4 class="font-bold text-sm text-[#0F172A] dark:text-white">LLM Applications</h4>
+                                    </div>
+                                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Implementing LLM-based autonomous systems and intelligent workflow automation.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-white/70 dark:bg-slate-900/55 border border-white/90 dark:border-slate-800 space-y-1.5">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="size-8 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+                                        <h4 class="font-bold text-sm text-[#0F172A] dark:text-white">Data Science Workflows</h4>
+                                    </div>
+                                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Building and optimizing end-to-end data processing pipelines and feature engineering.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-white/70 dark:bg-slate-900/55 border border-white/90 dark:border-slate-800 space-y-1.5">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="size-8 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+                                        <h4 class="font-bold text-sm text-[#0F172A] dark:text-white">Data Analysis &amp; Evaluation</h4>
+                                    </div>
+                                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Conducting data preprocessing, rigorous model evaluation, and performance benchmarking.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-white/70 dark:bg-slate-900/55 border border-white/90 dark:border-slate-800 space-y-1.5">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="size-8 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg></span>
+                                        <h4 class="font-bold text-sm text-[#0F172A] dark:text-white">AI Development &amp; Team</h4>
+                                    </div>
+                                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Collaborating with engineers to build intelligent solutions in professional environments.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Technology Stack -->
+                        <div class="pt-5 border-t border-slate-200/70 dark:border-slate-800 space-y-3">
+                            <span class="text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 block">Technologies &amp; Core Stack</span>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="exp-pill">Python</span>
+                                <span class="exp-pill">Machine Learning</span>
+                                <span class="exp-pill">Deep Learning</span>
+                                <span class="exp-pill">Generative AI</span>
+                                <span class="exp-pill">LLMs</span>
+                                <span class="exp-pill">Data Science</span>
+                                <span class="exp-pill">Data Analysis</span>
+                            </div>
+                        </div>
+
+                        <!-- Official Internship Credentials Showcase -->
+                        <div class="pt-6 border-t border-slate-200/70 dark:border-slate-800 space-y-5">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <h3 class="text-sm font-black uppercase tracking-wider text-[#0F172A] dark:text-white font-display">
+                                    <span class="masked-heading"><span class="masked-heading-inner">Official Internship Credentials &amp; Recommendation</span></span>
+                                </h3>
+                                <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Backed by IntelliHire Staffing Solution Pvt. Ltd.</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                <!-- Certificate of Internship -->
+                                <div class="credential-showcase-card exp-cred-card p-5 sm:p-6 flex flex-col justify-between gap-4 border-emerald-500/30">
+                                    <div class="space-y-4">
+                                        <div class="flex items-center justify-between">
+                                            <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-[11px] font-black uppercase tracking-wider">Verified Certificate</span>
+                                            <span class="text-[11px] font-mono text-slate-500">Date: 02.10.2026</span>
+                                        </div>
+                                        <button type="button" onclick="openDocPreview('images/certs/innovexis_internship_certificate.png', 'Innovexis Pvt. Ltd. - Certificate of Internship')" class="credential-preview-frame w-full aspect-[16/11] rounded-2xl p-2 flex items-center justify-center overflow-hidden cursor-pointer">
+                                            <img src="images/certs/innovexis_internship_certificate.png" loading="lazy" alt="Navari Yashwanth Reddy - Innovexis Certificate of Internship" class="credential-preview-img max-h-full max-w-full object-contain rounded-lg" />
+                                        </button>
+                                        <div>
+                                            <h4 class="text-lg font-black text-[#0F172A] dark:text-white">Certificate of Internship</h4>
+                                            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                                                Awarded to <strong>Navari Yashwanth Reddy</strong> for successfully finishing the 03-month Data Science with Gen AI Internship at <strong>Innovexis Pvt. Ltd.</strong>
+                                            </p>
+                                            <p class="text-[11px] font-mono text-slate-500 mt-2">Signatory: <b>Arushi Mittal</b> (Founder / CEO) · CIN: U78300MH2024PTC426350</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2.5 pt-3 border-t border-slate-200/70 dark:border-slate-800">
+                                        <a href="images/certs/innovexis_internship_certificate.pdf" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-bold text-xs transition-colors">View Certificate PDF</a>
+                                        <a href="Navari_Yashwanth_Reddy_navariyashwanthreddy_f214a5_Certificate.pdf" download class="px-3.5 py-2.5 bg-white/85 hover:bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-xl font-bold text-xs border border-slate-200 dark:border-slate-700">Download</a>
+                                    </div>
+                                </div>
+
+                                <!-- Letter of Recommendation -->
+                                <div class="credential-showcase-card exp-cred-card p-5 sm:p-6 flex flex-col justify-between gap-4 border-blue-500/30">
+                                    <div class="space-y-4">
+                                        <div class="flex items-center justify-between">
+                                            <span class="px-3 py-1 rounded-full bg-blue-500/15 border border-blue-500/25 text-blue-700 dark:text-blue-300 text-[11px] font-black uppercase tracking-wider">Executive LOR</span>
+                                            <span class="text-[11px] font-mono text-slate-500">Date: 2 October 2026</span>
+                                        </div>
+                                        <button type="button" onclick="openDocPreview('images/certs/innovexis_internship_letter.png', 'Innovexis Leadership - Letter Of Recommendation')" class="credential-preview-frame w-full aspect-[16/11] rounded-2xl p-2 flex items-center justify-center overflow-hidden cursor-pointer">
+                                            <img src="images/certs/innovexis_internship_letter.png" loading="lazy" alt="Navari Yashwanth Reddy - Innovexis Letter Of Recommendation" class="credential-preview-img max-h-full max-w-full object-contain rounded-lg" />
+                                        </button>
+                                        <div>
+                                            <h4 class="text-lg font-black text-[#0F172A] dark:text-white">Letter Of Recommendation (LOR)</h4>
+                                            <blockquote class="p-3 my-2 rounded-xl bg-blue-50/80 dark:bg-slate-800/60 border-l-4 border-blue-500 text-xs italic text-slate-700 dark:text-slate-300 leading-relaxed">
+                                                &ldquo;Demonstrated an excellent understanding of statistical analysis, machine learning algorithms, and data-driven decision-making... proactive, detail-oriented... highly recommend Navari for any role in Data Science.&rdquo;
+                                            </blockquote>
+                                            <p class="text-[11px] font-mono text-slate-500">Endorser: <b>Arushi Mittal</b> (Founder / CEO) · Period: 01-Jul-2026 to 01-Oct-2026</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2.5 pt-3 border-t border-slate-200/70 dark:border-slate-800">
+                                        <a href="images/certs/innovexis_internship_letter.pdf" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-bold text-xs transition-colors">View Official LOR PDF</a>
+                                        <a href="Navari_Yashwanth_Reddy_navariyashwanthreddy_f214a5_letter.pdf" download class="px-3.5 py-2.5 bg-white/85 hover:bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-xl font-bold text-xs border border-slate-200 dark:border-slate-700">Download</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. INAMIGOS FOUNDATION INTERNSHIP -->
+                <article class="exp-card exp-reveal relative pl-6 sm:pl-10" data-category="internship">
+                    <div class="absolute -left-[9px] top-8 size-4 rounded-full bg-blue-600 ring-4 ring-white dark:ring-[#0b1120] z-10"></div>
+
+                    <div class="aurora-glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+                        <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200/70 dark:border-slate-800">
+                            <div class="flex items-center gap-4">
+                                <div class="size-14 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-600 text-white flex items-center justify-center font-black text-xl shadow-md shrink-0 font-display">IAF</div>
+                                <div>
+                                    <h3 class="text-xl sm:text-2xl font-black font-display text-[#0F172A] dark:text-white leading-tight">AI Web Development Intern</h3>
+                                    <div class="flex flex-wrap items-center gap-2 mt-1">
+                                        <span class="text-sm font-bold text-blue-600 dark:text-blue-400">InAmigos Foundation (IAF)</span>
+                                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">Verified Internship</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="px-3.5 py-1.5 bg-blue-500/10 border border-blue-500/20 rounded-full text-blue-700 dark:text-blue-300 font-mono font-bold text-xs">23/06/2026 – 06/07/2026</span>
+                        </div>
+
+                        <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Completed an intensive production internship at <strong>InAmigos Foundation (IAF)</strong> focusing on building modern, intelligent web applications. Architected responsive frontend components, optimized API data flows, and seamlessly embedded artificial intelligence models into full-stack web platforms.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                            <div class="p-4 rounded-2xl bg-white/70 dark:bg-slate-900/55 border border-white/90 dark:border-slate-800 space-y-1">
+                                <span class="text-xs font-black uppercase tracking-wider text-blue-600 dark:text-blue-400">AI Integration</span>
+                                <p class="text-xs text-slate-600 dark:text-slate-300 leading-snug">Embedded predictive algorithms and prompt workflows into web interfaces.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white/70 dark:bg-slate-900/55 border border-white/90 dark:border-slate-800 space-y-1">
+                                <span class="text-xs font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Frontend Stack</span>
+                                <p class="text-xs text-slate-600 dark:text-slate-300 leading-snug">Built reactive UI components with modern React and JavaScript.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-white/70 dark:bg-slate-900/55 border border-white/90 dark:border-slate-800 space-y-1">
+                                <span class="text-xs font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Backend &amp; APIs</span>
+                                <p class="text-xs text-slate-600 dark:text-slate-300 leading-snug">Designed clean REST API endpoints for seamless data synchronization.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2">
+                            <span class="exp-pill">React.js</span>
+                            <span class="exp-pill">JavaScript</span>
+                            <span class="exp-pill">Python</span>
+                            <span class="exp-pill">AI Models</span>
+                            <span class="exp-pill">REST APIs</span>
+                        </div>
+
+                        <div class="credential-showcase-card p-5 sm:p-6 flex flex-col md:flex-row items-center gap-6">
+                            <button type="button" onclick="openDocPreview('images/certs/inamigos_internship.png', 'InAmigos Foundation - Certificate of Internship')" class="credential-preview-frame w-full md:w-5/12 aspect-[4/3] rounded-2xl p-2 flex items-center justify-center overflow-hidden cursor-pointer">
+                                <img src="images/certs/inamigos_internship.png" loading="lazy" alt="InAmigos Foundation Certificate of Internship" class="credential-preview-img max-h-full max-w-full object-contain rounded-lg" />
+                            </button>
+                            <div class="flex-1 space-y-2.5">
+                                <span class="text-[11px] font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 block">Certificate of Internship</span>
+                                <h4 class="text-xl font-black text-[#0F172A] dark:text-white">InAmigos Foundation (IAF)</h4>
+                                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    Issued on <strong>18/07/2026</strong> by HR Head Shiwani.<br/>
+                                    <span class="font-mono text-[11px] text-slate-500">Regd No: U85300CT2020NPL010641 · CSR-1: CSR00083159</span>
+                                </p>
+                                <div class="flex flex-wrap gap-2.5 pt-1">
+                                    <a href="images/certs/inamigos_internship.png" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-bold text-xs transition-colors">View Certificate</a>
+                                    <a href="images/certs/inamigos_internship.png" download="InAmigos_Foundation_Internship_Certificate.png" class="inline-flex items-center gap-1.5 px-4 py-2.5 bg-white/85 hover:bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-xl font-bold text-xs border border-slate-200 dark:border-slate-700">Download</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. GOVT OF INDIA DESIGN PATENT -->
+                <article class="exp-card exp-reveal relative pl-6 sm:pl-10" data-category="patent">
+                    <div class="absolute -left-[9px] top-8 size-4 rounded-full bg-amber-500 ring-4 ring-white dark:ring-[#0b1120] z-10"></div>
+
+                    <div class="credential-showcase-card is-patent p-6 sm:p-8 flex flex-col lg:flex-row items-center gap-8">
+                        <div class="flex-1 space-y-5">
+                            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-amber-500/20">
+                                <div>
+                                    <span class="text-[11px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-300 block mb-1">Official Patent Granted · Independent Hardware Research</span>
+                                    <h3 class="text-xl sm:text-2xl font-black font-display text-[#0F172A] dark:text-white">IoT Hardware &amp; ML Developer</h3>
+                                </div>
+                                <span class="px-3.5 py-1.5 bg-amber-500/10 border border-amber-500/30 rounded-full text-amber-700 dark:text-amber-300 font-mono font-bold text-xs">Issued: Aug 19, 2025</span>
+                            </div>
+
+                            <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                                Researched, prototyped, and patented an <strong>IoT Connectivity Device Architecture</strong> officially granted by the <strong>Intellectual Property Office, Government of India</strong> (Design No. 470097-001). Engineered hardware communication protocols enabling low-latency telemetry and edge data validation.
+                            </p>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/20">
+                                    <h4 class="text-xs font-black uppercase tracking-wider text-amber-700 dark:text-amber-400">Govt. of India Granted</h4>
+                                    <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Protected under Designs Act, 2000 as an original technological design innovation.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/20">
+                                    <h4 class="text-xs font-black uppercase tracking-wider text-amber-700 dark:text-amber-400">M2M Hardware Telemetry</h4>
+                                    <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Engineered sensor array hardware for resilient edge computing and low latency.</p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <a href="images/certs/patent.jpg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 bg-amber-600 hover:bg-amber-500 text-white rounded-xl font-bold text-xs transition-colors">View Patent Certificate</a>
+                            </div>
+                        </div>
+
+                        <div class="w-full lg:w-[300px] shrink-0">
+                            <button type="button" onclick="openDocPreview('images/certs/patent.jpg', 'Government of India Design Patent (470097-001)')" class="credential-preview-frame w-full rounded-2xl p-3 flex items-center justify-center overflow-hidden cursor-pointer">
+                                <img src="images/certs/patent.jpg" loading="lazy" alt="IoT Connectivity Device Design Patent Certificate" class="credential-preview-img w-full max-h-[240px] object-contain rounded-lg" />
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. APPLIED AI & DATA SCIENCE SYSTEMS (DARK GLASS FEATURE CARD) -->
+                <article class="exp-card exp-reveal relative pl-6 sm:pl-10" data-category="ai internship">
+                    <div class="absolute -left-[9px] top-8 size-4 rounded-full bg-indigo-600 ring-4 ring-white dark:ring-[#0b1120] z-10"></div>
+
+                    <div class="aurora-dark-glass rounded-3xl p-6 sm:p-8 text-white space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-700/70">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-300 block mb-1">Applied AI &amp; Research Projects · Woxsen University</span>
+                                <h3 class="text-xl sm:text-2xl font-black font-display text-white">
+                                    <span class="masked-heading"><span class="masked-heading-inner">Applied AI &amp; Data Science Systems</span></span>
+                                </h3>
+                            </div>
+                            <span class="px-3.5 py-1.5 bg-indigo-500/20 border border-indigo-400/30 rounded-full text-indigo-200 font-mono font-bold text-xs">2023 – Present</span>
+                        </div>
+
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Architected machine learning and predictive data pipelines. Developed <strong>StrokeGuard.ai</strong> (ML ensemble classification achieving 98% prediction accuracy), <strong>AgriSathi</strong> (AI intelligent crop &amp; fertilizer advisor), and Computer Vision anomaly detection models.
+                        </p>
+
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <span class="px-3 py-1.5 bg-slate-800/80 border border-slate-700 text-indigo-200 rounded-full text-xs font-bold">PyTorch</span>
+                            <span class="px-3 py-1.5 bg-slate-800/80 border border-slate-700 text-indigo-200 rounded-full text-xs font-bold">Scikit-Learn</span>
+                            <span class="px-3 py-1.5 bg-slate-800/80 border border-slate-700 text-indigo-200 rounded-full text-xs font-bold">Pandas &amp; NumPy</span>
+                            <span class="px-3 py-1.5 bg-slate-800/80 border border-slate-700 text-indigo-200 rounded-full text-xs font-bold">TensorFlow</span>
+                            <span class="px-3 py-1.5 bg-slate-800/80 border border-slate-700 text-indigo-200 rounded-full text-xs font-bold">Random Forest</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- LIGHT-THEME CURVED SVG TEXT LOOP SEPARATOR -->
+        <section class="w-full overflow-hidden py-4" aria-label="Engineering philosophy curved text">
+            <svg class="w-full h-24 sm:h-28 block" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                    <linearGradient id="expCurvedTextGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#2563EB" />
+                        <stop offset="50%" stop-color="#4F46E5" />
+                        <stop offset="100%" stop-color="#0891B2" />
+                    </linearGradient>
+                    <path id="expCurvedLine" d="M -180 65 Q 180 15, 540 65 T 1260 65 T 1980 65" />
+                </defs>
+                <text fill="url(#expCurvedTextGrad)" font-family="Outfit, sans-serif" font-weight="800" font-size="16" letter-spacing="0.18em" opacity="0.82">
+                    <textPath id="exp-curved-textpath" href="#expCurvedLine" startOffset="0%" data-curved-text-loop>
+                        BUILDING INTELLIGENT SYSTEMS &#10022; ENGINEERING REAL-WORLD SOLUTIONS &#10022; AI-POWERED INNOVATION &#10022; BUILDING INTELLIGENT SYSTEMS &#10022; ENGINEERING REAL-WORLD SOLUTIONS &#10022;
+                    </textPath>
+                </text>
+            </svg>
+        </section>
+
+        <!-- BOTTOM CALL TO ACTION -->
+        <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+            <div class="aurora-dark-glass flex flex-col sm:flex-row items-center justify-between p-8 sm:p-10 rounded-3xl text-white gap-6">
+                <div class="flex items-center gap-4">
+                    <div class="size-14 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-400/25">
+                        <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    </div>
+                    <div>
+                        <h4 class="font-black font-display text-xl sm:text-2xl">Interested in Collaboration or Hiring?</h4>
+                        <p class="text-xs sm:text-sm text-slate-300 font-medium mt-1">Explore my verified production repositories, patent filings, or download my resume.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                    <a href="projects.html" class="px-6 py-3 rounded-xl bg-white text-slate-900 font-bold text-xs shadow-lg hover:bg-slate-100 transition-colors">Explore Projects</a>
+                    <a href="resume.html" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-lg transition-colors">View Resume</a>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <!-- Executive Master Footer -->
     <footer class="w-full mt-16 bg-[#030712] text-slate-300 border-t border-slate-800/80 no-print relative overflow-hidden">
@@ -1049,10 +922,9 @@
         function filterExperience(category, btnEl) {
             const buttons = document.querySelectorAll('.exp-tab-btn');
             buttons.forEach(btn => {
-                btn.className = "exp-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white";
+                btn.classList.remove('active-filter');
             });
-
-            btnEl.className = "exp-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-primary text-white shadow-md shadow-blue-500/20";
+            btnEl.classList.add('active-filter');
 
             const cards = document.querySelectorAll('.exp-card');
             cards.forEach(card => {
@@ -1096,6 +968,25 @@
     </script>
     <script src="js/interactions.js"></script>
     <script src="js/palette.js"></script>
+    <script src="js/skills-aurora.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.exp-reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.08 });
+                reveals.forEach((el) => observer.observe(el));
+            } else {
+                reveals.forEach((el) => el.classList.add('is-visible'));
+            }
+        });
+    </script>
 </body>
 
 </html>
