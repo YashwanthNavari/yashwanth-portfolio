@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 <!-- Brand / Logo Section: Navari Yashwanth Reddy / SOFTWARE ENGINEER -->
                 <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group shrink-0 pl-0.5 select-none" aria-label="Navari Yashwanth Reddy - Software Engineer">
                     <div class="relative shrink-0">
-                        <img src="images/avatar_circle.png" onerror="this.src='https://github.com/YashwanthNavari.png'" alt="Navari Yashwanth Reddy - Software Engineer" class="size-8 sm:size-9 rounded-full object-cover ring-2 ring-white/90 shadow-sm group-hover:scale-105 transition-transform duration-200">
+                        <img src="images/avatar_circle.webp" onerror="this.src='https://github.com/YashwanthNavari.png'" alt="Navari Yashwanth Reddy - Software Engineer" class="size-8 sm:size-9 rounded-full object-cover ring-2 ring-white/90 shadow-sm group-hover:scale-105 transition-transform duration-200">
                         <span class="absolute -bottom-0.5 -right-0.5 size-2 sm:size-2.5 bg-emerald-500 ring-2 ring-white rounded-full animate-pulse" title="Available for Roles"></span>
                     </div>
                     <div class="flex flex-col justify-center shrink-0">
@@ -115,7 +115,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
                         <div class="flex items-center gap-3">
                             <div class="relative shrink-0">
-                                <img src="images/avatar_circle.png" onerror="this.src='https://github.com/YashwanthNavari.png'" alt="Navari Yashwanth Reddy - Software Engineer" class="size-9 rounded-full object-cover ring-2 ring-blue-500/30">
+                                <img src="images/avatar_circle.webp" onerror="this.src='https://github.com/YashwanthNavari.png'" alt="Navari Yashwanth Reddy - Software Engineer" class="size-9 rounded-full object-cover ring-2 ring-blue-500/30">
                                 <span class="absolute -bottom-0.5 -right-0.5 size-2.5 bg-emerald-500 ring-2 ring-white dark:ring-[#070b14] rounded-full animate-pulse"></span>
                             </div>
                             <div class="flex flex-col">

@@ -23,39 +23,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
     
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="stylesheet" href="css/tailwind.prod.css" />
     <link rel="stylesheet" href="css/premium-effects.css">
     <link rel="stylesheet" href="css/animations.css">
     <link rel="stylesheet" href="css/skills-aurora.css">
     <link rel="stylesheet" href="css/flip-cards.css">
     <script src="js/theme.js"></script>
-
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "primary": "#2563eb",
-                        "secondary": "#10b981",
-                        "background-light": "#f8fafc",
-                        "background-dark": "#0b1120",
-                        "surface-light": "#ffffff",
-                        "surface-dark": "#131e36",
-                        "card-dark": "rgba(19, 30, 54, 0.75)",
-                        "card-light": "rgba(255, 255, 255, 0.85)"
-                    },
-                    fontFamily: {
-                        "display": ["'Outfit'", "sans-serif"],
-                        "body": ["'Inter'", "sans-serif"],
-                        "mono": ["'Fira Code'", "monospace"],
-                        "sans": ["'Inter'", "sans-serif"]
-                    },
-                    borderRadius: { "DEFAULT": "0.5rem", "md": "0.75rem", "lg": "1rem", "xl": "1.5rem", "2xl": "2rem", "full": "9999px" },
-                },
-            },
-        }
-    </script>
 
     <style>
         body {
@@ -516,8 +489,8 @@
                                             <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-[11px] font-black uppercase tracking-wider">Verified Certificate</span>
                                             <span class="text-[11px] font-mono text-slate-500">Date: 02.10.2026</span>
                                         </div>
-                                        <button type="button" onclick="openDocPreview('images/certs/innovexis_internship_certificate.png', 'Innovexis Pvt. Ltd. - Certificate of Internship')" class="credential-preview-frame w-full aspect-[16/11] rounded-2xl p-2 flex items-center justify-center overflow-hidden cursor-pointer">
-                                            <img src="images/certs/innovexis_internship_certificate.png" loading="lazy" alt="Navari Yashwanth Reddy - Innovexis Certificate of Internship" class="credential-preview-img max-h-full max-w-full object-contain rounded-lg" decoding="async" />
+                                        <button type="button" onclick="openDocPreview('images/certs/innovexis_internship_certificate.webp', 'Innovexis Pvt. Ltd. - Certificate of Internship')" class="credential-preview-frame w-full aspect-[16/11] rounded-2xl p-2 flex items-center justify-center overflow-hidden cursor-pointer">
+                                            <img src="images/certs/innovexis_internship_certificate.webp" loading="lazy" alt="Navari Yashwanth Reddy - Innovexis Certificate of Internship" class="credential-preview-img max-h-full max-w-full object-contain rounded-lg" decoding="async" />
                                         </button>
                                         <div>
                                             <h4 class="text-lg font-black text-[#0F172A] dark:text-white">Certificate of Internship</h4>
@@ -540,8 +513,8 @@
                                             <span class="px-3 py-1 rounded-full bg-blue-500/15 border border-blue-500/25 text-blue-700 dark:text-blue-300 text-[11px] font-black uppercase tracking-wider">Executive LOR</span>
                                             <span class="text-[11px] font-mono text-slate-500">Date: 2 October 2026</span>
                                         </div>
-                                        <button type="button" onclick="openDocPreview('images/certs/innovexis_internship_letter.png', 'Innovexis Leadership - Letter Of Recommendation')" class="credential-preview-frame w-full aspect-[16/11] rounded-2xl p-2 flex items-center justify-center overflow-hidden cursor-pointer">
-                                            <img src="images/certs/innovexis_internship_letter.png" loading="lazy" alt="Navari Yashwanth Reddy - Innovexis Letter Of Recommendation" class="credential-preview-img max-h-full max-w-full object-contain rounded-lg" decoding="async" />
+                                        <button type="button" onclick="openDocPreview('images/certs/innovexis_internship_letter.webp', 'Innovexis Leadership - Letter Of Recommendation')" class="credential-preview-frame w-full aspect-[16/11] rounded-2xl p-2 flex items-center justify-center overflow-hidden cursor-pointer">
+                                            <img src="images/certs/innovexis_internship_letter.webp" loading="lazy" alt="Navari Yashwanth Reddy - Innovexis Letter Of Recommendation" class="credential-preview-img max-h-full max-w-full object-contain rounded-lg" decoding="async" />
                                         </button>
                                         <div>
                                             <h4 class="text-lg font-black text-[#0F172A] dark:text-white">Letter Of Recommendation (LOR)</h4>
@@ -610,8 +583,8 @@
                         </div>
 
                         <div class="credential-showcase-card p-5 sm:p-6 flex flex-col md:flex-row items-center gap-6">
-                            <button type="button" onclick="openDocPreview('images/certs/inamigos_internship.png', 'InAmigos Foundation - Certificate of Internship')" class="credential-preview-frame w-full md:w-5/12 aspect-[4/3] rounded-2xl p-2 flex items-center justify-center overflow-hidden cursor-pointer">
-                                <img src="images/certs/inamigos_internship.png" loading="lazy" alt="InAmigos Foundation Certificate of Internship" class="credential-preview-img max-h-full max-w-full object-contain rounded-lg" decoding="async" />
+                            <button type="button" onclick="openDocPreview('images/certs/inamigos_internship.webp', 'InAmigos Foundation - Certificate of Internship')" class="credential-preview-frame w-full md:w-5/12 aspect-[4/3] rounded-2xl p-2 flex items-center justify-center overflow-hidden cursor-pointer">
+                                <img src="images/certs/inamigos_internship.webp" loading="lazy" alt="InAmigos Foundation Certificate of Internship" class="credential-preview-img max-h-full max-w-full object-contain rounded-lg" decoding="async" />
                             </button>
                             <div class="flex-1 space-y-2.5">
                                 <span class="text-[11px] font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 block">Certificate of Internship</span>
@@ -621,8 +594,8 @@
                                     <span class="font-mono text-[11px] text-slate-500">Regd No: U85300CT2020NPL010641 · CSR-1: CSR00083159</span>
                                 </p>
                                 <div class="flex flex-wrap gap-2.5 pt-1">
-                                    <a href="images/certs/inamigos_internship.png" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-bold text-xs transition-colors">View Certificate</a>
-                                    <a href="images/certs/inamigos_internship.png" download="InAmigos_Foundation_Internship_Certificate.png" class="inline-flex items-center gap-1.5 px-4 py-2.5 bg-white/85 hover:bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-xl font-bold text-xs border border-slate-200 dark:border-slate-700">Download</a>
+                                    <a href="images/certs/inamigos_internship.webp" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-bold text-xs transition-colors">View Certificate</a>
+                                    <a href="images/certs/inamigos_internship.webp" download="InAmigos_Foundation_Internship_Certificate.png" class="inline-flex items-center gap-1.5 px-4 py-2.5 bg-white/85 hover:bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-xl font-bold text-xs border border-slate-200 dark:border-slate-700">Download</a>
                                 </div>
                             </div>
                         </div>
@@ -659,13 +632,13 @@
                             </div>
 
                             <div>
-                                <a href="images/certs/patent.jpg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 bg-amber-600 hover:bg-amber-500 text-white rounded-xl font-bold text-xs transition-colors">View Patent Certificate</a>
+                                <a href="images/certs/patent.webp" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 bg-amber-600 hover:bg-amber-500 text-white rounded-xl font-bold text-xs transition-colors">View Patent Certificate</a>
                             </div>
                         </div>
 
                         <div class="w-full lg:w-[300px] shrink-0">
-                            <button type="button" onclick="openDocPreview('images/certs/patent.jpg', 'Government of India Design Patent (470097-001)')" class="credential-preview-frame w-full rounded-2xl p-3 flex items-center justify-center overflow-hidden cursor-pointer">
-                                <img src="images/certs/patent.jpg" loading="lazy" alt="IoT Connectivity Device Design Patent Certificate" class="credential-preview-img w-full max-h-[240px] object-contain rounded-lg" decoding="async" />
+                            <button type="button" onclick="openDocPreview('images/certs/patent.webp', 'Government of India Design Patent (470097-001)')" class="credential-preview-frame w-full rounded-2xl p-3 flex items-center justify-center overflow-hidden cursor-pointer">
+                                <img src="images/certs/patent.webp" loading="lazy" alt="IoT Connectivity Device Design Patent Certificate" class="credential-preview-img w-full max-h-[240px] object-contain rounded-lg" decoding="async" />
                             </button>
                         </div>
                     </div>
@@ -752,7 +725,7 @@
             <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-slate-900/90 via-slate-800/60 to-slate-900/90 border border-slate-700/80 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                 <div class="flex items-center gap-4">
                     <div class="relative shrink-0">
-                        <img src="images/avatar_circle.png" onerror="this.src='https://github.com/YashwanthNavari.png'" alt="Navari Yashwanth Reddy - Software Engineer" class="size-14 rounded-2xl object-cover border-2 border-primary/40 shadow-lg" loading="lazy" decoding="async">
+                        <img src="images/avatar_circle.webp" onerror="this.src='https://github.com/YashwanthNavari.png'" alt="Navari Yashwanth Reddy - Software Engineer" class="size-14 rounded-2xl object-cover border-2 border-primary/40 shadow-lg" loading="lazy" decoding="async">
                         <span class="absolute -bottom-1 -right-1 size-4 bg-emerald-500 border-2 border-slate-900 rounded-full" title="Open for Roles"></span>
                     </div>
                     <div>

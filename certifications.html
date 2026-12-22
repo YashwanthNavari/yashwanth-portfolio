@@ -30,37 +30,12 @@
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="stylesheet" href="css/tailwind.prod.css" />
     <link rel="stylesheet" href="css/premium-effects.css">
     <link rel="stylesheet" href="css/animations.css">
     <link rel="stylesheet" href="css/flip-cards.css">
     <link rel="stylesheet" href="css/skills-aurora.css">
     <script src="js/theme.js"></script>
-        <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "primary": "#2563eb", // Professional Blue (Tailwind blue-600)
-                        "secondary": "#10b981", // Emerald-500
-                        "background-light": "#f8fafc", // slate-50
-                        "background-dark": "#0f172a", // slate-900
-                        "surface-light": "#ffffff",
-                        "surface-dark": "#1e293b", // slate-800
-                        "card-dark": "rgba(30, 41, 59, 0.7)", 
-                        "card-light": "rgba(255, 255, 255, 0.7)" 
-                    },
-                    fontFamily: {
-                        "display": ["'Outfit'", "sans-serif"],
-                        "body": ["'Plus Jakarta Sans'", "sans-serif"],
-                        "sans": ["'Plus Jakarta Sans'", "sans-serif"]
-                    },
-                    borderRadius: { "DEFAULT": "0.5rem", "md": "0.75rem", "lg": "1rem", "xl": "1.5rem", "2xl": "2rem", "full": "9999px" },
-                },
-            },
-        }
-    </script>
     <style>
         /* Custom scrollbar for clean look */
         ::-webkit-scrollbar {
@@ -197,13 +172,13 @@
                     <article class="credential-showcase-card is-patent p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row items-center gap-8 lg:gap-10">
                         <div class="w-full lg:w-[42%] shrink-0 flex flex-col gap-3.5">
                             <button type="button"
-                                onclick="openCertificateModal({ src: 'images/certs/patent.jpg', title: 'IoT Connectivity Device Design Patent', subtitle: 'Government of India · Design No. 470097-001 · August 19, 2025', downloadName: 'IoT-Design-Patent-470097-001.jpg' })"
+                                onclick="openCertificateModal({ src: 'images/certs/patent.webp', title: 'IoT Connectivity Device Design Patent', subtitle: 'Government of India · Design No. 470097-001 · August 19, 2025', downloadName: 'IoT-Design-Patent-470097-001.jpg' })"
                                 class="credential-preview-frame w-full rounded-2xl p-4 sm:p-5 flex items-center justify-center cursor-pointer group/pat overflow-hidden"
                                 aria-label="Preview IoT Connectivity Device Design Patent Certificate">
-                                <img src="images/certs/patent.jpg" onerror="this.src='https://images.unsplash.com/photo-1589254065878-42c9da997008?q=80&w=640&auto=format&fit=crop'" alt="IoT Connectivity Device Design Patent Certificate" class="credential-preview-img w-full max-h-[300px] sm:max-h-[330px] object-contain rounded-xl shadow-sm" loading="lazy" decoding="async" />
+                                <img src="images/certs/patent.webp" onerror="this.src='https://images.unsplash.com/photo-1589254065878-42c9da997008?q=80&w=640&auto=format&fit=crop'" alt="IoT Connectivity Device Design Patent Certificate" class="credential-preview-img w-full max-h-[300px] sm:max-h-[330px] object-contain rounded-xl shadow-sm" loading="lazy" decoding="async" />
                             </button>
                             <button type="button"
-                                onclick="openCertificateModal({ src: 'images/certs/patent.jpg', title: 'IoT Connectivity Device Design Patent', subtitle: 'Government of India · Design No. 470097-001 · August 19, 2025', downloadName: 'IoT-Design-Patent-470097-001.jpg' })"
+                                onclick="openCertificateModal({ src: 'images/certs/patent.webp', title: 'IoT Connectivity Device Design Patent', subtitle: 'Government of India · Design No. 470097-001 · August 19, 2025', downloadName: 'IoT-Design-Patent-470097-001.jpg' })"
                                 class="credential-action-link w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors cursor-pointer">
                                 <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
                                 <span>Inspect Patent Certificate</span>
@@ -365,7 +340,7 @@
                             <div class="flip-card-inner">
                                 <div class="flip-card-front flex flex-col justify-between p-5">
                                     <div class="credential-preview-frame w-full h-[240px] sm:h-[258px] rounded-2xl p-3 flex items-center justify-center overflow-hidden shrink-0">
-                                        <img src="images/certs/first_commit_hackathon_certificate.png" alt="First Commit Bharat Builds Tour 2026 Certificate" class="credential-preview-img max-h-full max-w-full object-contain rounded-lg shadow-sm" loading="lazy" decoding="async" />
+                                        <img src="images/certs/first_commit_hackathon_certificate.webp" alt="First Commit Bharat Builds Tour 2026 Certificate" class="credential-preview-img max-h-full max-w-full object-contain rounded-lg shadow-sm" loading="lazy" decoding="async" />
                                     </div>
                                     <div class="pt-4 flex-1 flex flex-col justify-between">
                                         <div class="space-y-2">
@@ -433,7 +408,7 @@
                             <div class="flip-card-inner">
                                 <div class="flip-card-front flex flex-col justify-between p-5">
                                     <div class="credential-preview-frame w-full h-[240px] sm:h-[258px] rounded-2xl p-3 flex items-center justify-center overflow-hidden shrink-0">
-                                        <img src="images/certs/hackindia_certificate.png" alt="Pixels to Products Cloudinary AI Hackathon 2026 Certificate" class="credential-preview-img max-h-full max-w-full object-contain rounded-lg shadow-sm" loading="lazy" decoding="async" />
+                                        <img src="images/certs/hackindia_certificate.webp" alt="Pixels to Products Cloudinary AI Hackathon 2026 Certificate" class="credential-preview-img max-h-full max-w-full object-contain rounded-lg shadow-sm" loading="lazy" decoding="async" />
                                     </div>
                                     <div class="pt-4 flex-1 flex flex-col justify-between">
                                         <div class="space-y-2">
@@ -447,7 +422,7 @@
                                         </div>
                                         <div class="pt-3 mt-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-3">
                                             <button type="button" data-no-flip
-                                                onclick="openCertificateModal({ src: 'images/certs/hackindia_certificate.png', title: 'Pixels to Products — Cloudinary AI Hackathon 2026', subtitle: 'HackIndia & Cloudinary · Team Build Bros · September 15, 2026', downloadName: 'Pixels_To_Products_Cloudinary_AI_Hackathon_Certificate.png' })"
+                                                onclick="openCertificateModal({ src: 'images/certs/hackindia_certificate.webp', title: 'Pixels to Products — Cloudinary AI Hackathon 2026', subtitle: 'HackIndia & Cloudinary · Team Build Bros · September 15, 2026', downloadName: 'Pixels_To_Products_Cloudinary_AI_Hackathon_Certificate.png' })"
                                                 class="credential-action-link inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-900 text-xs font-bold transition-colors cursor-pointer">
                                                 <span>View Certificate</span>
                                             </button>
@@ -487,7 +462,7 @@
                                     </div>
                                     <div class="pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center gap-2.5">
                                         <button type="button" data-no-flip
-                                            onclick="openCertificateModal({ src: 'images/certs/hackindia_certificate.png', title: 'Pixels to Products — Cloudinary AI Hackathon 2026', subtitle: 'HackIndia & Cloudinary · Team Build Bros · September 15, 2026', downloadName: 'Pixels_To_Products_Cloudinary_AI_Hackathon_Certificate.png' })"
+                                            onclick="openCertificateModal({ src: 'images/certs/hackindia_certificate.webp', title: 'Pixels to Products — Cloudinary AI Hackathon 2026', subtitle: 'HackIndia & Cloudinary · Team Build Bros · September 15, 2026', downloadName: 'Pixels_To_Products_Cloudinary_AI_Hackathon_Certificate.png' })"
                                             class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-900 text-xs font-bold transition-colors cursor-pointer">
                                             View Certificate
                                         </button>
@@ -608,7 +583,7 @@
             <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-slate-900/90 via-slate-800/60 to-slate-900/90 border border-slate-700/80 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                 <div class="flex items-center gap-4">
                     <div class="relative shrink-0">
-                        <img src="images/avatar_circle.png" onerror="this.src='https://github.com/YashwanthNavari.png'" alt="Navari Yashwanth Reddy - Software Engineer" class="size-14 rounded-2xl object-cover border-2 border-primary/40 shadow-lg" loading="lazy" decoding="async">
+                        <img src="images/avatar_circle.webp" onerror="this.src='https://github.com/YashwanthNavari.png'" alt="Navari Yashwanth Reddy - Software Engineer" class="size-14 rounded-2xl object-cover border-2 border-primary/40 shadow-lg" loading="lazy" decoding="async">
                         <span class="absolute -bottom-1 -right-1 size-4 bg-emerald-500 border-2 border-slate-900 rounded-full" title="Open for Roles"></span>
                     </div>
                     <div>

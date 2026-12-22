@@ -77,7 +77,7 @@ const projectsData = [
         "description": "Routing system optimization for efficient campus shuttle transit and scheduling. Uses graph algorithms to determine the most time-efficient routes.",
         "outcome": "Reduced wait times and optimized fuel consumption for campus transport.",
         "tags": ["Python", "Graph Algorithms"],
-        "image": "images/software.png",
+        "image": "images/software.webp",
         "link": "#",
         "repo": "#"
     },
@@ -212,7 +212,7 @@ const certificationsData = [
         "category": "Innovexis Pvt. Ltd.",
         "group": "professional",
         "description": "Awarded for 03 months of intensive data science & Gen AI internship. Backed by IntelliHire Staffing Solution (CIN: U78300MH2024PTC426350).",
-        "image": "images/certs/innovexis_internship_certificate.png",
+        "image": "images/certs/innovexis_internship_certificate.webp",
         "link": "images/certs/innovexis_internship_certificate.pdf",
         "createdAt": "2026-10-02"
     },

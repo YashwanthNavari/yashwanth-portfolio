@@ -6,8 +6,8 @@ import * as THREE from 'three';
  * using React.createElement, React hooks, and Three.js.
  */
 export default function Lanyard({
-    frontImage = 'images/lanyard/card-front.png',
-    backImage = 'images/lanyard/card-back.png',
+    frontImage = 'images/lanyard/card-front.webp',
+    backImage = 'images/lanyard/card-back.webp',
     strapImage = 'images/lanyard/band.png',
     orientation = 'portrait',
     finish = 'glossy',

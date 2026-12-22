@@ -16,7 +16,7 @@ window.NavariAIData.certifications = {
       "recognition": "Certificate of Participation",
       "team": "Build Bros",
       "description": "Engineered AI-driven product prototypes using Cloudinary media APIs and collaborative machine learning workflows.",
-      "certificateUrl": "images/certs/hackindia_certificate.png",
+      "certificateUrl": "images/certs/hackindia_certificate.webp",
       "linkedInPost": "https://www.linkedin.com/feed/update/urn:li:activity:7513180122385108993/"
     }
   ],
@@ -35,7 +35,7 @@ window.NavariAIData.certifications = {
       "date": "October 2, 2026",
       "signatory": "Arushi Mittal (Founder & CEO)",
       "description": "Formal recommendation highlighting strong technical acumen in Python, ML modeling, and professional diligence.",
-      "certificateUrl": "images/certs/innovexis_internship_letter.png"
+      "certificateUrl": "images/certs/innovexis_internship_letter.webp"
     }
   ],
   "coursesAndBadges": [

@@ -21,8 +21,8 @@
             const root = createRoot(target);
             root.render(
                 React.createElement(Lanyard, {
-                    frontImage: 'images/lanyard/card-front.png',
-                    backImage: 'images/lanyard/card-back.png',
+                    frontImage: 'images/lanyard/card-front.webp',
+                    backImage: 'images/lanyard/card-back.webp',
                     strapImage: 'images/lanyard/band.png',
                     orientation: 'portrait',
                     finish: 'glossy',
@@ -41,7 +41,7 @@
             console.warn('Dynamic Lanyard mount failed, using static fallback:', err);
             target.innerHTML =
                 '<div class="about-lanyard flex items-center justify-center p-6">' +
-                '<img src="images/lanyard/card-front.png" alt="Navari Yashwanth Reddy ID Card" loading="lazy" decoding="async" class="max-h-full rounded-2xl shadow-xl object-contain" />' +
+                '<img src="images/lanyard/card-front.webp" alt="Navari Yashwanth Reddy ID Card" loading="lazy" decoding="async" class="max-h-full rounded-2xl shadow-xl object-contain" />' +
                 '</div>';
         }
     }

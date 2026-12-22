@@ -31,7 +31,7 @@ window.NavariAIData.experience = [
         "title": "Certificate of Internship",
         "type": "Official Certificate",
         "date": "October 2, 2026",
-        "file": "images/certs/innovexis_internship_certificate.png",
+        "file": "images/certs/innovexis_internship_certificate.webp",
         "pdf": "images/certs/innovexis_internship_certificate.pdf"
       },
       {
@@ -39,7 +39,7 @@ window.NavariAIData.experience = [
         "type": "Executive Recommendation",
         "signatory": "Arushi Mittal (Founder / CEO)",
         "date": "October 2, 2026",
-        "file": "images/certs/innovexis_internship_letter.png"
+        "file": "images/certs/innovexis_internship_letter.webp"
       }
     ]
   },
@@ -68,7 +68,7 @@ window.NavariAIData.experience = [
         "title": "Govt. of India Design Patent",
         "designNumber": "470097-001",
         "date": "August 19, 2025",
-        "file": "images/certs/patent.jpg"
+        "file": "images/certs/patent.webp"
       }
     ]
   },

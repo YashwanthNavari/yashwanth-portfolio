@@ -449,8 +449,8 @@ window.NavariAI_ResponseBuilder = (() => {
             }
           ],
           links: [
-            { label: 'View Certificate Scan', url: 'images/certs/innovexis_internship_certificate.png', isExternal: true },
-            { label: 'View Recommendation Letter (LOR)', url: 'images/certs/innovexis_internship_letter.png', isExternal: true },
+            { label: 'View Certificate Scan', url: 'images/certs/innovexis_internship_certificate.webp', isExternal: true },
+            { label: 'View Recommendation Letter (LOR)', url: 'images/certs/innovexis_internship_letter.webp', isExternal: true },
             { label: 'Explore Full Experience Page', url: 'experience.html' }
           ],
           followUps: [

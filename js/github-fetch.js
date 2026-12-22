@@ -260,7 +260,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             <div class="relative w-full aspect-[16/8.2] rounded-xl overflow-hidden border border-slate-200/90 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 shadow-xs">
                 <img src="${ogImageUrl}"
-                    onerror="this.onerror=null;this.src='images/software.png';"
+                    onerror="this.onerror=null;this.src='images/software.webp';"
                     alt="${escapeHtml(repo.name)} project preview"
                     loading="lazy"
                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />

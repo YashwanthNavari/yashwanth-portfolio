@@ -15,7 +15,7 @@ window.NavariAIData.research = {
       "Integrated sensor interface bus supporting analog and digital telemetry feeds",
       "Optimized for remote connectivity with edge validation before uplink transmission"
     ],
-    "certificateUrl": "images/certs/patent.jpg"
+    "certificateUrl": "images/certs/patent.webp"
   },
   "researchFocus": [
     {

@@ -97,7 +97,7 @@ window.NavariAI = (() => {
     brandWrap.className = 'ai-header-brand flex items-center gap-2.5';
     brandWrap.innerHTML = `
       <div class="ai-avatar-mini" aria-hidden="true">
-        <img src="images/assistant-logo.png" alt="Yashwanth AI" class="w-full h-full object-cover rounded-[9px]" />
+        <img src="images/assistant-logo.webp" alt="Yashwanth AI" class="w-full h-full object-cover rounded-[9px]" />
       </div>
       <div class="ai-title-wrap">
         <span class="ai-title">YASHWANTH AI</span>
@@ -139,7 +139,7 @@ window.NavariAI = (() => {
     fabEl.setAttribute('aria-label', 'Open Yashwanth AI Portfolio Assistant');
     fabEl.setAttribute('title', 'Yashwanth AI — Personal AI Assistant');
     fabEl.innerHTML = `
-      <img src="images/assistant-logo.png" alt="Yashwanth AI" class="navari-fab-logo" />
+      <img src="images/assistant-logo.webp" alt="Yashwanth AI" class="navari-fab-logo" />
       <span class="navari-fab-status" aria-hidden="true"></span>
     `;
 
@@ -221,7 +221,7 @@ window.NavariAI = (() => {
         <div class="ai-visual-outer-ring"></div>
         <div class="ai-visual-glow"></div>
         <div class="ai-visual-core">
-          <img src="images/assistant-logo.png" alt="Yashwanth AI" class="w-full h-full object-cover rounded-full" />
+          <img src="images/assistant-logo.webp" alt="Yashwanth AI" class="w-full h-full object-cover rounded-full" />
         </div>
       </div>
 
@@ -395,7 +395,7 @@ window.NavariAI = (() => {
     indicator.className = 'ai-message ai-assistant';
     indicator.innerHTML = `
       <div class="ai-avatar-msg" aria-hidden="true">
-        <img src="images/assistant-logo.png" alt="Yashwanth AI" class="w-full h-full object-cover rounded-md" />
+        <img src="images/assistant-logo.webp" alt="Yashwanth AI" class="w-full h-full object-cover rounded-md" />
       </div>
       <div class="ai-typing-indicator">
         <div class="ai-typing-dot"></div>
@@ -429,7 +429,7 @@ window.NavariAI = (() => {
     avatar.className = 'ai-avatar-msg';
     avatar.setAttribute('aria-hidden', 'true');
     avatar.innerHTML = `
-      <img src="images/assistant-logo.png" alt="Yashwanth AI" class="w-full h-full object-cover rounded-md" />
+      <img src="images/assistant-logo.webp" alt="Yashwanth AI" class="w-full h-full object-cover rounded-md" />
     `;
 
     const bubble = document.createElement('div');
