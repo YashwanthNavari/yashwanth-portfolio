@@ -499,121 +499,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
-const particleController = (() => {
-    let canvas, ctx, animationFrame;
-    let particles = [];
-    const particleCount = 60;
-    const connectionDistance = 150;
-    const mouseParams = { x: null, y: null, radius: 150 };
-
-    const init = () => {
-        // Only run on desktop for performance
-        if (window.innerWidth < 768) return;
-
-        canvas = document.createElement('canvas');
-        canvas.id = 'particle-canvas';
-        canvas.className = 'fixed top-0 left-0 w-full h-full pointer-events-none z-[-15] opacity-30';
-        document.body.prepend(canvas);
-        ctx = canvas.getContext('2d');
-
-        resize();
-        window.addEventListener('resize', resize);
-        document.addEventListener('mousemove', (e) => {
-            mouseParams.x = e.x;
-            mouseParams.y = e.y;
-        });
-        document.addEventListener('mouseleave', () => {
-            mouseParams.x = null;
-            mouseParams.y = null;
-        });
-
-        initParticles();
-        animate();
-    };
-
-    const resize = () => {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-    };
-
-    const initParticles = () => {
-        particles = [];
-        for (let i = 0; i < particleCount; i++) {
-            particles.push({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                vx: (Math.random() - 0.5) * 0.5,
-                vy: (Math.random() - 0.5) * 0.5,
-                size: Math.random() * 2 + 1
-            });
-        }
-    };
-
-    const animate = () => {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        const isDark = document.documentElement.classList.contains('dark');
-        ctx.fillStyle = isDark ? '#ffffff' : '#3b82f6';
-        ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(59, 130, 246, 0.1)';
-
-        particles.forEach(p => {
-            // Update
-            p.x += p.vx;
-            p.y += p.vy;
-
-            // Bounce
-            if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-            if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-
-            // Mouse interaction
-            if (mouseParams.x != null) {
-                let dx = mouseParams.x - p.x;
-                let dy = mouseParams.y - p.y;
-                let distance = Math.sqrt(dx * dx + dy * dy);
-                if (distance < mouseParams.radius) {
-                    const forceDirectionX = dx / distance;
-                    const forceDirectionY = dy / distance;
-                    const force = (mouseParams.radius - distance) / mouseParams.radius;
-                    const directionX = forceDirectionX * force * 0.6;
-                    const directionY = forceDirectionY * force * 0.6;
-                    p.x -= directionX;
-                    p.y -= directionY;
-                }
-            }
-
-            // Draw
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-            ctx.fill();
-        });
-
-        // Connect
-        connect();
-
-        animationFrame = requestAnimationFrame(animate);
-    };
-
-    const connect = () => {
-        for (let a = 0; a < particles.length; a++) {
-            for (let b = a; b < particles.length; b++) {
-                let dx = particles[a].x - particles[b].x;
-                let dy = particles[a].y - particles[b].y;
-                let distance = Math.sqrt(dx * dx + dy * dy);
-
-                if (distance < connectionDistance) {
-                    ctx.lineWidth = 1 - (distance / connectionDistance);
-                    ctx.beginPath();
-                    ctx.moveTo(particles[a].x, particles[a].y);
-                    ctx.lineTo(particles[b].x, particles[b].y);
-                    ctx.stroke();
-                }
-            }
-        }
-    };
-
-    return { init };
-})();
-
 const tiltController = (() => {
     const init = () => {
         const cards = document.querySelectorAll('.tilt-card, .project-item');
@@ -736,7 +621,6 @@ document.addEventListener('DOMContentLoaded', () => {
     commandPaletteController.init();
     spotlightController.init();
     aiWidgetController.init();
-    particleController.init();
     tiltController.init();
     return { init };
 })();
@@ -829,7 +713,6 @@ document.addEventListener('DOMContentLoaded', () => {
     commandPaletteController.init();
     spotlightController.init();
     aiWidgetController.init();
-    particleController.init();
     tiltController.init();
     typerController.init();
     achievementController.init();
