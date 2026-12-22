@@ -153,7 +153,7 @@ const certificationsData = [
         "duration": "~20 hours",
         "certificateId": "CIH-2R2B-PWQU",
         "description": "Completed an advanced course covering agent memory concepts within the Documents, Retrieval and Memory learning pathway.",
-        "image": "certificates/professional/agent-memory.pdf",
+        "image": "certificates/professional/agent-memory.png",
         "link": "certificates/professional/agent-memory.pdf",
         "fileType": "pdf",
         "createdAt": "2026-12-22"
@@ -169,7 +169,7 @@ const certificationsData = [
         "duration": "~16 hours",
         "certificateId": "CIH-RJPC-ZBT7",
         "description": "Completed an advanced course focused on infrastructure for AI agents and production AI systems.",
-        "image": "certificates/professional/infrastructure-for-agents.pdf",
+        "image": "certificates/professional/infrastructure-for-agents.png",
         "link": "certificates/professional/infrastructure-for-agents.pdf",
         "fileType": "pdf",
         "createdAt": "2026-12-22"
@@ -185,7 +185,7 @@ const certificationsData = [
         "duration": "~26 hours",
         "certificateId": "CIH-S5G4-V846",
         "description": "Completed foundational training covering machine learning concepts relevant to working with large language models.",
-        "image": "certificates/professional/machine-learning-foundations-llm.pdf",
+        "image": "certificates/professional/machine-learning-foundations-llm.png",
         "link": "certificates/professional/machine-learning-foundations-llm.pdf",
         "fileType": "pdf",
         "createdAt": "2026-12-22"
@@ -201,7 +201,7 @@ const certificationsData = [
         "duration": "~44 hours",
         "certificateId": "CIH-PYX4-J758",
         "description": "Completed advanced training focused on retrieval and knowledge systems within the AI engineering learning pathway.",
-        "image": "certificates/professional/retrieval-knowledge-systems.pdf",
+        "image": "certificates/professional/retrieval-knowledge-systems.png",
         "link": "certificates/professional/retrieval-knowledge-systems.pdf",
         "fileType": "pdf",
         "createdAt": "2026-12-22"
@@ -495,84 +495,117 @@ function loadCertifications() {
                 return;
             }
 
-            // Professional Certification Gallery Card (Prominent Preview + Clean Editorial Hierarchy)
+            // Professional Certification Gallery 3D Flip Card (Photo-First Front + Structured Back)
             const hasStructuredMeta = Boolean(cert.level || cert.lessons || cert.duration || cert.certificateId);
             const safeTitle = cert.title.replace(/'/g, "\\'");
             const safeCat = cert.category.replace(/'/g, "\\'");
 
-            const previewArea = isPdf
-                ? `
-                <button type="button"
-                    onclick="openCertificateModal({ src: '${cert.link}', title: '${safeTitle}', subtitle: '${safeCat} · ${dateLabel}', type: 'pdf' })"
-                    class="credential-preview-frame w-full h-48 rounded-2xl p-4 flex flex-col justify-between text-left cursor-pointer overflow-hidden"
-                    aria-label="Preview ${cert.title} PDF certificate">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">Official Credential</span>
-                        <span class="px-2 py-0.5 rounded bg-blue-600/10 text-blue-700 dark:text-blue-300 text-[10px] font-mono font-bold uppercase">PDF</span>
-                    </div>
-                    <div class="my-auto py-2">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">${cert.category}</p>
-                        <p class="text-sm font-black text-slate-900 dark:text-white leading-snug line-clamp-2">${cert.title}</p>
-                    </div>
-                    <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-slate-200/80 dark:border-slate-700/80 text-[11px]">
-                        <span class="font-mono font-semibold text-slate-600 dark:text-slate-300 truncate">${cert.certificateId || 'Verified Document'}</span>
-                        ${hasStructuredMeta && cert.level ? `<span class="px-2 py-0.5 rounded bg-white/90 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold shrink-0">${cert.level}</span>` : ''}
-                    </div>
-                </button>`
-                : `
-                <button type="button"
-                    onclick="openCertificateModal({ src: '${cert.image}', title: '${safeTitle}', subtitle: '${safeCat} · ${dateLabel}' })"
-                    class="credential-preview-frame w-full h-48 rounded-2xl p-2.5 flex items-center justify-center cursor-pointer overflow-hidden"
-                    aria-label="Preview ${cert.title} certificate">
-                    <img alt="${cert.title} - ${cert.category}" loading="lazy"
-                        class="credential-preview-img max-h-full max-w-full object-contain rounded-lg shadow-sm"
-                        src="${cert.image}" />
-                </button>`;
+            const modalArgs = isPdf
+                ? `{ src: '${cert.link}', title: '${safeTitle}', subtitle: '${safeCat} · ${dateLabel}', type: 'pdf' }`
+                : `{ src: '${cert.image}', title: '${safeTitle}', subtitle: '${safeCat} · ${dateLabel}' }`;
 
-            const actionFooter = isPdf
+            const backAction = isPdf
                 ? `
-                <button type="button"
-                    onclick="openCertificateModal({ src: '${cert.link}', title: '${safeTitle}', subtitle: '${safeCat} · ${dateLabel}', type: 'pdf' })"
-                    class="credential-action-link inline-flex items-center gap-1.5 text-xs font-bold text-[#0F172A] dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer">
-                    <span>View Credential</span>
-                    <svg class="size-3.5 credential-action-arrow shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                <button type="button" data-no-flip
+                    onclick="openCertificateModal(${modalArgs})"
+                    class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-900 text-xs font-bold transition-colors cursor-pointer">
+                    <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <span>View Certificate</span>
                 </button>
-                <a href="${cert.link}" target="_blank" rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors">
+                <a href="${cert.link}" target="_blank" rel="noopener noreferrer" data-no-flip
+                    class="inline-flex items-center justify-center gap-1 px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-colors">
                     <span>Open PDF</span>
+                    <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                 </a>`
                 : `
-                <button type="button"
-                    onclick="openCertificateModal({ src: '${cert.image}', title: '${safeTitle}', subtitle: '${safeCat} · ${dateLabel}' })"
-                    class="credential-action-link inline-flex items-center gap-1.5 text-xs font-bold text-[#0F172A] dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer">
+                <button type="button" data-no-flip
+                    onclick="openCertificateModal(${modalArgs})"
+                    class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-900 text-xs font-bold transition-colors cursor-pointer">
+                    <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
                     <span>View Certificate</span>
-                    <svg class="size-3.5 credential-action-arrow shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                 </button>
-                <a href="${cert.link}" target="_blank" rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-500 dark:text-blue-400 transition-colors">
+                <a href="${cert.link}" target="_blank" rel="noopener noreferrer" data-no-flip
+                    class="inline-flex items-center justify-center gap-1 px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-colors">
                     <span>Verify</span>
                     <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                 </a>`;
 
             const cardEl = document.createElement('article');
-            cardEl.className = 'credential-showcase-card p-5 flex flex-col justify-between gap-4';
+            cardEl.className = 'flip-card cert-gallery-flip-card group';
+            cardEl.setAttribute('tabindex', '0');
+            cardEl.setAttribute('role', 'button');
+            cardEl.setAttribute('aria-pressed', 'false');
+            cardEl.setAttribute('aria-label', `Flip certificate card for ${cert.title}`);
 
             cardEl.innerHTML = `
-                <div class="space-y-3.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 truncate">${cert.category}</span>
-                        <span class="text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400 shrink-0">${dateLabel}</span>
+                <div class="flip-card-inner">
+                    <div class="flip-card-front flex flex-col justify-between p-5">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 truncate">${cert.category}</span>
+                                <span class="text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400 shrink-0">${dateLabel}</span>
+                            </div>
+                            <div class="credential-preview-frame w-full h-[215px] sm:h-[230px] rounded-2xl p-2.5 flex items-center justify-center overflow-hidden">
+                                <img alt="${cert.title} - ${cert.category}" loading="lazy"
+                                    class="credential-preview-img max-h-full max-w-full object-contain rounded-lg shadow-sm"
+                                    src="${cert.image}" />
+                            </div>
+                            <h3 class="text-base sm:text-[17px] font-black text-[#0F172A] dark:text-white leading-snug line-clamp-2">
+                                ${cert.title}
+                            </h3>
+                        </div>
+                        <div class="pt-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-3">
+                            <button type="button" data-no-flip
+                                onclick="openCertificateModal(${modalArgs})"
+                                class="credential-action-link inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0F172A] hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-900 text-xs font-bold transition-colors cursor-pointer">
+                                <span>View Certificate</span>
+                            </button>
+                            <span class="inline-flex items-center gap-1 text-xs font-bold text-blue-600 dark:text-blue-400">
+                                <span>Details</span>
+                                <svg class="size-3.5 credential-action-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </span>
+                        </div>
                     </div>
-                    ${previewArea}
-                    <h3 class="text-base sm:text-[17px] font-black text-[#0F172A] dark:text-white leading-snug">
-                        ${cert.title}
-                    </h3>
-                </div>
-                <div class="pt-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-3">
-                    ${actionFooter}
+                    <div class="flip-card-back p-6 flex flex-col justify-between">
+                        <div class="space-y-3.5 overflow-y-auto pr-1">
+                            <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-200/70 dark:border-slate-800">
+                                <div class="min-w-0">
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 block truncate mb-1">${cert.category}</span>
+                                    <h3 class="text-base sm:text-lg font-black text-[#0F172A] dark:text-white leading-snug">${cert.title}</h3>
+                                </div>
+                                <button type="button" data-flip-back class="shrink-0 px-2.5 py-1 rounded-lg bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-300 cursor-pointer">Back</button>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5 p-3 rounded-2xl bg-white/75 dark:bg-slate-900/65 border border-slate-200/70 dark:border-slate-800 text-xs">
+                                <div>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">Issued</span>
+                                    <span class="font-bold text-slate-900 dark:text-white">${dateLabel}</span>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">Credential ID</span>
+                                    <span class="font-mono font-bold text-slate-900 dark:text-white truncate block">${cert.certificateId || 'C-' + cert.id.toString().padStart(3, '0')}</span>
+                                </div>
+                                ${hasStructuredMeta && (cert.level || cert.duration) ? `
+                                <div>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">Level</span>
+                                    <span class="font-bold text-slate-900 dark:text-white">${cert.level || 'Verified'}</span>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">Coursework</span>
+                                    <span class="font-bold text-slate-900 dark:text-white">${cert.lessons ? cert.lessons + ' Lessons' : ''}${cert.lessons && cert.duration ? ' · ' : ''}${cert.duration || ''}</span>
+                                </div>` : ''}
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${cert.description}</p>
+                        </div>
+                        <div class="pt-3.5 mt-2 border-t border-slate-200/70 dark:border-slate-800 flex items-center gap-2.5 shrink-0">
+                            ${backAction}
+                        </div>
+                    </div>
                 </div>
             `;
 
+            if (typeof window.bindFlipCardInteractions === 'function') {
+                window.bindFlipCardInteractions(cardEl);
+            }
             container.appendChild(cardEl);
         });
     } catch (error) {

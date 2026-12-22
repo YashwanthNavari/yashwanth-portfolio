@@ -26,6 +26,17 @@
     }
 }
 
+/* Professional Certification Gallery 3D Flip Cards (Photo-First) */
+.flip-card.cert-gallery-flip-card {
+    height: 425px;
+}
+
+@media (min-width: 640px) {
+    .flip-card.cert-gallery-flip-card {
+        height: 445px;
+    }
+}
+
 /* Premium Credential Showcase Card System (Patent, Workshop, Deloitte, Gallery) */
 .credential-showcase-card {
     position: relative;
