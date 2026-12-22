@@ -7,6 +7,36 @@
 // ── Resume Collection Architecture ──────────────────────────────
 const resumeCollection = [
     {
+        id: "software",
+        title: "Software Engineer Resume",
+        fileName: "Software_Engineer_resume.pdf",
+        file: "/resumes/Software_Engineer_resume.pdf",
+        fallbackFile: "resumes/Software_Engineer_resume.pdf",
+        version: "Software Engineer",
+        shortLabel: "Software Eng",
+        icon: "code",
+        badge: "Core SWE",
+        subtitle: "Backend Systems • Python • Algorithms • Architecture",
+        role: "Software Engineer • Backend Systems • Python",
+        description: "Core Software Engineering resume focusing on backend development, scalable architecture, algorithmic problem solving, and software design.",
+        base64Key: "SWE_RESUME_PDF_BASE64"
+    },
+    {
+        id: "fullstack",
+        title: "Full-Stack & Software Resume",
+        fileName: "Navari-Yashwanth-Reddy-Resume-01.pdf",
+        file: "/resumes/Navari-Yashwanth-Reddy-Resume-01.pdf",
+        fallbackFile: "resumes/Navari-Yashwanth-Reddy-Resume-01.pdf",
+        version: "Full-Stack SWE",
+        shortLabel: "Full-Stack",
+        icon: "terminal",
+        badge: "Full-Stack",
+        subtitle: "React • Node.js • Python • Design Patent",
+        role: "Software Engineer • Full-Stack Developer",
+        description: "Comprehensive software engineering resume covering Full-Stack Development, React, Node.js, Python, Government of India Design Patent, and end-to-end engineering.",
+        base64Key: "RESUME_PDF_BASE64"
+    },
+    {
         id: "aiml",
         title: "AI / ML Engineer Resume",
         fileName: "AI_ML_engineer.pdf",
@@ -35,36 +65,6 @@ const resumeCollection = [
         role: "Data Scientist • AI & ML Engineer • Analytics",
         description: "Specialized Data Science resume focusing on Machine Learning, Deep Learning, Statistical Analysis, Computer Vision, and AI-driven solutions.",
         base64Key: "DATA_SCIENCE_RESUME_PDF_BASE64"
-    },
-    {
-        id: "software",
-        title: "Software Engineer Resume",
-        fileName: "Software_Engineer_resume.pdf",
-        file: "/resumes/Software_Engineer_resume.pdf",
-        fallbackFile: "resumes/Software_Engineer_resume.pdf",
-        version: "Software Engineer",
-        shortLabel: "Software Eng",
-        icon: "code",
-        badge: "Core SWE",
-        subtitle: "Backend Systems • Python • Algorithms • Architecture",
-        role: "Software Engineer • Backend Systems • Python",
-        description: "Core Software Engineering resume focusing on backend development, scalable architecture, algorithmic problem solving, and software design.",
-        base64Key: "SWE_RESUME_PDF_BASE64"
-    },
-    {
-        id: "fullstack",
-        title: "Full-Stack & Software Resume",
-        fileName: "Navari-Yashwanth-Reddy-Resume-01.pdf",
-        file: "/resumes/Navari-Yashwanth-Reddy-Resume-01.pdf",
-        fallbackFile: "resumes/Navari-Yashwanth-Reddy-Resume-01.pdf",
-        version: "Full-Stack & AI",
-        shortLabel: "Full-Stack",
-        icon: "terminal",
-        badge: "Full-Stack",
-        subtitle: "React • Node.js • Python • Design Patent",
-        role: "Full-Stack Developer • AI Enthusiast • Data Science",
-        description: "Comprehensive software engineering resume covering Full-Stack Development, React, Node.js, Python, Government of India Design Patent, and end-to-end engineering.",
-        base64Key: "RESUME_PDF_BASE64"
     }
 ];
 
@@ -494,7 +494,7 @@ class ResumeViewer {
                                     </span>
                                 </div>
                                 <p class="text-[10px] sm:text-[11px] text-slate-400 font-mono leading-none mt-0.5">
-                                    Data Scientist • AI/ML Engineer • Full Stack Developer
+                                    Software Engineer
                                 </p>
                             </div>
                         </div>

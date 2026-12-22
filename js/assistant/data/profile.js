@@ -2,8 +2,8 @@ window.NavariAIData = window.NavariAIData || {};
 window.NavariAIData.profile = {
   "name": "Navari Yashwanth Reddy",
   "shortName": "Yashwanth",
-  "title": "AI/ML Engineer & Data Scientist",
-  "tagline": "Engineering Intelligent Systems that Solve Real-World Problems",
+  "title": "Software Engineer",
+  "tagline": "Building Software That Solves Real-World Problems.",
   "education": {
     "degree": "B.Tech in Data Science",
     "institution": "Woxsen University",
@@ -19,18 +19,18 @@ window.NavariAIData.profile = {
     "remote": true
   },
   "availability": {
-    "status": "Available for Full-Time Roles & AI/ML Projects",
+    "status": "Available for Software Engineering Roles",
     "type": [
-      "Full-Time Roles",
-      "AI/ML Engineering",
-      "Data Science",
-      "Full-Stack Development"
+      "Software Engineering",
+      "Full-Stack Development",
+      "Backend Systems",
+      "Full-Time Roles"
     ]
   },
-  "philosophy": "Bridging the gap between cutting-edge machine learning algorithms and robust production engineering. Turning predictive models and Generative AI workflows into scalable, resilient applications.",
+  "philosophy": "Designing, developing, and deploying scalable applications and reliable software systems with clean architecture and modern engineering practices.",
   "summaries": {
-    "elevator": "Navari Yashwanth Reddy is a Data Science and AI/ML engineer based in Hyderabad, specializing in computer vision, Generative AI, predictive modeling, and IoT hardware integration.",
-    "recruiter": "Navari Yashwanth Reddy holds a B.Tech in Data Science from Woxsen University and recently completed a 3-month Data Science with Gen AI internship at Innovexis Pvt. Ltd. (awarded both a certificate and an executive Letter of Recommendation). He is also the registered patent holder for a Govt. of India IoT Connectivity Device Architecture (Design No. 470097-001). He is immediately available for full-time engineering positions.",
-    "detailed": "Navari Yashwanth Reddy is an AI Developer, Data Scientist, and patented IoT inventor. His technical foundation encompasses machine learning (Scikit-Learn, PyTorch, TensorFlow), computer vision (OpenCV, YOLO, CNNs), Generative AI (LLMs, prompt engineering, multi-agent architectures), and full-stack software development (Python, JavaScript, SQL, React, Node.js). He holds an official Govt. of India Design Patent (No. 470097-001), has delivered production ML pipelines at Innovexis, and has built 10+ real-world software and hardware projects."
+    "elevator": "Navari Yashwanth Reddy is a Software Engineer at Woxsen University based in Hyderabad, focused on building scalable applications, backend systems, and modern software solutions.",
+    "recruiter": "Navari Yashwanth Reddy is a Software Engineer (B.Tech in Data Science, Woxsen University) who recently completed a 3-month internship at Innovexis Pvt. Ltd. (awarded both a certificate and an executive Letter of Recommendation). He is also the registered patent holder for a Govt. of India IoT Connectivity Device Architecture (Design No. 470097-001). He is immediately available for full-time software engineering positions.",
+    "detailed": "Navari Yashwanth Reddy is a Software Engineer and patented inventor. His technical foundation spans full-stack application development (JavaScript, TypeScript, React, Node.js, Python, SQL), backend systems, cloud technologies, databases, and applied machine learning and computer vision. He holds an official Govt. of India Design Patent (No. 470097-001) and has built 10+ real-world software and systems projects."
   }
 };

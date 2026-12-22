@@ -36,18 +36,18 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="fixed top-2.5 sm:top-4 md:top-5 left-0 right-0 z-[100] flex justify-center px-3 sm:px-6 w-full pointer-events-none transition-all duration-300" id="main-nav-container">
             <header id="main-nav-header" class="pointer-events-auto flex items-center justify-between rounded-full px-3.5 sm:px-6 py-2 sm:py-2.5 w-full max-w-[76rem] transition-all duration-300 select-none shadow-[0_10px_30px_-4px_rgba(180,205,245,0.25),0_4px_12px_rgba(0,0,0,0.03)]" style="background: linear-gradient(100deg, #F0F6FF 0%, #E8F0FF 50%, #E1EAFE 100%); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.85);">
                 
-                <!-- Brand / Logo Section: Navari Yashwanth / DATA SCIENCE &bull; AI/ML -->
-                <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group shrink-0 pl-0.5 select-none" aria-label="Navari Yashwanth Home">
+                <!-- Brand / Logo Section: Navari Yashwanth Reddy / SOFTWARE ENGINEER -->
+                <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group shrink-0 pl-0.5 select-none" aria-label="Navari Yashwanth Reddy - Software Engineer">
                     <div class="relative shrink-0">
-                        <img src="images/avatar_circle.png" onerror="this.src='https://github.com/YashwanthNavari.png'" alt="Navari Yashwanth Reddy" class="size-8 sm:size-9 rounded-full object-cover ring-2 ring-white/90 shadow-sm group-hover:scale-105 transition-transform duration-200">
+                        <img src="images/avatar_circle.png" onerror="this.src='https://github.com/YashwanthNavari.png'" alt="Navari Yashwanth Reddy - Software Engineer" class="size-8 sm:size-9 rounded-full object-cover ring-2 ring-white/90 shadow-sm group-hover:scale-105 transition-transform duration-200">
                         <span class="absolute -bottom-0.5 -right-0.5 size-2 sm:size-2.5 bg-emerald-500 ring-2 ring-white rounded-full animate-pulse" title="Available for Roles"></span>
                     </div>
                     <div class="flex flex-col justify-center shrink-0">
                         <span class="font-bold text-xs sm:text-[13.5px] tracking-tight text-[#0A192F] font-sans group-hover:text-blue-700 transition-colors leading-tight">
-                            Navari Yashwanth
+                            Navari Yashwanth Reddy
                         </span>
                         <span class="text-[8.5px] sm:text-[9px] font-semibold text-[#5A6E85] uppercase tracking-wider font-sans leading-none pt-0.5">
-                            DATA SCIENCE &bull; AI/ML
+                            SOFTWARE ENGINEER
                         </span>
                     </div>
                 </a>
@@ -115,12 +115,12 @@ document.addEventListener("DOMContentLoaded", () => {
                     <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
                         <div class="flex items-center gap-3">
                             <div class="relative shrink-0">
-                                <img src="images/avatar_circle.png" onerror="this.src='https://github.com/YashwanthNavari.png'" alt="Navari Yashwanth Reddy" class="size-9 rounded-full object-cover ring-2 ring-blue-500/30">
+                                <img src="images/avatar_circle.png" onerror="this.src='https://github.com/YashwanthNavari.png'" alt="Navari Yashwanth Reddy - Software Engineer" class="size-9 rounded-full object-cover ring-2 ring-blue-500/30">
                                 <span class="absolute -bottom-0.5 -right-0.5 size-2.5 bg-emerald-500 ring-2 ring-white dark:ring-[#070b14] rounded-full animate-pulse"></span>
                             </div>
                             <div class="flex flex-col">
-                                <span class="font-bold text-slate-900 dark:text-white text-sm font-sans leading-tight">Navari Yashwanth</span>
-                                <span class="text-[9px] font-semibold text-[#5A6E85] uppercase tracking-wider font-sans">DATA SCIENCE &bull; AI/ML</span>
+                                <span class="font-bold text-slate-900 dark:text-white text-sm font-sans leading-tight">Navari Yashwanth Reddy</span>
+                                <span class="text-[9px] font-semibold text-[#5A6E85] uppercase tracking-wider font-sans">SOFTWARE ENGINEER</span>
                             </div>
                         </div>
 
