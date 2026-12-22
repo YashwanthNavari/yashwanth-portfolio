@@ -180,8 +180,8 @@ class ResumeViewer {
                     type="button"
                     class="version-select-btn w-full text-left p-3.5 sm:p-4 rounded-2xl transition-all duration-200 flex items-center justify-between gap-3 border group cursor-pointer ${
                         isActive 
-                            ? 'bg-gradient-to-r from-blue-600/10 via-indigo-600/10 to-blue-500/5 dark:from-blue-600/20 dark:via-indigo-600/20 dark:to-blue-500/10 border-primary dark:border-blue-500 shadow-md shadow-primary/10 ring-1 ring-primary/40 scale-[1.01]' 
-                            : 'bg-white dark:bg-slate-800/60 border-slate-200/80 dark:border-slate-700/60 hover:bg-slate-50 dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-600'
+                            ? 'bg-gradient-to-r from-blue-600/15 via-indigo-600/10 to-cyan-500/10 dark:from-blue-600/25 dark:via-indigo-600/20 dark:to-blue-500/15 border-blue-500/70 dark:border-blue-400 shadow-md shadow-blue-500/10 ring-1 ring-blue-500/35 backdrop-blur-md' 
+                            : 'bg-white/65 dark:bg-slate-800/55 border-white/85 dark:border-slate-700/60 hover:bg-white/90 dark:hover:bg-slate-800/85 hover:border-blue-400/40 backdrop-blur-sm'
                     }"
                     aria-pressed="${isActive}"
                     aria-label="Switch to ${res.version} Resume">
@@ -537,7 +537,7 @@ class ResumeViewer {
                                 <span class="material-symbols-outlined text-[13px]">verified</span> Patent No. 470097-001
                             </span>
                             <span class="opacity-40">•</span>
-                            <span>📍 Hyderabad, India</span>
+                            <span>Hyderabad, India</span>
                         </div>
                     </div>
                 </div>

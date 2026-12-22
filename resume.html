@@ -45,6 +45,8 @@
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link rel="stylesheet" href="css/premium-effects.css">
     <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/skills-aurora.css">
+    <link rel="stylesheet" href="css/flip-cards.css">
     <script src="js/theme.js"></script>
 
     <script id="tailwind-config">
@@ -224,44 +226,79 @@
             #resume-viewport { overflow: visible !important; height: auto !important; }
             .resume-page-footer { page-break-after: always; color: #1e293b !important; background: #f8fafc !important; border-top: 1px solid #cbd5e1 !important; }
         }
+        .resume-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.375rem 0.8rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(203, 213, 225, 0.75);
+            color: #1e293b;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+        }
+        .resume-pill:hover {
+            transform: translateY(-1px);
+            border-color: rgba(37, 99, 235, 0.45);
+            background: rgba(239, 246, 255, 0.95);
+            color: #1d4ed8;
+        }
+        .dark .resume-pill {
+            background: rgba(30, 41, 59, 0.75);
+            border-color: rgba(71, 85, 105, 0.7);
+            color: #e2e8f0;
+        }
+        .dark .resume-pill:hover {
+            border-color: rgba(56, 189, 248, 0.5);
+            color: #93c5fd;
+        }
+        .resume-reveal {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1), transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .resume-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .resume-reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
     </style>
 
     <!-- Navigation & Common Engine Scripts -->
     <script src="js/nav.js"></script>
 </head>
 
-<body class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col font-sans text-slate-900 dark:text-slate-100 antialiased overflow-x-hidden">
-
-    <!-- Ambient Mesh Glow Background -->
-    <div class="bg-mesh-glow">
-        <div class="mesh-circle-1"></div>
-        <div class="mesh-circle-2"></div>
-    </div>
+<body class="skills-aurora-bg min-h-screen flex flex-col font-sans text-slate-900 dark:text-slate-100 antialiased overflow-x-hidden">
 
     <!-- Main Page Container -->
-    <main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10 flex flex-col gap-6 relative z-10">
+    <main class="flex-grow w-full flex flex-col relative z-10">
 
-        <!-- 1. CAREER SNAPSHOT (Above PDF Viewer) -->
-        <section class="flex flex-col gap-6 pt-2 pb-2">
-            <!-- Header Title & Professional Positioning -->
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-slate-200/60 dark:border-slate-800/80">
-                <div class="space-y-2">
-                    <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-                        <h1 class="text-3xl sm:text-4xl font-extrabold font-display tracking-tight text-slate-900 dark:text-white">
-                            Career Snapshot
-                        </h1>
-                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-primary/10 text-primary border border-primary/20">
-                            Resume Hub
+        <!-- 1. CAREER SNAPSHOT -->
+        <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-8 flex flex-col gap-7">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-6 border-b border-slate-200/70 dark:border-slate-800/80">
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="px-3 py-1 rounded-full bg-blue-600/10 border border-blue-500/25 text-blue-700 dark:text-blue-300 text-[11px] font-black uppercase tracking-widest" data-shuffle-text>
+                            Resume &amp; Career Portfolio
                         </span>
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300/60 dark:border-slate-700/60">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">
                             Updated 2026
                         </span>
                     </div>
-                    <!-- Positioning line -->
-                    <p class="text-sm sm:text-base font-bold text-primary dark:text-blue-400 font-display">
-                        Software Engineer • Full-Stack &amp; Backend Systems
+                    <h1 class="text-4xl sm:text-5xl font-black font-display tracking-tight text-[#0F172A] dark:text-white">
+                        <span class="masked-heading"><span class="masked-heading-inner">Career <span class="bg-gradient-to-r from-blue-600 via-sky-500 to-teal-500 bg-clip-text text-transparent">Snapshot</span></span></span>
+                    </h1>
+                    <p class="text-sm sm:text-base font-bold text-blue-600 dark:text-blue-400 font-display">
+                        Software Engineer | Full-Stack &amp; Backend Systems
                     </p>
-                    <!-- Supporting Summary -->
                     <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
                         Software Engineer focused on designing, developing, and deploying scalable applications and reliable software systems using full-stack engineering, backend architectures, databases, and cloud technologies.
                     </p>
@@ -269,160 +306,171 @@
             </div>
 
             <!-- Career Snapshot Metrics Grid -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                <!-- Metric 1: Projects Built -->
-                <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/90 shadow-sm hover:border-primary/40 dark:hover:border-primary/40 transition-all group">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="size-8 rounded-lg bg-blue-500/10 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center">
-                            <span class="material-symbols-outlined text-[18px]">terminal</span>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                <div class="aurora-glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="size-10 rounded-xl bg-blue-600/10 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center border border-blue-500/20">
+                            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
                         </span>
-                        <span class="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white group-hover:text-primary transition-colors">10+</span>
+                        <div class="flex items-center gap-1" data-split-flap="10+" aria-label="10+ Projects Built"></div>
                     </div>
-                    <p class="text-xs font-bold text-slate-700 dark:text-slate-200">Projects Built</p>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400">AI, ML & Full-Stack</p>
+                    <div>
+                        <p class="text-sm font-extrabold text-[#0F172A] dark:text-white">Projects Built</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">AI, ML &amp; Full-Stack</p>
+                    </div>
                 </div>
 
-                <!-- Metric 2: AI / ML Focus -->
-                <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/90 shadow-sm hover:border-emerald-500/40 dark:hover:border-emerald-500/40 transition-all group">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="size-8 rounded-lg bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-                            <span class="material-symbols-outlined text-[18px]">psychology</span>
+                <div class="aurora-glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="size-10 rounded-xl bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-500/20">
+                            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4Z"/><path d="M16 14v2a4 4 0 0 1-8 0v-2"/><path d="M12 14v8"/><path d="M8 22h8"/></svg>
                         </span>
-                        <span class="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white group-hover:text-emerald-500 transition-colors">AI / ML</span>
+                        <span class="text-2xl sm:text-3xl font-black font-display text-[#0F172A] dark:text-white">AI / ML</span>
                     </div>
-                    <p class="text-xs font-bold text-slate-700 dark:text-slate-200">Core Specialization</p>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Vision, NLP & Models</p>
+                    <div>
+                        <p class="text-sm font-extrabold text-[#0F172A] dark:text-white">Core Specialization</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Vision, NLP &amp; Models</p>
+                    </div>
                 </div>
 
-                <!-- Metric 3: Design Patent -->
-                <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/90 shadow-sm hover:border-amber-500/40 dark:hover:border-amber-500/40 transition-all group">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="size-8 rounded-lg bg-amber-500/10 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-                            <span class="material-symbols-outlined text-[18px]">verified</span>
+                <div class="aurora-glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="size-10 rounded-xl bg-amber-500/10 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center border border-amber-500/20">
+                            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
                         </span>
-                        <span class="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white group-hover:text-amber-500 transition-colors">1</span>
+                        <div class="flex items-center gap-1" data-split-flap="01" aria-label="1 Government Design Patent"></div>
                     </div>
-                    <p class="text-xs font-bold text-slate-700 dark:text-slate-200">Govt. Design Patent</p>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400">IoT Architecture</p>
+                    <div>
+                        <p class="text-sm font-extrabold text-[#0F172A] dark:text-white">Govt. Design Patent</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">IoT Architecture</p>
+                    </div>
                 </div>
 
-                <!-- Metric 4: Primary Language -->
-                <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/90 shadow-sm hover:border-purple-500/40 dark:hover:border-purple-500/40 transition-all group">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="size-8 rounded-lg bg-purple-500/10 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center">
-                            <span class="material-symbols-outlined text-[18px]">code</span>
+                <div class="aurora-glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-3">
+                    <div class="flex items-center justify-between">
+                        <span class="size-10 rounded-xl bg-purple-500/10 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center border border-purple-500/20">
+                            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
                         </span>
-                        <span class="text-2xl sm:text-3xl font-black font-display text-slate-900 dark:text-white group-hover:text-purple-500 transition-colors">Python</span>
+                        <span class="text-2xl sm:text-3xl font-black font-display text-[#0F172A] dark:text-white">Python</span>
                     </div>
-                    <p class="text-xs font-bold text-slate-700 dark:text-slate-200">Primary Language</p>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Data, ML & Backend</p>
+                    <div>
+                        <p class="text-sm font-extrabold text-[#0F172A] dark:text-white">Primary Language</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Data, ML &amp; Backend</p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- 2. RESUME WORKSPACE (Two-Column Layout: Select Profile Panel Left + PDF Viewer Right) -->
-        <section class="w-full flex-grow flex flex-col pt-1">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start w-full">
-                
-                <!-- LEFT COLUMN: SELECT PROFILE PANEL (28-32% Proportions) -->
-                <div class="lg:col-span-4 xl:col-span-4 flex flex-col gap-4">
-                    <div class="p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800/90 shadow-sm relative overflow-hidden flex flex-col gap-4">
-                        
+        <!-- FULL-BLEED EDGE-TO-EDGE ANIMATED TEXT RIBBON -->
+        <section class="full-bleed-text-ribbon my-2" aria-label="Core engineering competencies ribbon">
+            <svg class="ribbon-svg" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                    <linearGradient id="resumeRibbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#1D4ED8" />
+                        <stop offset="48%" stop-color="#4F46E5" />
+                        <stop offset="100%" stop-color="#7C3AED" />
+                    </linearGradient>
+                    <path id="resumeRibbonPath" d="M -220 90 Q 160 22, 540 90 T 1300 90 T 2060 90" />
+                </defs>
+                <use href="#resumeRibbonPath" fill="none" stroke="url(#resumeRibbonGrad)" stroke-width="58" stroke-linecap="round" />
+                <text class="ribbon-text" dy="8" text-anchor="start">
+                    <textPath id="resume-ribbon-textpath" href="#resumeRibbonPath" startOffset="0%" data-curved-text-loop>
+                        SOFTWARE ENGINEERING &#10022; ARTIFICIAL INTELLIGENCE &#10022; DATA SCIENCE &#10022; FULL-STACK DEVELOPMENT &#10022; CLOUD ENGINEERING &#10022; SYSTEM ARCHITECTURE &#10022; SOFTWARE ENGINEERING &#10022; ARTIFICIAL INTELLIGENCE &#10022; DATA SCIENCE &#10022; FULL-STACK DEVELOPMENT &#10022;
+                    </textPath>
+                </text>
+            </svg>
+        </section>
+
+        <!-- 2. RESUME WORKSPACE (Two-Column Layout: Profile Selector + LinkedIn Left | Floating Document Viewer Right) -->
+        <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start w-full">
+
+                <!-- LEFT COLUMN: SELECT PROFILE + LINKEDIN SHOWCASE -->
+                <div class="lg:col-span-4 flex flex-col gap-5">
+                    <div class="aurora-glass-card p-5 sm:p-6 rounded-3xl relative overflow-hidden flex flex-col gap-4">
                         <!-- Panel Header -->
-                        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80 pb-3">
+                        <div class="flex items-center justify-between border-b border-slate-200/70 dark:border-slate-800/80 pb-3.5">
                             <div class="flex items-center gap-2.5">
-                                <span class="size-8 rounded-xl bg-primary/10 dark:bg-primary/20 text-primary dark:text-blue-400 flex items-center justify-center">
-                                    <span class="material-symbols-outlined text-[18px]">account_box</span>
+                                <span class="size-9 rounded-xl bg-blue-600/10 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center border border-blue-500/20">
+                                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                                 </span>
                                 <div>
-                                    <h2 class="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 font-display">Select Profile</h2>
-                                    <p class="text-sm font-bold font-display text-slate-900 dark:text-white">Resume Focus</p>
+                                    <h2 class="text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 font-display" data-shuffle-text>Select Profile</h2>
+                                    <p class="text-sm font-bold font-display text-[#0F172A] dark:text-white">Resume Focus</p>
                                 </div>
                             </div>
-                            <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+                            <span class="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-white/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">
                                 4 Profiles
                             </span>
                         </div>
 
                         <!-- Interactive Profile Switcher List (Hydrated dynamically by resume-viewer.js) -->
-                        <div id="resume-version-selector-container" class="flex flex-col gap-2.5">
-                            <!-- Dynamic interactive buttons will be rendered here -->
-                        </div>
+                        <div id="resume-version-selector-container" class="flex flex-col gap-2.5"></div>
 
                         <!-- Description & Active Metadata -->
-                        <div class="pt-2 border-t border-slate-100 dark:border-slate-800/80 space-y-3">
-                            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                        <div class="pt-3 border-t border-slate-200/70 dark:border-slate-800/80 space-y-3">
+                            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
                                 Choose a resume profile tailored to the role you're reviewing or hiring for.
                             </p>
 
-                            <!-- Active Profile Metadata Box -->
-                            <div id="active-profile-meta-card" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 space-y-2 text-xs">
+                            <div id="active-profile-meta-card" class="p-3.5 rounded-2xl bg-white/70 dark:bg-slate-800/60 border border-white/90 dark:border-slate-700/60 space-y-2 text-xs">
                                 <div class="flex items-center justify-between">
                                     <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Format</span>
-                                    <span class="font-mono font-semibold text-slate-700 dark:text-slate-300">PDF • Vector HD</span>
+                                    <span class="font-mono font-semibold text-slate-700 dark:text-slate-300">PDF · Vector HD</span>
                                 </div>
                                 <div class="flex items-center justify-between">
                                     <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Target Focus</span>
-                                    <span id="active-profile-domain-label" class="font-bold text-primary dark:text-blue-400">Data Science</span>
+                                    <span id="active-profile-domain-label" class="font-bold text-blue-600 dark:text-blue-400">Software Engineer</span>
                                 </div>
                             </div>
 
-                            <!-- Quick Action Buttons -->
-                            <div class="grid grid-cols-2 gap-2 pt-0.5">
-                                <a id="side-download-pdf-btn" href="/resumes/data_science_resume.pdf" download="data_science_resume.pdf" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold transition-all border border-slate-200 dark:border-slate-700/80 shadow-sm" aria-label="Download Active Resume PDF">
-                                    <span class="material-symbols-outlined text-[16px]">download</span>
+                            <div class="grid grid-cols-2 gap-2.5 pt-0.5">
+                                <a id="side-download-pdf-btn" href="/resumes/Software_Engineer_resume.pdf" download="Software_Engineer_resume.pdf" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-900 text-xs font-bold transition-all shadow-sm" aria-label="Download Active Resume PDF">
+                                    <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                                     <span>Download</span>
                                 </a>
-                                <a id="side-open-tab-btn" href="/resumes/data_science_resume.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary dark:text-blue-400 text-xs font-bold transition-all border border-primary/20 shadow-sm" aria-label="Open Active Resume PDF in New Tab">
-                                    <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+                                <a id="side-open-tab-btn" href="/resumes/Software_Engineer_resume.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-blue-600/10 hover:bg-blue-600/20 text-blue-700 dark:text-blue-300 text-xs font-bold transition-all border border-blue-500/25" aria-label="Open Active Resume PDF in New Tab">
+                                    <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                                     <span>Open Tab</span>
                                 </a>
                             </div>
                         </div>
-
                     </div>
 
-                    <!-- LinkedIn Profile Badge Card (Faithful to Attachment 2) -->
-                    <div class="rounded-2xl sm:rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800/90 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col">
-                        <!-- Top Banner with LinkedIn Wordmark -->
-                        <div class="bg-[#E8E4DF] dark:bg-[#1E293B] px-5 sm:px-6 py-3 flex items-center justify-between border-b border-slate-300/40 dark:border-slate-800">
+                    <!-- LinkedIn Profile Showcase -->
+                    <div class="aurora-glass-card rounded-3xl overflow-hidden flex flex-col">
+                        <div class="bg-[#E8E4DF]/90 dark:bg-[#1E293B]/90 px-5 sm:px-6 py-3 flex items-center justify-between border-b border-slate-300/40 dark:border-slate-800">
                             <div class="flex items-center select-none">
                                 <span class="font-extrabold text-[22px] tracking-[-0.03em] text-[#0A66C2] font-sans">Linked</span>
                                 <span class="ml-0.5 bg-[#0A66C2] text-white font-black text-xs font-sans px-1.5 py-0.5 rounded-[4px] leading-none flex items-center justify-center">in</span>
                             </div>
-                            <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-slate-700 dark:text-slate-300">
+                            <span class="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-white/60 dark:bg-white/10 text-slate-700 dark:text-slate-300">
                                 Member Profile
                             </span>
                         </div>
 
-                        <!-- Badge Body Content -->
                         <div class="p-5 sm:p-6 flex flex-col gap-3">
-                            <!-- Circular Avatar -->
                             <div class="relative w-fit">
                                 <img src="images/avatar_circle.png" onerror="this.src='https://github.com/YashwanthNavari.png'" alt="Navari Yashwanth reddy" class="size-16 sm:size-20 rounded-full object-cover ring-2 ring-white dark:ring-slate-800 shadow-md">
                                 <span class="absolute bottom-0.5 right-0.5 size-3 bg-emerald-500 ring-2 ring-white dark:ring-slate-900 rounded-full" title="Open to Roles"></span>
                             </div>
 
-                            <!-- Name -->
                             <div>
-                                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-tight font-display">
+                                <h3 class="text-lg sm:text-xl font-bold text-[#0F172A] dark:text-white leading-tight font-display">
                                     Navari Yashwanth reddy
                                 </h3>
                             </div>
 
-                            <!-- Headline / Bio matching Attachment 2 -->
-                            <p class="text-xs sm:text-[13px] text-slate-700 dark:text-slate-300 leading-relaxed font-normal">
+                            <p class="text-xs sm:text-[13px] text-slate-700 dark:text-slate-300 leading-relaxed">
                                 Software Engineer | Full-Stack &amp; Backend Systems | B.Tech @ Woxsen University | Govt. of India Patent Holder | Open to Software Engineering Roles
                             </p>
 
-                            <!-- Affiliation / University -->
                             <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">
                                 Woxsen University
                             </p>
 
-                            <!-- View Profile Action Button -->
                             <div class="pt-1">
-                                <a href="https://www.linkedin.com/in/navari-yashwanth-reddy-4a7065357/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-1.5 rounded-full border-2 border-[#0A66C2] text-[#0A66C2] hover:bg-[#0A66C2] hover:text-white dark:border-blue-400 dark:text-blue-400 dark:hover:bg-blue-600 dark:hover:text-white font-bold text-sm transition-all duration-200 shadow-sm gap-1.5">
+                                <a href="https://www.linkedin.com/in/navari-yashwanth-reddy-4a7065357/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-2 rounded-full border-2 border-[#0A66C2] text-[#0A66C2] hover:bg-[#0A66C2] hover:text-white dark:border-blue-400 dark:text-blue-400 dark:hover:bg-blue-600 dark:hover:text-white font-bold text-xs sm:text-sm transition-all duration-200 shadow-sm gap-1.5">
                                     <span>View profile</span>
                                 </a>
                             </div>
@@ -430,24 +478,19 @@
                     </div>
                 </div>
 
-                <!-- RIGHT COLUMN: RESUME / PDF VIEWER (68-72% Proportions) -->
-                <div class="lg:col-span-8 xl:col-span-8 flex flex-col gap-2">
-                    
-                    <!-- Clean Document Workspace Header -->
-                    <div class="flex items-center justify-between px-1 mb-1">
+                <!-- RIGHT COLUMN: FLOATING DOCUMENT WORKSPACE -->
+                <div class="lg:col-span-8 flex flex-col gap-2.5">
+                    <div class="flex items-center justify-between px-1">
                         <div class="flex items-center gap-2">
                             <span class="size-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                            <span class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider font-display">Resume Document Workspace</span>
+                            <span class="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider font-display" data-shuffle-text>Resume Document Workspace</span>
                         </div>
-                        <span class="text-[11px] font-mono font-medium text-slate-400 dark:text-slate-500 hidden sm:inline-block">High Definition • Continuous Scroll</span>
+                        <span class="text-[11px] font-mono font-medium text-slate-500 dark:text-slate-400 hidden sm:inline-block">High Definition · Continuous Scroll</span>
                     </div>
 
-                    <div id="resume-viewer-container" class="studio-viewer relative w-full h-[720px] sm:h-[800px] md:h-[860px] lg:h-[880px] flex flex-col rounded-2xl md:rounded-3xl border border-slate-800/90 overflow-hidden shadow-2xl bg-[#080D18] transition-all duration-300">
-                        
-                        <!-- Refined Viewer Control Toolbar -->
-                        <div id="viewer-toolbar" class="w-full bg-[#0B1220]/95 backdrop-blur-md border-b border-white/10 px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4 shrink-0 select-none z-30">
-                            
-                            <!-- Left Section: Document Icon & Title -->
+                    <div id="resume-viewer-container" class="studio-viewer relative w-full h-[700px] sm:h-[800px] md:h-[860px] lg:h-[880px] flex flex-col rounded-2xl md:rounded-3xl border border-slate-800/90 overflow-hidden shadow-2xl bg-[#080D18] transition-all duration-300">
+                        <!-- Glass Toolbar -->
+                        <div id="viewer-toolbar" class="w-full bg-[#0B1220]/90 backdrop-blur-xl border-b border-white/10 px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4 shrink-0 select-none z-30">
                             <div class="flex items-center gap-2.5 min-w-0 shrink-0">
                                 <div class="size-8 sm:size-9 rounded-lg bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0 shadow-sm">
                                     <span class="material-symbols-outlined text-[19px] sm:text-[20px]">picture_as_pdf</span>
@@ -462,9 +505,9 @@
                                 </div>
                             </div>
 
-                            <!-- Center Section: Prominent Page Navigation (‹ 1 / 3 ›) -->
+                            <!-- Page Navigation -->
                             <div class="flex items-center gap-1 bg-slate-900/90 border border-white/15 rounded-xl p-1 shadow-inner shrink-0">
-                                <button id="prev-page-btn" class="tooltip-wrap size-8 rounded-lg text-slate-200 hover:text-white hover:bg-slate-800 disabled:opacity-25 disabled:hover:bg-transparent transition-all flex items-center justify-center" data-tooltip="Previous Page (←)" aria-label="Previous Page">
+                                <button id="prev-page-btn" class="tooltip-wrap size-8 rounded-lg text-slate-200 hover:text-white hover:bg-slate-800 disabled:opacity-25 disabled:hover:bg-transparent transition-all flex items-center justify-center" data-tooltip="Previous Page" aria-label="Previous Page">
                                     <span class="material-symbols-outlined text-[20px]">chevron_left</span>
                                 </button>
                                 <div class="px-3 py-0.5 text-xs sm:text-sm font-mono font-bold text-slate-100 flex items-center gap-1.5 whitespace-nowrap select-none">
@@ -472,55 +515,45 @@
                                     <span class="text-slate-500 font-normal text-xs">/</span>
                                     <span id="total-pages-num" class="text-slate-400 text-sm">3</span>
                                 </div>
-                                <button id="next-page-btn" class="tooltip-wrap size-8 rounded-lg text-slate-200 hover:text-white hover:bg-slate-800 disabled:opacity-25 disabled:hover:bg-transparent transition-all flex items-center justify-center" data-tooltip="Next Page (→)" aria-label="Next Page">
+                                <button id="next-page-btn" class="tooltip-wrap size-8 rounded-lg text-slate-200 hover:text-white hover:bg-slate-800 disabled:opacity-25 disabled:hover:bg-transparent transition-all flex items-center justify-center" data-tooltip="Next Page" aria-label="Next Page">
                                     <span class="material-symbols-outlined text-[20px]">chevron_right</span>
                                 </button>
                             </div>
 
-                            <!-- Right Section: Zoom, Fit, Fullscreen, Download, Open -->
+                            <!-- Zoom, Fit, Fullscreen, Download, Open -->
                             <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-                                
-                                <!-- Zoom Controls -->
                                 <div class="hidden sm:flex items-center bg-slate-900/90 border border-white/15 rounded-xl p-1">
-                                    <button id="zoom-out-btn" class="tooltip-wrap size-8 rounded-lg text-slate-200 hover:text-white hover:bg-slate-800 transition-colors flex items-center justify-center" data-tooltip="Zoom Out (Ctrl -)" aria-label="Zoom Out">
+                                    <button id="zoom-out-btn" class="tooltip-wrap size-8 rounded-lg text-slate-200 hover:text-white hover:bg-slate-800 transition-colors flex items-center justify-center" data-tooltip="Zoom Out" aria-label="Zoom Out">
                                         <span class="material-symbols-outlined text-[18px]">remove</span>
                                     </button>
-                                    <span id="zoom-level-text" class="px-2 text-xs font-mono font-bold text-slate-200 min-w-[48px] text-center">
-                                        100%
-                                    </span>
-                                    <button id="zoom-in-btn" class="tooltip-wrap size-8 rounded-lg text-slate-200 hover:text-white hover:bg-slate-800 transition-colors flex items-center justify-center" data-tooltip="Zoom In (Ctrl +)" aria-label="Zoom In">
+                                    <span id="zoom-level-text" class="px-2 text-xs font-mono font-bold text-slate-200 min-w-[48px] text-center">100%</span>
+                                    <button id="zoom-in-btn" class="tooltip-wrap size-8 rounded-lg text-slate-200 hover:text-white hover:bg-slate-800 transition-colors flex items-center justify-center" data-tooltip="Zoom In" aria-label="Zoom In">
                                         <span class="material-symbols-outlined text-[18px]">add</span>
                                     </button>
                                 </div>
 
-                                <!-- Fit to Viewer -->
-                                <button id="fit-width-btn" class="tooltip-wrap size-8 sm:size-9 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-white/15 text-slate-200 hover:text-white transition-colors flex items-center justify-center" data-tooltip="Fit to Viewer (Ctrl 0)" aria-label="Fit to Viewer">
+                                <button id="fit-width-btn" class="tooltip-wrap size-8 sm:size-9 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-white/15 text-slate-200 hover:text-white transition-colors flex items-center justify-center" data-tooltip="Fit to Viewer" aria-label="Fit to Viewer">
                                     <span class="material-symbols-outlined text-[18px]">fit_screen</span>
                                 </button>
 
-                                <!-- Fullscreen Toggle -->
                                 <button id="fullscreen-btn" class="tooltip-wrap size-8 sm:size-9 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-white/15 text-slate-200 hover:text-white transition-colors flex items-center justify-center" data-tooltip="Fullscreen (F)" aria-label="Toggle Fullscreen">
                                     <span class="material-symbols-outlined text-[18px]">fullscreen</span>
                                 </button>
 
                                 <div class="h-5 w-px bg-white/10 mx-0.5 hidden sm:block"></div>
 
-                                <!-- Download Direct PDF -->
-                                <a id="download-pdf-btn" href="/resumes/data_science_resume.pdf" download="data_science_resume.pdf" class="tooltip-wrap size-8 sm:size-9 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-white/15 text-slate-200 hover:text-white transition-colors flex items-center justify-center" data-tooltip="Download PDF" aria-label="Download Resume PDF">
+                                <a id="download-pdf-btn" href="/resumes/Software_Engineer_resume.pdf" download="Software_Engineer_resume.pdf" class="tooltip-wrap size-8 sm:size-9 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-white/15 text-slate-200 hover:text-white transition-colors flex items-center justify-center" data-tooltip="Download PDF" aria-label="Download Resume PDF">
                                     <span class="material-symbols-outlined text-[18px]">download</span>
                                 </a>
 
-                                <!-- Open in New Tab -->
-                                <a id="open-tab-btn" href="/resumes/data_science_resume.pdf" target="_blank" rel="noopener noreferrer" class="tooltip-wrap size-8 sm:size-9 rounded-xl bg-primary/25 hover:bg-primary/40 border border-primary/40 text-blue-300 hover:text-white transition-colors flex items-center justify-center" data-tooltip="Open in New Tab" aria-label="Open PDF in New Browser Tab">
+                                <a id="open-tab-btn" href="/resumes/Software_Engineer_resume.pdf" target="_blank" rel="noopener noreferrer" class="tooltip-wrap size-8 sm:size-9 rounded-xl bg-blue-600/25 hover:bg-blue-600/45 border border-blue-500/40 text-blue-300 hover:text-white transition-colors flex items-center justify-center" data-tooltip="Open in New Tab" aria-label="Open PDF in New Browser Tab">
                                     <span class="material-symbols-outlined text-[18px]">open_in_new</span>
                                 </a>
                             </div>
                         </div>
 
-                        <!-- Document Viewport Area (Fixed Height, Natural Continuous Scrolling) -->
+                        <!-- Document Viewport Area -->
                         <div id="resume-viewport" class="relative w-full flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-6 md:p-8 select-none bg-[#080D18]/90">
-                            
-                            <!-- Loading State Skeleton -->
                             <div id="viewer-loading-state" class="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#080D18]/95 backdrop-blur-sm p-6">
                                 <div class="w-full max-w-[620px] aspect-[1/1.414] rounded-xl border border-white/10 shimmer-pulse flex flex-col items-center justify-center p-8 space-y-6 shadow-2xl">
                                     <div class="size-12 rounded-full border-2 border-primary/30 border-t-primary animate-spin"></div>
@@ -531,7 +564,6 @@
                                 </div>
                             </div>
 
-                            <!-- Error State Fallback -->
                             <div id="viewer-error-state" class="hidden absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#080D18]/95 backdrop-blur-md p-6">
                                 <div class="max-w-md w-full bg-slate-900 border border-slate-700/80 rounded-2xl p-8 text-center space-y-5 shadow-2xl">
                                     <div class="size-14 mx-auto rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
@@ -555,307 +587,314 @@
                                 </div>
                             </div>
 
-                            <!-- Continuous PDF Document Container -->
-                            <div id="pdf-pages-container" class="flex flex-col items-center w-full max-w-full m-auto transition-opacity duration-300 opacity-0 space-y-6 sm:space-y-8 pb-8">
-                                <!-- Dynamic page wrappers & canvases will be injected here -->
-                            </div>
-
+                            <div id="pdf-pages-container" class="flex flex-col items-center w-full max-w-full m-auto transition-opacity duration-300 opacity-0 space-y-6 sm:space-y-8 pb-8"></div>
                         </div>
-
                     </div>
                 </div>
-
             </div>
         </section>
 
         <!-- 3. PROFESSIONAL HIGHLIGHTS -->
-        <section class="mt-8">
-            <div class="flex items-center gap-2 mb-6">
-                <span class="h-6 w-1.5 rounded-full bg-primary"></span>
-                <h2 class="text-2xl font-bold font-display text-slate-900 dark:text-white">Professional Highlights</h2>
+        <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 resume-reveal">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="h-7 w-1.5 rounded-full bg-blue-600"></span>
+                <h2 class="text-2xl sm:text-3xl font-black font-display text-[#0F172A] dark:text-white tracking-tight">
+                    <span class="masked-heading"><span class="masked-heading-inner">Professional Highlights</span></span>
+                </h2>
             </div>
-            
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-                <!-- Card 1: Data Science -->
-                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm hover:-translate-y-1 hover:border-primary/50 transition-all duration-300 flex flex-col justify-between">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <article class="aurora-glass-card rounded-2xl p-6 flex flex-col justify-between gap-4">
                     <div>
-                        <div class="size-10 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4">
-                            <span class="material-symbols-outlined text-2xl">analytics</span>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="size-10 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center border border-blue-500/20">
+                                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                            </span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Analytics</span>
                         </div>
-                        <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-2">Data Science</h3>
-                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                        <h3 class="text-base font-black font-display text-[#0F172A] dark:text-white mb-2">Data Science</h3>
+                        <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed">
                             Data-driven problem solving, exploratory analysis, machine learning, and practical software applications.
                         </p>
                     </div>
-                </div>
+                </article>
 
-                <!-- Card 2: Artificial Intelligence -->
-                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm hover:-translate-y-1 hover:border-emerald-500/50 transition-all duration-300 flex flex-col justify-between">
+                <article class="aurora-glass-card rounded-2xl p-6 flex flex-col justify-between gap-4">
                     <div>
-                        <div class="size-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
-                            <span class="material-symbols-outlined text-2xl">psychology</span>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="size-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-500/20">
+                                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4Z"/><path d="M16 14v2a4 4 0 0 1-8 0v-2"/><path d="M12 14v8"/><path d="M8 22h8"/></svg>
+                            </span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Intelligence</span>
                         </div>
-                        <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-2">Artificial Intelligence</h3>
-                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                        <h3 class="text-base font-black font-display text-[#0F172A] dark:text-white mb-2">Artificial Intelligence</h3>
+                        <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed">
                             Experience building AI-powered applications using machine learning, deep learning, computer vision, Python, TensorFlow, and OpenCV.
                         </p>
                     </div>
-                </div>
+                </article>
 
-                <!-- Card 3: Full-Stack Engineering -->
-                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm hover:-translate-y-1 hover:border-purple-500/50 transition-all duration-300 flex flex-col justify-between">
+                <article class="aurora-glass-card rounded-2xl p-6 flex flex-col justify-between gap-4">
                     <div>
-                        <div class="size-10 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center mb-4">
-                            <span class="material-symbols-outlined text-2xl">layers</span>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="size-10 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center border border-purple-500/20">
+                                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                            </span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Systems</span>
                         </div>
-                        <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-2">Full-Stack Engineering</h3>
-                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                        <h3 class="text-base font-black font-display text-[#0F172A] dark:text-white mb-2">Full-Stack Engineering</h3>
+                        <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed">
                             Building responsive applications and backend systems using React, TypeScript, Node.js, Python, Flask, REST APIs, and databases.
                         </p>
                     </div>
-                </div>
+                </article>
 
-                <!-- Card 4: Innovation -->
-                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm hover:-translate-y-1 hover:border-amber-500/50 transition-all duration-300 flex flex-col justify-between">
+                <article class="aurora-glass-card rounded-2xl p-6 flex flex-col justify-between gap-4">
                     <div>
-                        <div class="size-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4">
-                            <span class="material-symbols-outlined text-2xl">lightbulb</span>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="size-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center border border-amber-500/20">
+                                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+                            </span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Patented</span>
                         </div>
-                        <h3 class="text-base font-bold font-display text-slate-900 dark:text-white mb-2">Innovation</h3>
-                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                        <h3 class="text-base font-black font-display text-[#0F172A] dark:text-white mb-2">Innovation</h3>
+                        <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed">
                             Government of India Design Patent holder with experience developing technology-driven solutions across software and IoT.
                         </p>
                     </div>
-                </div>
+                </article>
             </div>
         </section>
 
         <!-- 4. CORE EXPERTISE -->
-        <section class="mt-8">
-            <div class="flex items-center gap-2 mb-6">
-                <span class="h-6 w-1.5 rounded-full bg-primary"></span>
-                <h2 class="text-2xl font-bold font-display text-slate-900 dark:text-white">Core Expertise</h2>
+        <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 resume-reveal">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="h-7 w-1.5 rounded-full bg-blue-600"></span>
+                <h2 class="text-2xl sm:text-3xl font-black font-display text-[#0F172A] dark:text-white tracking-tight">
+                    <span class="masked-heading"><span class="masked-heading-inner">Core Expertise</span></span>
+                </h2>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <!-- Group 1: Data Science & Analytics -->
-                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-primary/40 transition-colors">
+                <div class="aurora-glass-card rounded-2xl p-6">
                     <div class="flex items-center gap-3 mb-4">
-                        <span class="size-8 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
-                            <span class="material-symbols-outlined text-lg">database</span>
+                        <span class="size-9 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center border border-blue-500/20">
+                            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
                         </span>
-                        <h3 class="text-base font-bold font-display text-slate-900 dark:text-white">Data Science & Analytics</h3>
+                        <h3 class="text-base font-black font-display text-[#0F172A] dark:text-white">Data Science &amp; Analytics</h3>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">Python</span>
-                        <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">Pandas</span>
-                        <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">NumPy</span>
-                        <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">EDA</span>
-                        <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">Data Analysis</span>
-                        <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">Machine Learning</span>
-                        <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">Data Visualization</span>
+                        <span class="resume-pill">Python</span>
+                        <span class="resume-pill">Pandas</span>
+                        <span class="resume-pill">NumPy</span>
+                        <span class="resume-pill">EDA</span>
+                        <span class="resume-pill">Data Analysis</span>
+                        <span class="resume-pill">Machine Learning</span>
+                        <span class="resume-pill">Data Visualization</span>
                     </div>
                 </div>
 
-                <!-- Group 2: AI & Machine Learning -->
-                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-emerald-500/40 transition-colors">
+                <div class="aurora-glass-card rounded-2xl p-6">
                     <div class="flex items-center gap-3 mb-4">
-                        <span class="size-8 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-                            <span class="material-symbols-outlined text-lg">smart_toy</span>
+                        <span class="size-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-500/20">
+                            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
                         </span>
-                        <h3 class="text-base font-bold font-display text-slate-900 dark:text-white">AI & Machine Learning</h3>
+                        <h3 class="text-base font-black font-display text-[#0F172A] dark:text-white">AI &amp; Machine Learning</h3>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">Machine Learning</span>
-                        <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">Deep Learning</span>
-                        <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">TensorFlow</span>
-                        <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">OpenCV</span>
-                        <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">Computer Vision</span>
-                        <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">CNN</span>
-                        <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">AI Applications</span>
+                        <span class="resume-pill">Machine Learning</span>
+                        <span class="resume-pill">Deep Learning</span>
+                        <span class="resume-pill">TensorFlow</span>
+                        <span class="resume-pill">OpenCV</span>
+                        <span class="resume-pill">Computer Vision</span>
+                        <span class="resume-pill">CNN</span>
+                        <span class="resume-pill">AI Applications</span>
                     </div>
                 </div>
 
-                <!-- Group 3: Full-Stack Development -->
-                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-purple-500/40 transition-colors">
+                <div class="aurora-glass-card rounded-2xl p-6">
                     <div class="flex items-center gap-3 mb-4">
-                        <span class="size-8 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center">
-                            <span class="material-symbols-outlined text-lg">web</span>
+                        <span class="size-9 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center border border-purple-500/20">
+                            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
                         </span>
-                        <h3 class="text-base font-bold font-display text-slate-900 dark:text-white">Full-Stack Development</h3>
+                        <h3 class="text-base font-black font-display text-[#0F172A] dark:text-white">Full-Stack Development</h3>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">React.js</span>
-                        <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">TypeScript</span>
-                        <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">JavaScript</span>
-                        <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">Node.js</span>
-                        <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">Express.js</span>
-                        <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">Flask</span>
-                        <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">REST APIs</span>
-                        <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">HTML & CSS</span>
+                        <span class="resume-pill">React.js</span>
+                        <span class="resume-pill">TypeScript</span>
+                        <span class="resume-pill">JavaScript</span>
+                        <span class="resume-pill">Node.js</span>
+                        <span class="resume-pill">Express.js</span>
+                        <span class="resume-pill">Flask</span>
+                        <span class="resume-pill">REST APIs</span>
+                        <span class="resume-pill">HTML &amp; CSS</span>
                     </div>
                 </div>
 
-                <!-- Group 4: Data & Software Engineering -->
-                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-amber-500/40 transition-colors">
+                <div class="aurora-glass-card rounded-2xl p-6">
                     <div class="flex items-center gap-3 mb-4">
-                        <span class="size-8 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-                            <span class="material-symbols-outlined text-lg">settings_suggest</span>
+                        <span class="size-9 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center border border-amber-500/20">
+                            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                         </span>
-                        <h3 class="text-base font-bold font-display text-slate-900 dark:text-white">Data & Software Engineering</h3>
+                        <h3 class="text-base font-black font-display text-[#0F172A] dark:text-white">Data &amp; Software Engineering</h3>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">PostgreSQL</span>
-                        <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">MySQL</span>
-                        <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">SQLite</span>
-                        <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">Git & GitHub</span>
-                        <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">Docker</span>
-                        <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">Software Engineering</span>
-                        <span class="px-3 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60">Data Structures & Algorithms</span>
+                        <span class="resume-pill">PostgreSQL</span>
+                        <span class="resume-pill">MySQL</span>
+                        <span class="resume-pill">SQLite</span>
+                        <span class="resume-pill">Git &amp; GitHub</span>
+                        <span class="resume-pill">Docker</span>
+                        <span class="resume-pill">Software Engineering</span>
+                        <span class="resume-pill">Data Structures &amp; Algorithms</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 5. DATA SCIENCE & ENGINEERING FOCUS -->
-        <section class="mt-8 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-slate-900 to-[#0c1527] border border-slate-800 shadow-xl relative overflow-hidden text-white">
-            <div class="relative z-10 space-y-6">
-                <div class="flex items-center gap-2">
-                    <span class="h-6 w-1.5 rounded-full bg-blue-500"></span>
-                    <h2 class="text-xl sm:text-2xl font-bold font-display text-white">Data Science & Engineering Focus</h2>
-                </div>
-                
-                <!-- Visual Pipeline Flow -->
-                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 sm:gap-3 text-center">
-                    <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/80 flex flex-col items-center justify-center gap-1.5 shadow-inner">
-                        <span class="material-symbols-outlined text-blue-400 text-xl">dataset</span>
-                        <span class="text-xs font-bold text-slate-200">Data</span>
+        <!-- 5. DATA SCIENCE & ENGINEERING FOCUS (DARK GLASS CENTERPIECE) -->
+        <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 resume-reveal">
+            <div class="aurora-dark-glass p-6 sm:p-9 rounded-3xl relative overflow-hidden text-white">
+                <div class="relative z-10 space-y-6">
+                    <div class="flex items-center gap-3">
+                        <span class="h-7 w-1.5 rounded-full bg-cyan-400"></span>
+                        <h2 class="text-xl sm:text-2xl font-black font-display text-white" data-shuffle-text>Data Science &amp; Engineering Focus</h2>
                     </div>
-                    <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/80 flex flex-col items-center justify-center gap-1.5 shadow-inner">
-                        <span class="material-symbols-outlined text-emerald-400 text-xl">query_stats</span>
-                        <span class="text-xs font-bold text-slate-200">Analysis</span>
-                    </div>
-                    <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/80 flex flex-col items-center justify-center gap-1.5 shadow-inner">
-                        <span class="material-symbols-outlined text-purple-400 text-xl">memory</span>
-                        <span class="text-xs font-bold text-slate-200">Machine Learning</span>
-                    </div>
-                    <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/80 flex flex-col items-center justify-center gap-1.5 shadow-inner">
-                        <span class="material-symbols-outlined text-amber-400 text-xl">smart_toy</span>
-                        <span class="text-xs font-bold text-slate-200">Intelligent App</span>
-                    </div>
-                    <div class="col-span-2 sm:col-span-1 p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/80 flex flex-col items-center justify-center gap-1.5 shadow-inner">
-                        <span class="material-symbols-outlined text-cyan-400 text-xl">rocket_launch</span>
-                        <span class="text-xs font-bold text-slate-200">Production Software</span>
-                    </div>
-                </div>
 
-                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-medium max-w-3xl">
-                    My focus is on combining data science and software engineering to build practical intelligent applications — from data analysis and machine learning models to usable full-stack products.
-                </p>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 text-center">
+                        <div class="p-4 rounded-2xl bg-slate-800/75 border border-slate-700/80 hover:border-blue-400/50 transition-colors flex flex-col items-center justify-center gap-2">
+                            <svg class="size-5 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+                            <span class="text-xs font-bold text-slate-200">Data</span>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-800/75 border border-slate-700/80 hover:border-emerald-400/50 transition-colors flex flex-col items-center justify-center gap-2">
+                            <svg class="size-5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                            <span class="text-xs font-bold text-slate-200">Analysis</span>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-800/75 border border-slate-700/80 hover:border-purple-400/50 transition-colors flex flex-col items-center justify-center gap-2">
+                            <svg class="size-5 text-purple-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+                            <span class="text-xs font-bold text-slate-200">Machine Learning</span>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-800/75 border border-slate-700/80 hover:border-amber-400/50 transition-colors flex flex-col items-center justify-center gap-2">
+                            <svg class="size-5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            <span class="text-xs font-bold text-slate-200">Intelligent Apps</span>
+                        </div>
+                        <div class="col-span-2 sm:col-span-1 p-4 rounded-2xl bg-slate-800/75 border border-slate-700/80 hover:border-cyan-400/50 transition-colors flex flex-col items-center justify-center gap-2">
+                            <svg class="size-5 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            <span class="text-xs font-bold text-slate-200">Production Software</span>
+                        </div>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-medium max-w-3xl">
+                        My focus is on combining data science and software engineering to build practical intelligent applications — from data analysis and machine learning models to usable full-stack products.
+                    </p>
+                </div>
             </div>
         </section>
 
         <!-- 6. RECRUITER QUICK VIEW -->
-        <section class="mt-8">
-            <div class="flex items-center gap-2 mb-6">
-                <span class="h-6 w-1.5 rounded-full bg-primary"></span>
-                <h2 class="text-2xl font-bold font-display text-slate-900 dark:text-white">Recruiter Quick View</h2>
+        <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 resume-reveal">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="h-7 w-1.5 rounded-full bg-blue-600"></span>
+                <h2 class="text-2xl sm:text-3xl font-black font-display text-[#0F172A] dark:text-white tracking-tight">
+                    <span class="masked-heading"><span class="masked-heading-inner">Recruiter Quick View</span></span>
+                </h2>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-                <!-- Row 1: Primary Focus -->
-                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm">
-                    <span class="text-[11px] font-bold text-primary uppercase tracking-wider block mb-1">Primary Focus</span>
-                    <p class="text-sm font-bold text-slate-900 dark:text-white font-display">Data Science & Artificial Intelligence</p>
+                <div class="aurora-glass-card p-5 rounded-2xl">
+                    <span class="text-[11px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider block mb-1">Primary Focus</span>
+                    <p class="text-sm font-bold text-[#0F172A] dark:text-white font-display">Data Science &amp; Artificial Intelligence</p>
                 </div>
-
-                <!-- Row 2: Secondary Focus -->
-                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm">
-                    <span class="text-[11px] font-bold text-primary uppercase tracking-wider block mb-1">Secondary Focus</span>
-                    <p class="text-sm font-bold text-slate-900 dark:text-white font-display">Full-Stack Development & Software Engineering</p>
+                <div class="aurora-glass-card p-5 rounded-2xl">
+                    <span class="text-[11px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider block mb-1">Secondary Focus</span>
+                    <p class="text-sm font-bold text-[#0F172A] dark:text-white font-display">Full-Stack Development &amp; Software Engineering</p>
                 </div>
-
-                <!-- Row 3: Technical Foundation -->
-                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm">
-                    <span class="text-[11px] font-bold text-primary uppercase tracking-wider block mb-1">Technical Foundation</span>
-                    <p class="text-sm font-bold text-slate-900 dark:text-white font-display">Python • TypeScript • JavaScript • SQL</p>
+                <div class="aurora-glass-card p-5 rounded-2xl">
+                    <span class="text-[11px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider block mb-1">Technical Foundation</span>
+                    <p class="text-sm font-bold text-[#0F172A] dark:text-white font-display">Python · TypeScript · JavaScript · SQL</p>
                 </div>
-
-                <!-- Row 4: AI Stack -->
-                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="aurora-glass-card p-5 rounded-2xl">
                     <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider block mb-1">AI Stack</span>
-                    <p class="text-sm font-bold text-slate-900 dark:text-white font-display">Machine Learning • Deep Learning • TensorFlow • OpenCV</p>
+                    <p class="text-sm font-bold text-[#0F172A] dark:text-white font-display">Machine Learning · Deep Learning · TensorFlow · OpenCV</p>
                 </div>
-
-                <!-- Row 5: Development Stack -->
-                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="aurora-glass-card p-5 rounded-2xl">
                     <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider block mb-1">Development Stack</span>
-                    <p class="text-sm font-bold text-slate-900 dark:text-white font-display">React • Node.js • Flask • PostgreSQL • Docker</p>
+                    <p class="text-sm font-bold text-[#0F172A] dark:text-white font-display">React · Node.js · Flask · PostgreSQL · Docker</p>
                 </div>
-
-                <!-- Row 6: Education & University -->
-                <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm">
-                    <span class="text-[11px] font-bold text-purple-600 dark:text-purple-400 uppercase tracking-wider block mb-1">Education & University</span>
-                    <p class="text-sm font-bold text-slate-900 dark:text-white font-display">B.Tech. in Data Science • Woxsen University</p>
+                <div class="aurora-glass-card p-5 rounded-2xl">
+                    <span class="text-[11px] font-bold text-purple-600 dark:text-purple-400 uppercase tracking-wider block mb-1">Education &amp; University</span>
+                    <p class="text-sm font-bold text-[#0F172A] dark:text-white font-display">B.Tech. in Data Science · Woxsen University</p>
                 </div>
             </div>
         </section>
 
-        <!-- 7. SELECTED ACHIEVEMENT (Patent Highlight) -->
-        <section class="mt-8">
-            <div class="flex items-center gap-2 mb-6">
-                <span class="h-6 w-1.5 rounded-full bg-amber-500"></span>
-                <h2 class="text-2xl font-bold font-display text-slate-900 dark:text-white">Selected Achievement</h2>
+        <!-- 7. SELECTED ACHIEVEMENT (GOLD-ACCENTED SHOWCASE) -->
+        <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 resume-reveal">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="h-7 w-1.5 rounded-full bg-amber-500"></span>
+                <h2 class="text-2xl sm:text-3xl font-black font-display text-[#0F172A] dark:text-white tracking-tight">
+                    <span class="masked-heading"><span class="masked-heading-inner">Selected Achievement</span></span>
+                </h2>
             </div>
 
-            <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-white to-amber-500/5 dark:from-slate-900 dark:to-amber-950/20 border border-amber-500/30 shadow-md">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                    <div class="space-y-2.5 max-w-3xl">
-                        <div class="flex items-center gap-2">
-                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
-                                Official Patent Granted
-                            </span>
-                            <span class="text-xs text-slate-500 dark:text-slate-400 font-mono font-medium">Intellectual Property Office, Govt. of India</span>
-                        </div>
-                        <h3 class="text-xl sm:text-2xl font-black font-display text-slate-900 dark:text-white">
-                            Government of India Design Patent
-                        </h3>
-                        <p class="text-xs sm:text-sm font-mono font-bold text-amber-700 dark:text-amber-400">
-                            IoT Connectivity Device • Patent No. 470097-001
-                        </p>
-                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
-                            Recognized with a Government of India Design Patent for an innovative IoT connectivity device designed to improve communication reliability between smart devices.
-                        </p>
+            <article class="credential-showcase-card is-patent p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="flex-1 space-y-4">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30">
+                            Official Patent Granted
+                        </span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400 font-mono font-medium">Intellectual Property Office, Govt. of India</span>
                     </div>
-
-                    <div class="shrink-0 flex items-center">
-                        <a href="images/certs/patent.jpg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-lg shadow-amber-500/20 hover:-translate-y-0.5 transition-all">
-                            <span class="material-symbols-outlined text-base">workspace_premium</span>
+                    <h3 class="text-2xl sm:text-3xl font-black font-display text-[#0F172A] dark:text-white">
+                        Government of India <span class="text-amber-600 dark:text-amber-400">Design Patent</span>
+                    </h3>
+                    <p class="text-xs sm:text-sm font-mono font-bold text-amber-700 dark:text-amber-400">
+                        IoT Connectivity Device · Patent No. 470097-001
+                    </p>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                        Recognized with a Government of India Design Patent for an innovative IoT connectivity device designed to improve communication reliability between smart devices.
+                    </p>
+                    <div class="pt-1">
+                        <a href="images/certs/patent.jpg" target="_blank" rel="noopener noreferrer" class="credential-action-link inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold shadow-sm transition-all">
+                            <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
                             <span>View Patent Certificate</span>
+                            <svg class="size-3.5 credential-action-arrow shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </a>
                     </div>
                 </div>
-            </div>
+
+                <div class="w-full lg:w-[320px] shrink-0">
+                    <a href="images/certs/patent.jpg" target="_blank" rel="noopener noreferrer" class="credential-preview-frame block rounded-2xl p-3 overflow-hidden" aria-label="Open Government of India Design Patent Certificate">
+                        <img src="images/certs/patent.jpg" onerror="this.src='https://images.unsplash.com/photo-1589254065878-42c9da997008?q=80&w=640&auto=format&fit=crop'" alt="IoT Connectivity Device Design Patent Certificate" class="credential-preview-img w-full max-h-[220px] object-contain rounded-xl shadow-sm" />
+                    </a>
+                </div>
+            </article>
         </section>
 
-        <!-- 8. EXPLORE MY WORK -->
-        <section class="mt-8 mb-6 p-8 sm:p-10 rounded-3xl bg-slate-900 text-white border border-slate-800 shadow-xl text-center space-y-6">
-            <div class="max-w-2xl mx-auto space-y-2">
-                <h2 class="text-2xl sm:text-3xl font-black font-display text-white">Explore My Work</h2>
-                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed font-medium">
-                    Explore the projects and software I have built across data science, artificial intelligence, and full-stack development.
-                </p>
-            </div>
-            
-            <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
-                <a href="projects.html" class="px-6 py-3 rounded-xl bg-primary hover:bg-blue-600 text-white text-xs font-bold transition-all shadow-lg shadow-blue-500/25 flex items-center gap-2 hover:-translate-y-0.5">
-                    <span class="material-symbols-outlined text-base">folder_open</span>
-                    <span>View Projects</span>
-                </a>
-                <a href="https://github.com/YashwanthNavari" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-bold transition-all border border-slate-700 flex items-center gap-2 hover:-translate-y-0.5">
-                    <svg class="size-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                    <span>GitHub ↗</span>
-                </a>
+        <!-- 8. EXPLORE MY WORK + RESTRAINED CURVED LOOP -->
+        <section class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 resume-reveal">
+            <div class="aurora-dark-glass p-8 sm:p-12 rounded-3xl text-center space-y-6 relative overflow-hidden text-white">
+                <div class="max-w-2xl mx-auto space-y-3">
+                    <p class="text-[11px] font-mono font-bold uppercase tracking-[0.2em] text-cyan-300/90">
+                        BUILDING SOFTWARE &#10022; ENGINEERING SOLUTIONS &#10022; REAL-WORLD IMPACT
+                    </p>
+                    <h2 class="text-2xl sm:text-4xl font-black font-display text-white">
+                        <span class="masked-heading"><span class="masked-heading-inner">Explore My Work</span></span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-medium">
+                        Explore the projects and software I have built across data science, artificial intelligence, and full-stack development.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-4 pt-1">
+                    <a href="projects.html" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-all shadow-lg shadow-blue-500/25 flex items-center gap-2">
+                        <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                        <span>View Projects</span>
+                    </a>
+                    <a href="https://github.com/YashwanthNavari" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-bold transition-all border border-slate-700 flex items-center gap-2">
+                        <svg class="size-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        <span>GitHub</span>
+                    </a>
+                </div>
             </div>
         </section>
 
@@ -1033,6 +1072,25 @@
     <script src="js/palette.js"></script>
     <script src="js/premium-animations.js"></script>
     <script src="js/interactions.js"></script>
+    <script src="js/skills-aurora.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.resume-reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.08 });
+                reveals.forEach((el) => observer.observe(el));
+            } else {
+                reveals.forEach((el) => el.classList.add('is-visible'));
+            }
+        });
+    </script>
 </body>
 
 </html>
