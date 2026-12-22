@@ -73,15 +73,12 @@
     <script src="js/nav.js"></script>
 </head>
 
-<body class="bg-[#F8FAFC] dark:bg-background-dark min-h-screen flex flex-col font-display text-slate-900 dark:text-slate-100 overflow-x-hidden relative">
-    <!-- Aurora Glass Ambient Background (3 subtle radial light sources) -->
-    <div aria-hidden="true" class="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-gradient-to-b from-white via-[#F8FAFC] to-white dark:from-[#0a0f1c] dark:via-[#0f172a] dark:to-[#0a0f1c]">
-        <!-- 1. Upper-left: Soft Blue -->
-        <div class="absolute -top-40 -left-40 w-[560px] h-[560px] rounded-full blur-[120px]" style="background: radial-gradient(circle, rgba(59, 130, 246, 0.11) 0%, transparent 70%);"></div>
-        <!-- 2. Upper-right: Light Cyan -->
-        <div class="absolute -top-32 -right-32 w-[520px] h-[520px] rounded-full blur-[120px]" style="background: radial-gradient(circle, rgba(6, 182, 212, 0.10) 0%, transparent 70%);"></div>
-        <!-- 3. Lower-middle: Subtle Lavender -->
-        <div class="absolute bottom-[-180px] left-1/2 -translate-x-1/2 w-[680px] h-[480px] rounded-full blur-[130px]" style="background: radial-gradient(circle, rgba(139, 92, 246, 0.08) 0%, transparent 70%);"></div>
+<body class="bg-[#F3F7FD] dark:bg-background-dark min-h-screen flex flex-col font-display text-slate-900 dark:text-slate-100 overflow-x-hidden relative">
+    <!-- Aurora Glass V2 Atmospheric Background -->
+    <div aria-hidden="true" class="fixed inset-0 pointer-events-none z-0 overflow-hidden" style="background: radial-gradient(ellipse at 12% 15%, rgba(96, 165, 250, 0.24), transparent 40%), radial-gradient(ellipse at 88% 20%, rgba(45, 212, 191, 0.20), transparent 38%), radial-gradient(ellipse at 50% 62%, rgba(167, 139, 250, 0.16), transparent 45%), radial-gradient(ellipse at 75% 90%, rgba(56, 189, 248, 0.15), transparent 40%), #F3F7FD;">
+        <div class="hidden dark:block absolute inset-0 bg-[#0a0f1c]"></div>
+        <div class="hidden dark:block absolute -top-40 -left-40 w-[560px] h-[560px] rounded-full blur-[120px]" style="background: radial-gradient(circle, rgba(59, 130, 246, 0.16) 0%, transparent 70%);"></div>
+        <div class="hidden dark:block absolute -top-32 -right-32 w-[520px] h-[520px] rounded-full blur-[120px]" style="background: radial-gradient(circle, rgba(6, 182, 212, 0.14) 0%, transparent 70%);"></div>
     </div>
 
     <main class="relative z-10 flex-grow w-full px-4 md:px-10 lg:px-28 py-10 md:py-16">
@@ -151,7 +148,7 @@
 
             <!-- ── AI & MACHINE LEARNING ── -->
             <section id="section-ai-ml" class="flex flex-col gap-6">
-                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/55 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-800/70">
+                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/45 dark:bg-slate-900/50 backdrop-blur-md border border-white/85 dark:border-slate-800/70 shadow-[0_4px_18px_rgba(31,56,88,0.05)]">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-1.5 h-7 bg-violet-500 rounded-full shrink-0"></div>
                         <i class="material-symbols-outlined text-violet-600 dark:text-violet-400 text-[20px] shrink-0" aria-hidden="true">neurology</i>
@@ -164,7 +161,7 @@
 
             <!-- ── COMPUTER VISION ── -->
             <section id="section-cv" class="flex flex-col gap-6">
-                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/55 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-800/70">
+                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/45 dark:bg-slate-900/50 backdrop-blur-md border border-white/85 dark:border-slate-800/70 shadow-[0_4px_18px_rgba(31,56,88,0.05)]">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-1.5 h-7 bg-purple-500 rounded-full shrink-0"></div>
                         <i class="material-symbols-outlined text-purple-600 dark:text-purple-400 text-[20px] shrink-0" aria-hidden="true">visibility</i>
@@ -177,7 +174,7 @@
 
             <!-- ── WEB APPLICATIONS ── -->
             <section id="section-web" class="flex flex-col gap-6">
-                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/55 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-800/70">
+                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/45 dark:bg-slate-900/50 backdrop-blur-md border border-white/85 dark:border-slate-800/70 shadow-[0_4px_18px_rgba(31,56,88,0.05)]">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-1.5 h-7 bg-rose-500 rounded-full shrink-0"></div>
                         <i class="material-symbols-outlined text-rose-600 dark:text-rose-400 text-[20px] shrink-0" aria-hidden="true">language</i>
@@ -190,7 +187,7 @@
 
             <!-- ── DESKTOP APPLICATIONS ── -->
             <section id="section-desktop" class="flex flex-col gap-6">
-                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/55 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-800/70">
+                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/45 dark:bg-slate-900/50 backdrop-blur-md border border-white/85 dark:border-slate-800/70 shadow-[0_4px_18px_rgba(31,56,88,0.05)]">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-1.5 h-7 bg-orange-500 rounded-full shrink-0"></div>
                         <i class="material-symbols-outlined text-orange-600 dark:text-orange-400 text-[20px] shrink-0" aria-hidden="true">desktop_windows</i>
@@ -203,7 +200,7 @@
 
             <!-- ── DATA SCIENCE & ANALYTICS ── -->
             <section id="section-data" class="flex flex-col gap-6">
-                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/55 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-800/70">
+                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/45 dark:bg-slate-900/50 backdrop-blur-md border border-white/85 dark:border-slate-800/70 shadow-[0_4px_18px_rgba(31,56,88,0.05)]">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-1.5 h-7 bg-amber-500 rounded-full shrink-0"></div>
                         <i class="material-symbols-outlined text-amber-600 dark:text-amber-400 text-[20px] shrink-0" aria-hidden="true">analytics</i>
@@ -216,7 +213,7 @@
 
             <!-- ── IoT & SMART SYSTEMS ── -->
             <section id="section-iot" class="flex flex-col gap-6">
-                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/55 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-800/70">
+                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/45 dark:bg-slate-900/50 backdrop-blur-md border border-white/85 dark:border-slate-800/70 shadow-[0_4px_18px_rgba(31,56,88,0.05)]">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-1.5 h-7 bg-emerald-500 rounded-full shrink-0"></div>
                         <i class="material-symbols-outlined text-emerald-600 dark:text-emerald-400 text-[20px] shrink-0" aria-hidden="true">sensors</i>
@@ -229,7 +226,7 @@
 
             <!-- ── HEALTHCARE ── -->
             <section id="section-healthcare" class="flex flex-col gap-6">
-                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/55 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-800/70">
+                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/45 dark:bg-slate-900/50 backdrop-blur-md border border-white/85 dark:border-slate-800/70 shadow-[0_4px_18px_rgba(31,56,88,0.05)]">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-1.5 h-7 bg-red-500 rounded-full shrink-0"></div>
                         <i class="material-symbols-outlined text-red-600 dark:text-red-400 text-[20px] shrink-0" aria-hidden="true">medical_services</i>
@@ -242,7 +239,7 @@
 
             <!-- ── SYSTEMS PROGRAMMING ── -->
             <section id="section-systems" class="flex flex-col gap-6">
-                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/55 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-800/70">
+                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/45 dark:bg-slate-900/50 backdrop-blur-md border border-white/85 dark:border-slate-800/70 shadow-[0_4px_18px_rgba(31,56,88,0.05)]">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-1.5 h-7 bg-blue-500 rounded-full shrink-0"></div>
                         <i class="material-symbols-outlined text-blue-600 dark:text-blue-400 text-[20px] shrink-0" aria-hidden="true">memory</i>
@@ -255,7 +252,7 @@
 
             <!-- ── SMART CITY & AUTOMATION ── -->
             <section id="section-smartcity" class="flex flex-col gap-6">
-                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/55 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-800/70">
+                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/45 dark:bg-slate-900/50 backdrop-blur-md border border-white/85 dark:border-slate-800/70 shadow-[0_4px_18px_rgba(31,56,88,0.05)]">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-1.5 h-7 bg-sky-500 rounded-full shrink-0"></div>
                         <i class="material-symbols-outlined text-sky-600 dark:text-sky-400 text-[20px] shrink-0" aria-hidden="true">location_city</i>
@@ -268,7 +265,7 @@
 
             <!-- ── DEVELOPER TOOLS ── -->
             <section id="section-devtools" class="flex flex-col gap-6">
-                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/55 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-800/70">
+                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/45 dark:bg-slate-900/50 backdrop-blur-md border border-white/85 dark:border-slate-800/70 shadow-[0_4px_18px_rgba(31,56,88,0.05)]">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-1.5 h-7 bg-indigo-500 rounded-full shrink-0"></div>
                         <i class="material-symbols-outlined text-indigo-600 dark:text-indigo-400 text-[20px] shrink-0" aria-hidden="true">build</i>

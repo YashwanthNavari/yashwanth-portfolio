@@ -30,14 +30,15 @@
         transform: rotateY(180deg) translateY(-4px);
     }
 
-    .flip-card:hover .flip-card-front {
-        pointer-events: none;
-    }
-
+    .flip-card:hover .flip-card-front,
     .flip-card:hover .flip-card-back {
         pointer-events: auto;
-        border-color: rgba(37, 99, 235, 0.32);
-        box-shadow: 0 18px 48px rgba(30, 64, 120, 0.14), 0 4px 14px rgba(13, 148, 136, 0.08);
+        border-color: rgba(56, 189, 248, 0.55);
+        box-shadow: 0 16px 44px rgba(31, 56, 88, 0.13), 0 28px 68px rgba(37, 99, 235, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .flip-card:hover .flip-card-front {
+        pointer-events: none;
     }
 
     .dark .flip-card:hover .flip-card-back {
@@ -92,59 +93,60 @@
     pointer-events: auto;
 }
 
-@supports (backdrop-filter: blur(18px)) or (-webkit-backdrop-filter: blur(18px)) {
+@supports (backdrop-filter: blur(24px)) or (-webkit-backdrop-filter: blur(24px)) {
     .flip-card-front {
-        background: rgba(255, 255, 255, 0.68);
-        backdrop-filter: blur(18px) saturate(140%);
-        -webkit-backdrop-filter: blur(18px) saturate(140%);
-        border: 1px solid rgba(255, 255, 255, 0.85);
-        box-shadow: 0 8px 32px rgba(31, 56, 88, 0.07), 0 2px 8px rgba(31, 56, 88, 0.04), inset 0 0 0 1px rgba(59, 130, 246, 0.10);
+        background: rgba(255, 255, 255, 0.42);
+        backdrop-filter: blur(24px) saturate(170%);
+        -webkit-backdrop-filter: blur(24px) saturate(170%);
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        box-shadow: 0 8px 32px rgba(31, 56, 88, 0.09), 0 24px 60px rgba(59, 130, 246, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(59, 130, 246, 0.12);
     }
 
     .flip-card-back {
-        background: rgba(255, 255, 255, 0.82);
-        backdrop-filter: blur(18px) saturate(140%);
-        -webkit-backdrop-filter: blur(18px) saturate(140%);
-        border: 1px solid rgba(59, 130, 246, 0.22);
-        box-shadow: 0 12px 36px rgba(31, 56, 88, 0.09), 0 2px 8px rgba(31, 56, 88, 0.04);
+        background: rgba(248, 250, 255, 0.56);
+        backdrop-filter: blur(24px) saturate(170%);
+        -webkit-backdrop-filter: blur(24px) saturate(170%);
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        box-shadow: 0 10px 36px rgba(31, 56, 88, 0.10), 0 24px 60px rgba(59, 130, 246, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(59, 130, 246, 0.18);
     }
 
     @media (max-width: 639px) {
         .flip-card-front,
         .flip-card-back {
-            backdrop-filter: blur(10px) saturate(125%);
-            -webkit-backdrop-filter: blur(10px) saturate(125%);
+            backdrop-filter: blur(14px) saturate(140%);
+            -webkit-backdrop-filter: blur(14px) saturate(140%);
         }
     }
 }
 
 /* Aurora Glass Page Elements (Scoped to Projects Page) */
 .aurora-filter-btn {
-    background: rgba(255, 255, 255, 0.72);
-    border: 1px solid rgba(203, 213, 225, 0.8);
+    background: rgba(255, 255, 255, 0.48);
+    border: 1px solid rgba(255, 255, 255, 0.9);
     color: #0F172A;
-    box-shadow: 0 2px 10px rgba(31, 56, 88, 0.04);
+    box-shadow: 0 4px 14px rgba(31, 56, 88, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
 }
 
-@supports (backdrop-filter: blur(12px)) {
+@supports (backdrop-filter: blur(16px)) {
     .aurora-filter-btn {
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(16px) saturate(150%);
+        -webkit-backdrop-filter: blur(16px) saturate(150%);
     }
 }
 
 .aurora-filter-btn:hover {
-    background: rgba(255, 255, 255, 0.92);
-    border-color: rgba(59, 130, 246, 0.38);
-    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
+    background: rgba(255, 255, 255, 0.72);
+    border-color: rgba(59, 130, 246, 0.45);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.10);
+    transform: translateY(-1px);
 }
 
 .aurora-filter-btn.active-filter {
-    background: rgba(219, 234, 254, 0.85);
-    border-color: rgba(37, 99, 235, 0.55);
+    background: rgba(219, 234, 254, 0.72);
+    border-color: rgba(37, 99, 235, 0.65);
     color: #1D4ED8;
-    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.14);
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .dark .aurora-filter-btn {
@@ -202,17 +204,19 @@
     border-color: rgba(56, 189, 248, 0.32);
 }
 
-/* Subtle upper glass reflection (non-blocking) */
+/* Visible diagonal glass reflection (non-blocking) */
 .flip-card-front::before,
 .flip-card-back::before {
     content: "";
     position: absolute;
     inset: 0;
+    border-radius: inherit;
     background: linear-gradient(
-        165deg,
-        rgba(255, 255, 255, 0.48) 0%,
-        rgba(255, 255, 255, 0.10) 28%,
-        transparent 52%
+        135deg,
+        rgba(255, 255, 255, 0.62) 0%,
+        rgba(255, 255, 255, 0.20) 26%,
+        rgba(255, 255, 255, 0.04) 48%,
+        transparent 62%
     );
     pointer-events: none;
     z-index: 1;
