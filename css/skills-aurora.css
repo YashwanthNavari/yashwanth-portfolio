@@ -1,0 +1,271 @@
+/* Engineering Capabilities V2 — Aurora Glass + Typography Animations */
+
+/* 1. Atmospheric Background */
+.skills-aurora-bg {
+    background:
+        radial-gradient(ellipse at 12% 14%, rgba(96, 165, 250, 0.22), transparent 40%),
+        radial-gradient(ellipse at 88% 18%, rgba(45, 212, 191, 0.18), transparent 38%),
+        radial-gradient(ellipse at 50% 55%, rgba(167, 139, 250, 0.14), transparent 46%),
+        radial-gradient(ellipse at 78% 88%, rgba(56, 189, 248, 0.15), transparent 42%),
+        #F3F7FD;
+}
+
+.dark .skills-aurora-bg {
+    background:
+        radial-gradient(ellipse at 12% 14%, rgba(37, 99, 235, 0.16), transparent 40%),
+        radial-gradient(ellipse at 88% 18%, rgba(20, 184, 166, 0.12), transparent 38%),
+        #0a0f1c;
+}
+
+/* 2. Frosted Glass Cards */
+.aurora-glass-card {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    box-shadow:
+        0 8px 32px rgba(31, 56, 88, 0.07),
+        0 20px 50px rgba(59, 130, 246, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 280ms ease,
+                box-shadow 280ms ease;
+}
+
+@supports (backdrop-filter: blur(22px)) or (-webkit-backdrop-filter: blur(22px)) {
+    .aurora-glass-card {
+        background: rgba(255, 255, 255, 0.48);
+        backdrop-filter: blur(22px) saturate(160%);
+        -webkit-backdrop-filter: blur(22px) saturate(160%);
+    }
+
+    @media (max-width: 639px) {
+        .aurora-glass-card {
+            backdrop-filter: blur(12px) saturate(135%);
+            -webkit-backdrop-filter: blur(12px) saturate(135%);
+        }
+    }
+}
+
+.aurora-glass-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.58) 0%,
+        rgba(255, 255, 255, 0.16) 28%,
+        transparent 56%
+    );
+    pointer-events: none;
+    z-index: 1;
+}
+
+.aurora-glass-card > * {
+    position: relative;
+    z-index: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .aurora-glass-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(59, 130, 246, 0.42);
+        box-shadow:
+            0 14px 40px rgba(31, 56, 88, 0.11),
+            0 24px 56px rgba(59, 130, 246, 0.08),
+            inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+}
+
+.dark .aurora-glass-card {
+    background: rgba(15, 23, 42, 0.72);
+    border-color: rgba(148, 163, 184, 0.18);
+    box-shadow: 0 12px 36px rgba(2, 6, 23, 0.45);
+}
+
+.dark .aurora-glass-card::before {
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.09) 0%,
+        rgba(255, 255, 255, 0.02) 28%,
+        transparent 56%
+    );
+}
+
+/* Dark contrast card variant (for What I Build / Problems I Love Solving) */
+.aurora-dark-glass-card {
+    position: relative;
+    overflow: hidden;
+    background: rgba(11, 19, 36, 0.92);
+    border: 1px solid rgba(59, 130, 246, 0.22);
+    box-shadow:
+        0 12px 36px rgba(15, 23, 42, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 280ms ease,
+                box-shadow 280ms ease;
+}
+
+.aurora-dark-glass-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.10) 0%,
+        rgba(255, 255, 255, 0.02) 30%,
+        transparent 55%
+    );
+    pointer-events: none;
+    z-index: 1;
+}
+
+.aurora-dark-glass-card > * {
+    position: relative;
+    z-index: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .aurora-dark-glass-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(56, 189, 248, 0.45);
+        box-shadow: 0 18px 44px rgba(15, 23, 42, 0.24);
+    }
+}
+
+/* Compact Glass Tech Pill */
+.aurora-tech-pill {
+    background: rgba(255, 255, 255, 0.70);
+    border: 1px solid rgba(203, 213, 225, 0.65);
+    transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+
+.aurora-tech-pill:hover {
+    background: rgba(255, 255, 255, 0.95);
+    border-color: rgba(37, 99, 235, 0.42);
+    transform: translateY(-1px);
+}
+
+.dark .aurora-tech-pill {
+    background: rgba(30, 41, 59, 0.75);
+    border-color: rgba(71, 85, 105, 0.6);
+}
+
+/* 3. Masked Heading Reveal */
+.masked-heading {
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: bottom;
+}
+
+.masked-heading-inner {
+    display: inline-block;
+    transform: translateY(105%);
+    opacity: 0;
+    transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 650ms ease;
+    will-change: transform, opacity;
+}
+
+.masked-heading.is-revealed .masked-heading-inner {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* 4. Text Loop Animation (Hero Identity) */
+.text-loop-viewport {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: 1.85rem;
+    overflow: hidden;
+    vertical-align: middle;
+}
+
+.text-loop-phrase {
+    display: inline-block;
+    transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 420ms ease;
+    will-change: transform, opacity;
+}
+
+.text-loop-phrase.is-exiting {
+    transform: translateY(-100%);
+    opacity: 0;
+}
+
+.text-loop-phrase.is-entering {
+    transform: translateY(100%);
+    opacity: 0;
+}
+
+/* 5. Mechanical Split-Flap Display (Dark Navy with White Typography) */
+.split-flap-board {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.split-flap-cell {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.1rem;
+    height: 2.6rem;
+    border-radius: 0.5rem;
+    background: linear-gradient(180deg, #0f172a 0%, #0b1324 50%, #080e1c 100%);
+    color: #ffffff;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    box-shadow: 0 4px 12px rgba(2, 6, 23, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+}
+
+.split-flap-cell::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: rgba(2, 6, 23, 0.85);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+}
+
+.split-flap-cell.is-flipping {
+    animation: splitFlapTick 150ms ease-in-out;
+}
+
+@keyframes splitFlapTick {
+    0% { transform: rotateX(0deg); }
+    50% { transform: rotateX(-68deg); opacity: 0.75; }
+    100% { transform: rotateX(0deg); opacity: 1; }
+}
+
+/* 6. Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .masked-heading-inner {
+        transform: none !important;
+        opacity: 1 !important;
+        transition: none !important;
+    }
+
+    .text-loop-phrase,
+    .aurora-glass-card,
+    .aurora-dark-glass-card,
+    .aurora-tech-pill {
+        transition: none !important;
+        transform: none !important;
+    }
+
+    .split-flap-cell.is-flipping {
+        animation: none !important;
+    }
+}
