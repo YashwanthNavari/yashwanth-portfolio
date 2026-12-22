@@ -42,13 +42,16 @@
         const el = document.getElementById('identity-text-loop');
         if (!el) return;
 
-        const phrases = [
-            'Software Engineer',
-            'Full-Stack Developer',
-            'AI & Machine Learning Enthusiast',
-            'Data Science Developer',
-            'Backend Systems Engineer'
-        ];
+        const customPhrases = el.getAttribute('data-loop-phrases');
+        const phrases = customPhrases
+            ? customPhrases.split('|').map(s => s.trim()).filter(Boolean)
+            : [
+                'Software Engineer',
+                'Full-Stack Developer',
+                'AI & Machine Learning Enthusiast',
+                'Data Science Developer',
+                'Backend Systems Engineer'
+            ];
 
         let idx = 0;
         let timer = null;

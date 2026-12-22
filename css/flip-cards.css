@@ -15,6 +15,27 @@
     }
 }
 
+/* Compact variant for Certifications & Hackathons Gallery */
+.flip-card.cert-flip-card {
+    height: 360px;
+}
+
+@media (min-width: 640px) {
+    .flip-card.cert-flip-card {
+        height: 375px;
+    }
+}
+
+.flip-card.cert-flip-card-compact {
+    height: 325px;
+}
+
+@media (min-width: 640px) {
+    .flip-card.cert-flip-card-compact {
+        height: 340px;
+    }
+}
+
 .flip-card-inner {
     position: relative;
     width: 100%;

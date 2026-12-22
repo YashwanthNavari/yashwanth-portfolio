@@ -33,6 +33,8 @@
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link rel="stylesheet" href="css/premium-effects.css">
     <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/flip-cards.css">
+    <link rel="stylesheet" href="css/skills-aurora.css">
     <script src="js/theme.js"></script>
         <script id="tailwind-config">
         tailwind.config = {
@@ -103,523 +105,392 @@
     <script src="js/nav.js"></script>
 </head>
 
-<body
-    class="bg-background-light dark:bg-background-dark text-[#111318] dark:text-white font-display overflow-x-hidden antialiased">
+<body class="skills-aurora-bg text-[#0F172A] dark:text-white font-display overflow-x-hidden antialiased">
     <div class="relative flex flex-col min-h-screen">
-        <main class="flex-grow relative overflow-hidden z-10">
-            <!-- Ambient Glowing Backgrounds -->
-            <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] pointer-events-none -z-10"></div>
-            <div class="absolute top-1/3 left-0 w-[400px] h-[400px] bg-amber-500/10 rounded-full blur-[120px] pointer-events-none -z-10"></div>
-            <div class="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-[150px] pointer-events-none -z-10"></div>
+        <main class="flex-grow relative z-10">
+            <div class="layout-container flex flex-col items-center w-full pb-16">
 
-            <div class="layout-container flex flex-col items-center w-full pb-20">
-                <!-- Hero Section -->
-                <div class="w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-20 fade-in-up">
-                    <div class="flex flex-col gap-6 text-center mx-auto max-w-3xl">
-                        <div class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 w-fit mx-auto shadow-sm">
-                            <span class="material-symbols-outlined text-primary text-sm">workspace_premium</span>
-                            <span class="text-xs font-black text-primary tracking-widest uppercase">Verified Expertise</span>
+                <!-- 01. HERO + UNIFIED SPLIT-FLAP STATISTICS -->
+                <section class="w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-8 md:pt-12 pb-10 space-y-8" aria-label="Credentials and Achievements Introduction">
+                    <div class="flex flex-col gap-4 max-w-3xl">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-blue-200/80 dark:border-blue-800/60 text-primary text-xs font-bold w-fit uppercase tracking-widest shadow-xs">
+                            <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                            <span data-shuffle-text>VERIFIED CREDENTIALS</span>
                         </div>
-                        <h1 class="text-5xl md:text-6xl lg:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-slate-900 to-slate-500 dark:from-white dark:to-slate-400 tracking-tighter pb-2">
-                            Credentials &amp; <span class="bg-clip-text text-transparent bg-gradient-to-r from-primary to-emerald-400">Achievements</span>
+
+                        <h1 class="text-4xl sm:text-5xl md:text-6xl font-black leading-[1.08] tracking-[-0.033em] text-[#0F172A] dark:text-white font-display">
+                            <span class="masked-heading"><span class="masked-heading-inner">Credentials &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-sky-500 to-cyan-500">Achievements</span></span></span>
                         </h1>
-                        <p class="text-lg md:text-xl text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
-                            A curated timeline of continuous learning, professional milestones, and technical mastery in Data Science and Software Engineering.
+
+                        <div class="flex items-center gap-3 text-sm sm:text-base font-bold text-slate-700 dark:text-slate-200">
+                            <span class="w-7 h-[2px] bg-gradient-to-r from-blue-600 to-cyan-500 rounded-full shrink-0"></span>
+                            <span class="text-loop-viewport">
+                                <span id="identity-text-loop"
+                                    data-loop-phrases="Verified Achievements|Professional Certifications|Hackathon Participation|Technical Workshops|Intellectual Property"
+                                    class="text-loop-phrase text-blue-700 dark:text-blue-400 tracking-wide">Verified Achievements</span>
+                            </span>
+                        </div>
+
+                        <p class="text-slate-600 dark:text-slate-300 text-base md:text-lg leading-relaxed font-normal max-w-2xl">
+                            A curated gallery of continuous learning, competitive build sprints, technical workshops, and registered intellectual property.
                         </p>
                     </div>
-                </div>
 
-                <!-- Premium Stats Section -->
-                <div class="w-full max-w-7xl px-4 sm:px-6 lg:px-8 pb-16 fade-in-up delay-100">
-                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-                        <!-- Stat 1 -->
-                        <div class="flex flex-col gap-3 rounded-[2rem] p-6 sm:p-8 bg-white/60 dark:bg-slate-900/60 backdrop-blur-lg border border-slate-200 dark:border-slate-800 shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] hover:-translate-y-1 hover:border-primary/30 transition-all duration-300 group">
-                            <div class="size-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-2 group-hover:scale-110 group-hover:rotate-3 transition-transform">
-                                <span class="material-symbols-outlined text-2xl">school</span>
+                    <!-- Unified Split-Flap Statistics Panel -->
+                    <div class="aurora-stats-panel rounded-3xl p-5 sm:p-6">
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-0 lg:divide-x lg:divide-slate-300/60 dark:lg:divide-slate-700/60">
+                            <div class="flex items-center justify-between gap-3 lg:pr-6">
+                                <div>
+                                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400" data-shuffle-text>Certifications</span>
+                                    <span class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">Total Earned</span>
+                                </div>
+                                <div class="split-flap-board" data-split-flap="17" aria-label="17 Certifications">
+                                    <span class="split-flap-cell">1</span>
+                                    <span class="split-flap-cell">7</span>
+                                </div>
                             </div>
-                            <p class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm font-bold uppercase tracking-widest">Certifications</p>
-                            <p class="text-slate-900 dark:text-white text-4xl sm:text-5xl font-black leading-none tracking-tight">17<span class="text-primary">+</span></p>
-                        </div>
-                        <!-- Stat 2 -->
-                        <div class="flex flex-col gap-3 rounded-[2rem] p-6 sm:p-8 bg-white/60 dark:bg-slate-900/60 backdrop-blur-lg border border-slate-200 dark:border-slate-800 shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] hover:-translate-y-1 hover:border-amber-500/30 transition-all duration-300 group">
-                            <div class="size-12 rounded-2xl bg-amber-500/10 flex items-center justify-center text-amber-500 mb-2 group-hover:scale-110 group-hover:rotate-3 transition-transform">
-                                <span class="material-symbols-outlined text-2xl">lightbulb</span>
+                            <div class="flex items-center justify-between gap-3 lg:px-6">
+                                <div>
+                                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400" data-shuffle-text>Design Patent</span>
+                                    <span class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">Intellectual Property</span>
+                                </div>
+                                <div class="split-flap-board" data-split-flap="01" aria-label="1 Design Patent">
+                                    <span class="split-flap-cell">0</span>
+                                    <span class="split-flap-cell">1</span>
+                                </div>
                             </div>
-                            <p class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm font-bold uppercase tracking-widest">Design Patent</p>
-                            <p class="text-slate-900 dark:text-white text-4xl sm:text-5xl font-black leading-none tracking-tight">1<span class="text-amber-500 text-2xl ml-1">Issued</span></p>
-                        </div>
-                        <!-- Stat 3: Hackathons -->
-                        <div class="flex flex-col gap-3 rounded-[2rem] p-6 sm:p-8 bg-white/60 dark:bg-slate-900/60 backdrop-blur-lg border border-slate-200 dark:border-slate-800 shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] hover:-translate-y-1 hover:border-indigo-500/30 transition-all duration-300 group">
-                            <div class="size-12 rounded-2xl bg-indigo-500/10 flex items-center justify-center text-indigo-500 mb-2 group-hover:scale-110 group-hover:rotate-3 transition-transform">
-                                <span class="material-symbols-outlined text-2xl">terminal</span>
+                            <div class="flex items-center justify-between gap-3 lg:px-6">
+                                <div>
+                                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400" data-shuffle-text>Hackathons</span>
+                                    <span class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">Build Sprints</span>
+                                </div>
+                                <div class="split-flap-board" data-split-flap="03" aria-label="3 Hackathon Events">
+                                    <span class="split-flap-cell">0</span>
+                                    <span class="split-flap-cell">3</span>
+                                </div>
                             </div>
-                            <p class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm font-bold uppercase tracking-widest">Hackathons</p>
-                            <p class="text-slate-900 dark:text-white text-4xl sm:text-5xl font-black leading-none tracking-tight">3<span class="text-indigo-500 text-2xl ml-1">Events</span></p>
-                        </div>
-                        <!-- Stat 4 -->
-                        <div class="flex flex-col gap-3 rounded-[2rem] p-6 sm:p-8 bg-white/60 dark:bg-slate-900/60 backdrop-blur-lg border border-slate-200 dark:border-slate-800 shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] hover:-translate-y-1 hover:border-blue-500/30 transition-all duration-300 group">
-                            <div class="size-12 rounded-2xl bg-blue-500/10 flex items-center justify-center text-blue-500 mb-2 group-hover:scale-110 group-hover:rotate-3 transition-transform">
-                                <span class="material-symbols-outlined text-2xl">schedule</span>
+                            <div class="flex items-center justify-between gap-3 lg:pl-6">
+                                <div>
+                                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400" data-shuffle-text>Experience</span>
+                                    <span class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">Years Learning</span>
+                                </div>
+                                <div class="split-flap-board" data-split-flap="02" aria-label="2 Years">
+                                    <span class="split-flap-cell">0</span>
+                                    <span class="split-flap-cell">2</span>
+                                </div>
                             </div>
-                            <p class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm font-bold uppercase tracking-widest">Experience</p>
-                            <p class="text-slate-900 dark:text-white text-4xl sm:text-5xl font-black leading-none tracking-tight">2<span class="text-blue-500 text-3xl ml-1">Yrs</span></p>
                         </div>
                     </div>
-                </div>
+                </section>
 
-                <!-- FEATURED HIGHLIGHT: PATENT -->
-                <div class="w-full max-w-7xl px-4 sm:px-6 lg:px-8 pb-20 fade-in-up delay-200">
-                    <div class="flex items-center gap-4 mb-8">
-                        <div class="size-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-500 shadow-sm border border-amber-500/20">
-                            <span class="material-symbols-outlined text-[20px]">workspace_premium</span>
+                <!-- 02. FEATURED INTELLECTUAL PROPERTY -->
+                <section class="w-full max-w-7xl px-4 sm:px-6 lg:px-8 pb-12" aria-label="Featured Intellectual Property">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="size-9 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center border border-amber-500/25 shrink-0">
+                            <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
                         </div>
-                        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
-                            Featured Intellectual Property
+                        <h2 class="text-2xl sm:text-3xl font-black text-[#0F172A] dark:text-white tracking-tight">
+                            <span class="masked-heading"><span class="masked-heading-inner">Featured Intellectual Property</span></span>
                         </h2>
                     </div>
-                    
-                    <div class="flex flex-col lg:flex-row gap-0 overflow-hidden bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl border-2 border-amber-500/40 shadow-[0_20px_50px_rgba(245,158,11,0.15)] rounded-[2.5rem] relative group cursor-pointer hover:-translate-y-1 transition-all duration-500">
-                        <!-- Light sweep effect -->
-                        <div class="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent group-hover:animate-[shimmerSweep_1.5s_ease-out] z-20 pointer-events-none"></div>
 
-                        <!-- Left Side: Image -->
-                        <div class="w-full lg:w-5/12 bg-slate-100 dark:bg-slate-950 border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 relative p-8 lg:p-10 flex flex-col justify-center items-center overflow-hidden">
-                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.2)_0%,transparent_100%)] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
-                            
-                            <div class="relative w-full rounded-2xl overflow-hidden shadow-2xl border border-white/20 dark:border-white/10 group-hover:scale-105 group-hover:-rotate-2 transition-transform duration-700 z-10">
-                                <img src="images/certs/patent.jpg" onerror="this.src='https://images.unsplash.com/photo-1589254065878-42c9da997008?q=80&w=640&auto=format&fit=crop'" alt="IoT Design Patent Certificate" class="w-full h-auto object-cover" />
-                            </div>
-
-                            <a href="images/certs/patent.jpg" target="_blank" class="mt-8 px-6 py-4 w-full text-center rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-black shadow-[0_0_20px_rgba(245,158,11,0.4)] group-hover:shadow-[0_0_40px_rgba(245,158,11,0.6)] group-hover:-translate-y-1 transition-all flex items-center justify-center gap-2 z-10">
-                                <span class="material-symbols-outlined">visibility</span> View Patent
-                            </a>
-                        </div>
-                        
-                        <!-- Right Side: Content -->
-                        <div class="w-full lg:w-7/12 p-8 md:p-12 lg:p-16 flex flex-col relative z-10">
-                            <!-- Background Glow inside right side -->
-                            <div class="absolute top-0 right-0 w-64 h-64 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-amber-500/20 via-transparent to-transparent opacity-50 z-0 rounded-bl-full pointer-events-none"></div>
-                            
-                            <div class="relative z-10 flex flex-col h-full">
-                                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/20 w-fit mb-6">
-                                    <span class="text-[10px] font-black text-amber-600 dark:text-amber-400 uppercase tracking-widest">Global IP</span>
-                                </div>
-                                <h3 class="text-3xl lg:text-4xl font-black text-slate-900 dark:text-white leading-[1.1] mb-8">
-                                    IoT Connectivity Device<br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-orange-500 dark:from-amber-400 dark:to-orange-400 drop-shadow-sm">Design Patent</span>
-                                </h3>
-                                
-                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 mb-8 p-6 bg-slate-50/50 dark:bg-slate-900/50 rounded-2xl border border-slate-200 dark:border-slate-700/50">
-                                    <div class="flex flex-col gap-1">
-                                        <span class="text-[11px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-widest">Issued By</span>
-                                        <span class="text-sm font-black text-slate-800 dark:text-slate-200">Govt. of India</span>
-                                    </div>
-                                    <div class="flex flex-col gap-1">
-                                        <span class="text-[11px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-widest">Design No.</span>
-                                        <span class="text-sm font-black text-slate-800 dark:text-slate-200">470097-001</span>
-                                    </div>
-                                    <div class="flex flex-col gap-1">
-                                        <span class="text-[11px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-widest">Date</span>
-                                        <span class="text-sm font-black text-slate-800 dark:text-slate-200">August 19, 2025</span>
-                                    </div>
-                                </div>
-                                
-                                <p class="text-slate-600 dark:text-slate-300 mb-8 leading-relaxed font-medium flex-grow">
-                                    This project led to the successful registration of a design patent for an IoT-based connectivity device, showcasing innovation in smart device architecture and connectivity solutions. 
-                                    <br/><br/>
-                                    Being officially recognized under the Designs Act, 2000, this achievement reflects my ability to move beyond theoretical knowledge and contribute to original technological innovation at scale.
-                                </p>
-                                
-                                <div class="bg-amber-500/10 border-l-4 border-amber-500 p-5 rounded-r-xl mt-auto shadow-sm group-hover:bg-amber-500/15 transition-colors">
-                                    <p class="font-black text-amber-800 dark:text-amber-200 text-sm flex items-start gap-3">
-                                        <span class="material-symbols-outlined text-[20px] shrink-0">lightbulb</span>
-                                        <span class="leading-relaxed">"Unlike certifications that validate learning, this patent validates true innovation."</span>
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ══════════════════════════════════════════════════════ -->
-                <!-- DEDICATED SECTION: HACKATHONS & COMPETITIONS           -->
-                <!-- ══════════════════════════════════════════════════════ -->
-                <div id="hackathons" class="w-full max-w-7xl px-4 sm:px-6 lg:px-8 pb-20 fade-in-up delay-200">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-                        <div class="flex items-center gap-4">
-                            <div class="size-10 rounded-xl bg-indigo-500/10 dark:bg-indigo-500/20 flex items-center justify-center text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
-                                <span class="material-symbols-outlined text-[20px]">terminal</span>
-                            </div>
-                            <div>
-                                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-600 dark:text-indigo-400 text-[10px] font-black uppercase tracking-widest mb-1">
-                                    Competitive Engineering
-                                </div>
-                                <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
-                                    Hackathons &amp; Build Sprints
-                                </h2>
-                            </div>
-                        </div>
-                        <span class="text-xs font-mono font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-700/80 self-start sm:self-auto">
-                            3 Verified Events
-                        </span>
-                    </div>
-
-                    <!-- Hackathons Grid Container -->
-                    <div class="flex flex-col gap-8">
-
-                    <!-- Hackathon Feature Card 1: Environmental Hacks — Bharat Builds Tour 2026 -->
-                    <div class="relative overflow-hidden bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border-2 border-amber-500/45 shadow-2xl rounded-[2.5rem] p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row items-center gap-8 lg:gap-12 group hover:-translate-y-1 transition-all duration-500">
-                        <!-- Left Side: Certificate Preview Window -->
-                        <div class="w-full lg:w-5/12 shrink-0 flex flex-col items-center">
-                            <div class="flex flex-wrap items-center justify-between w-full mb-3 gap-2">
-                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-700 dark:text-amber-300 text-[10px] font-black uppercase tracking-widest">
-                                    <span class="material-symbols-outlined text-xs">workspace_premium</span> Featured Achievement
-                                </span>
-                                <span class="text-[11px] font-mono font-bold text-slate-500 dark:text-slate-400">
-                                    24 Oct 2026
-                                </span>
-                            </div>
-
+                    <article class="aurora-glass-card rounded-3xl border border-amber-400/50 p-6 sm:p-8 flex flex-col lg:flex-row items-center gap-8">
+                        <div class="w-full lg:w-4/12 shrink-0 flex flex-col items-center gap-4">
                             <button type="button"
-                                onclick="openCertificateModal({ src: 'certificates/hackathons/bharat-builds-tour-2026.webp', title: 'Environmental Hacks — Bharat Builds Tour 2026', subtitle: 'WeMakeDevs × AWS · Event 02 · 8–11 October 2026 · ID: RXWKS25QPN', downloadName: 'bharat-builds-tour-2026.webp' })"
-                                class="relative w-full rounded-2xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 bg-slate-900 cursor-pointer group/img text-left"
-                                aria-label="Preview Environmental Hacks Bharat Builds Tour 2026 Certificate">
-                                <img src="certificates/hackathons/bharat-builds-tour-2026.webp" alt="Environmental Hacks Bharat Builds Tour 2026 Certificate - WeMakeDevs and AWS" class="w-full h-auto object-contain transition-transform duration-500 group-hover/img:scale-[1.03]" />
-                                <div class="absolute inset-0 bg-slate-950/60 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white text-xs font-bold backdrop-blur-[2px]">
-                                    <span class="material-symbols-outlined text-lg">zoom_in</span> Click to View Full Certificate
-                                </div>
+                                onclick="openCertificateModal({ src: 'images/certs/patent.jpg', title: 'IoT Connectivity Device Design Patent', subtitle: 'Government of India · Design No. 470097-001 · August 19, 2025', downloadName: 'IoT-Design-Patent-470097-001.jpg' })"
+                                class="w-full rounded-2xl overflow-hidden border border-amber-400/35 bg-white/80 dark:bg-slate-900 shadow-md cursor-pointer group/pat"
+                                aria-label="Preview IoT Connectivity Device Design Patent Certificate">
+                                <img src="images/certs/patent.jpg" onerror="this.src='https://images.unsplash.com/photo-1589254065878-42c9da997008?q=80&w=640&auto=format&fit=crop'" alt="IoT Connectivity Device Design Patent Certificate" class="w-full max-h-[260px] object-contain transition-transform duration-500 group-hover/pat:scale-[1.02]" />
                             </button>
-
-                            <div class="w-full mt-4">
-                                <button type="button"
-                                    onclick="openCertificateModal({ src: 'certificates/hackathons/bharat-builds-tour-2026.webp', title: 'Environmental Hacks — Bharat Builds Tour 2026', subtitle: 'WeMakeDevs × AWS · Event 02 · 8–11 October 2026 · ID: RXWKS25QPN', downloadName: 'bharat-builds-tour-2026.webp' })"
-                                    class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-900 font-bold text-xs shadow-lg transition-all cursor-pointer">
-                                    <span class="material-symbols-outlined text-base">visibility</span>
-                                    <span>View Certificate</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Right Side: Event Details & Description -->
-                        <div class="w-full lg:w-7/12 flex flex-col space-y-5">
-                            <div class="space-y-2">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="px-2.5 py-1 rounded-md bg-slate-900 dark:bg-slate-800 text-white text-[10px] font-black uppercase tracking-widest">WE MAKE DEVS × AWS</span>
-                                    <span class="px-2.5 py-1 rounded-md bg-blue-600/10 border border-blue-500/25 text-blue-700 dark:text-blue-300 text-[10px] font-black uppercase tracking-widest">Environmental Hacks 2026</span>
-                                </div>
-                                <h3 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
-                                    Environmental Hacks — Bharat Builds Tour 2026
-                                </h3>
-                                <p class="text-xs sm:text-sm font-mono font-bold text-blue-600 dark:text-blue-400">
-                                    Event 02 · 8–11 October 2026 · Certificate ID: RXWKS25QPN
-                                </p>
-                            </div>
-
-                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/60">
-                                <div>
-                                    <span class="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider block">Organizers</span>
-                                    <span class="text-xs font-extrabold text-slate-800 dark:text-slate-200">WeMakeDevs × AWS</span>
-                                </div>
-                                <div>
-                                    <span class="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider block">Issued On</span>
-                                    <span class="text-xs font-extrabold text-slate-800 dark:text-slate-200">24 October 2026</span>
-                                </div>
-                                <div class="col-span-2 sm:col-span-1">
-                                    <span class="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider block">Recognition</span>
-                                    <span class="text-xs font-extrabold text-amber-600 dark:text-amber-400">Certificate of Participation</span>
-                                </div>
-                            </div>
-
-                            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
-                                Participated in Environmental Hacks, part of the Bharat Builds Tour, organized by <strong>WeMakeDevs</strong> in collaboration with <strong>AWS</strong>.
-                            </p>
-
-                            <div class="flex flex-wrap gap-2">
-                                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold">WE MAKE DEVS</span>
-                                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold">AWS</span>
-                                <span class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold">HACKATHON 2026</span>
-                            </div>
-
-                            <div class="flex flex-wrap items-center gap-3 pt-2">
-                                <button type="button"
-                                    onclick="openCertificateModal({ src: 'certificates/hackathons/bharat-builds-tour-2026.webp', title: 'Environmental Hacks — Bharat Builds Tour 2026', subtitle: 'WeMakeDevs × AWS · Event 02 · 8–11 October 2026 · ID: RXWKS25QPN', downloadName: 'bharat-builds-tour-2026.webp' })"
-                                    class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-900 font-bold text-xs shadow-md transition-all cursor-pointer">
-                                    <span class="material-symbols-outlined text-base">visibility</span>
-                                    <span>View Certificate</span>
-                                </button>
-                                <a href="certificates/hackathons/bharat-builds-tour-2026.webp" download="bharat-builds-tour-2026.webp"
-                                    class="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs border border-slate-200 dark:border-slate-700 transition-all"
-                                    title="Download Environmental Hacks Certificate">
-                                    <span class="material-symbols-outlined text-base">download</span>
-                                    <span>Download</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Hackathon Feature Card: First Commit — Bharat Builds Tour 2026 -->
-                    <div class="flex flex-col lg:flex-row gap-0 overflow-hidden bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/90 dark:border-slate-800/90 rounded-[2.5rem] shadow-xl hover:shadow-2xl transition-all duration-300 group relative">
-                        
-                        <!-- Left Side: Certificate Preview Window -->
-                        <div class="w-full lg:w-5/12 bg-slate-950 p-6 sm:p-8 flex flex-col justify-between items-center relative overflow-hidden border-b lg:border-b-0 lg:border-r border-slate-800/80">
-                            <!-- Ambient Glow -->
-                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.18)_0%,transparent_70%)] pointer-events-none"></div>
-
-                            <!-- Badges -->
-                            <div class="w-full flex items-center justify-between gap-2 z-10 mb-4">
-                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-[10px] font-black uppercase tracking-wider">
-                                    <span class="material-symbols-outlined text-xs">verified</span> Verified Hackathon
-                                </span>
-                                <span class="text-[10px] font-mono font-bold text-slate-400">
-                                    Event 01
-                                </span>
-                            </div>
-
-                            <!-- Preview Frame with Click to Zoom -->
-                            <div class="relative w-full rounded-2xl overflow-hidden shadow-2xl border border-slate-800 bg-slate-900 cursor-pointer group/img" onclick="openDocPreview('images/certs/first_commit_hackathon_certificate.png', 'First Commit — Bharat Builds Tour 2026 Certificate')">
-                                <img src="images/certs/first_commit_hackathon_certificate.png" alt="First Commit Bharat Builds Tour 2026 Certificate" class="w-full h-auto object-contain transition-transform duration-500 group-hover/img:scale-105" />
-                                <div class="absolute inset-0 bg-slate-950/60 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white text-xs font-bold backdrop-blur-[2px]">
-                                    <span class="material-symbols-outlined text-lg">zoom_in</span> Click to Enlarge Preview
-                                </div>
-                            </div>
-
-                            <!-- Fast Action Links below thumbnail -->
-                            <div class="w-full flex items-center justify-center gap-3 mt-6 z-10">
-                                <a href="images/certs/First%20Commit%20Hackathon%20Certificates.pdf" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-lg shadow-indigo-600/30 transition-all hover:scale-[1.02]">
-                                    <span class="material-symbols-outlined text-base">visibility</span>
-                                    <span>View Certificate</span>
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- Right Side: Narrative & Metadata -->
-                        <div class="w-full lg:w-7/12 p-6 sm:p-8 md:p-10 flex flex-col justify-between relative z-10">
-                            <!-- Background Accent Glow -->
-                            <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
-
-                            <div class="space-y-6">
-                                <div>
-                                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-black uppercase tracking-wider mb-3">
-                                        Bharat Builds Tour 2026 • WeMakeDevs × AWS
-                                    </div>
-                                    <h3 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white leading-tight">
-                                        First Commit — Bharat Builds Tour 2026
-                                    </h3>
-                                </div>
-
-                                <!-- Key Metadata Pill Grid -->
-                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 p-4 sm:p-5 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200/80 dark:border-slate-700/60 text-xs">
-                                    <div class="flex flex-col gap-0.5">
-                                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 font-mono">Organized By</span>
-                                        <span class="font-extrabold text-slate-900 dark:text-white">WeMakeDevs × AWS</span>
-                                    </div>
-                                    <div class="flex flex-col gap-0.5">
-                                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 font-mono">Issued</span>
-                                        <span class="font-extrabold text-slate-900 dark:text-white">September 20, 2026</span>
-                                    </div>
-                                    <div class="flex flex-col gap-0.5 col-span-2 sm:col-span-1">
-                                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 font-mono">Achievement</span>
-                                        <span class="font-extrabold text-indigo-600 dark:text-indigo-400">Certificate of Participation</span>
-                                    </div>
-                                </div>
-
-                                <!-- Narrative Summary -->
-                                <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed font-normal">
-                                    Participated in First Commit, Event 01 of the Bharat Builds Tour, organized by <strong>WeMakeDevs</strong> in collaboration with <strong>AWS</strong>. Gained hands-on hackathon experience by working on a project and engaging in practical problem-solving within a collaborative development environment.
-                                </p>
-
-                                <!-- Engineering Focus Pillars (NO EMOJIS) -->
-                                <div class="flex flex-wrap gap-2 pt-1">
-                                    <span class="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold">AWS Cloud Architecture</span>
-                                    <span class="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold">Collaborative Development</span>
-                                    <span class="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold">Sprint Prototyping</span>
-                                    <span class="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold">Problem Solving</span>
-                                </div>
-                            </div>
-
-                            <!-- Suggested Button Configuration: View Certificate | LinkedIn Post -->
-                            <div class="flex flex-wrap items-center gap-3 pt-6 mt-6 border-t border-slate-100 dark:border-slate-800">
-                                <a href="images/certs/First%20Commit%20Hackathon%20Certificates.pdf" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-md shadow-indigo-600/20 transition-all hover:scale-[1.02]">
-                                    <span class="material-symbols-outlined text-base">description</span>
-                                    <span>View Certificate</span>
-                                </a>
-                                <a href="https://www.linkedin.com/in/navari-yashwanth-reddy-4a7065357/" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#0A66C2] hover:bg-[#004182] text-white font-bold text-xs shadow-md shadow-[#0A66C2]/20 transition-all hover:scale-[1.02]">
-                                    <svg class="size-4 fill-current text-white" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.738-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                                    <span>LinkedIn Post</span>
-                                    <span class="material-symbols-outlined text-sm">open_in_new</span>
-                                </a>
-                                <a href="images/certs/First%20Commit%20Hackathon%20Certificates.pdf" download="First_Commit_Hackathon_Certificate.pdf" class="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs border border-slate-200 dark:border-slate-700 transition-all" title="Download Official Certificate PDF">
-                                    <span class="material-symbols-outlined text-base">download</span>
-                                    <span class="hidden sm:inline">Download</span>
-                                </a>
-                            </div>
-                        </div>
-
-                    </div>
-
-                        <!-- Hackathon Feature Card 2: Pixels to Products — Cloudinary AI Hackathon 2026 -->
-                        <div class="flex flex-col lg:flex-row gap-0 overflow-hidden bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200/90 dark:border-slate-800/90 rounded-[2.5rem] shadow-xl hover:shadow-2xl transition-all duration-300 group relative">
-
-                            <!-- Left Side: Certificate Preview Window -->
-                            <div class="w-full lg:w-5/12 bg-slate-950 p-6 sm:p-8 flex flex-col justify-between items-center relative overflow-hidden border-b lg:border-b-0 lg:border-r border-slate-800/80">
-                                <!-- Ambient Glow -->
-                                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(14,165,233,0.18)_0%,transparent_70%)] pointer-events-none"></div>
-
-                                <!-- Badges -->
-                                <div class="w-full flex items-center justify-between gap-2 z-10 mb-4">
-                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 text-[10px] font-black uppercase tracking-wider">
-                                        <span class="material-symbols-outlined text-xs">verified</span> Verified Hackathon
-                                    </span>
-                                    <span class="text-[10px] font-mono font-bold text-slate-400">
-                                        Team Build Bros
-                                    </span>
-                                </div>
-
-                                <!-- Preview Frame with Click to Zoom -->
-                                <div class="relative w-full rounded-2xl overflow-hidden shadow-2xl border border-slate-800 bg-slate-900 cursor-pointer group/img" onclick="openDocPreview('images/certs/hackindia_certificate.png', 'Pixels to Products — Cloudinary AI Hackathon 2026 Certificate')">
-                                    <img src="images/certs/hackindia_certificate.png" alt="Pixels to Products Cloudinary AI Hackathon 2026 Certificate" class="w-full h-auto object-contain transition-transform duration-500 group-hover/img:scale-105" />
-                                    <div class="absolute inset-0 bg-slate-950/60 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white text-xs font-bold backdrop-blur-[2px]">
-                                        <span class="material-symbols-outlined text-lg">zoom_in</span> Click to Enlarge Preview
-                                    </div>
-                                </div>
-
-                                <!-- Fast Action Links below thumbnail -->
-                                <div class="w-full flex items-center justify-center gap-3 mt-6 z-10">
-                                    <a href="images/certs/hackindia_certificate.png" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs shadow-lg shadow-sky-600/30 transition-all hover:scale-[1.02]">
-                                        <span class="material-symbols-outlined text-base">visibility</span>
-                                        <span>View Certificate</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                            <!-- Right Side: Narrative & Metadata -->
-                            <div class="w-full lg:w-7/12 p-6 sm:p-8 md:p-10 flex flex-col justify-between relative z-10">
-                                <!-- Background Accent Glow -->
-                                <div class="absolute top-0 right-0 w-64 h-64 bg-sky-500/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
-
-                                <div class="space-y-6">
-                                    <div>
-                                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-400 text-xs font-black uppercase tracking-wider mb-3">
-                                            HackIndia • September 2026
-                                        </div>
-                                        <h3 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white leading-tight">
-                                            Pixels to Products — Cloudinary AI Hackathon 2026
-                                        </h3>
-                                    </div>
-
-                                    <!-- Key Metadata Pill Grid -->
-                                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 p-4 sm:p-5 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200/80 dark:border-slate-700/60 text-xs">
-                                        <div class="flex flex-col gap-0.5">
-                                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 font-mono">Organizer</span>
-                                            <span class="font-extrabold text-slate-900 dark:text-white">HackIndia</span>
-                                        </div>
-                                        <div class="flex flex-col gap-0.5">
-                                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 font-mono">Team</span>
-                                            <span class="font-extrabold text-slate-900 dark:text-white">Build Bros</span>
-                                        </div>
-                                        <div class="flex flex-col gap-0.5">
-                                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 font-mono">Event Format</span>
-                                            <span class="font-extrabold text-slate-900 dark:text-white">Online</span>
-                                        </div>
-                                        <div class="flex flex-col gap-0.5">
-                                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 font-mono">Date</span>
-                                            <span class="font-extrabold text-slate-900 dark:text-white">September 15, 2026</span>
-                                        </div>
-                                    </div>
-
-                                    <!-- Recognition Pill -->
-                                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-sky-500/10 border border-sky-500/20 text-xs font-bold text-sky-600 dark:text-sky-400">
-                                        <span class="material-symbols-outlined text-sm">workspace_premium</span>
-                                        <span>Recognition: Certificate of Participation</span>
-                                    </div>
-
-                                    <!-- Narrative Summary -->
-                                    <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed font-normal">
-                                        Participated in <strong>Pixels to Products — Cloudinary AI Hackathon 2026</strong> as a member of <strong>Team Build Bros</strong>. The event provided an opportunity to engage in collaborative innovation, explore AI-driven product development, and gain experience in technology-based problem-solving.
-                                    </p>
-
-                                    <!-- Engineering Focus Pillars (NO EMOJIS) -->
-                                    <div class="flex flex-wrap gap-2 pt-1">
-                                        <span class="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold">AI Product Development</span>
-                                        <span class="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold">Collaborative Innovation</span>
-                                        <span class="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold">Problem Solving</span>
-                                        <span class="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold">Team Build Bros</span>
-                                    </div>
-                                </div>
-
-                                <!-- Action Buttons: View Certificate | LinkedIn Post | Download -->
-                                <div class="flex flex-wrap items-center gap-3 pt-6 mt-6 border-t border-slate-100 dark:border-slate-800">
-                                    <a href="images/certs/hackindia_certificate.png" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs shadow-md shadow-sky-600/20 transition-all hover:scale-[1.02]">
-                                        <span class="material-symbols-outlined text-base">description</span>
-                                        <span>View Certificate</span>
-                                    </a>
-                                    <a href="https://www.linkedin.com/feed/update/urn:li:activity:7513180122385108993/" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#0A66C2] hover:bg-[#004182] text-white font-bold text-xs shadow-md shadow-[#0A66C2]/20 transition-all hover:scale-[1.02]">
-                                        <svg class="size-4 fill-current text-white" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.738-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                                        <span>LinkedIn Post</span>
-                                        <span class="material-symbols-outlined text-sm">open_in_new</span>
-                                    </a>
-                                    <a href="images/certs/hackindia_certificate.png" download="Pixels_To_Products_Cloudinary_AI_Hackathon_Certificate.png" class="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs border border-slate-200 dark:border-slate-700 transition-all" title="Download Official Certificate Image">
-                                        <span class="material-symbols-outlined text-base">download</span>
-                                        <span class="hidden sm:inline">Download</span>
-                                    </a>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Category Filters: All | Professional Certifications | Workshops | Hackathons & Achievements -->
-                <div class="w-full max-w-7xl px-4 sm:px-6 lg:px-8 pb-8 sticky top-[72px] z-40 bg-white/85 dark:bg-[#0a0f1c]/85 backdrop-blur-xl py-4 fade-in-up delay-200 border-b border-slate-200/50 dark:border-slate-800/50 mb-10 rounded-none md:rounded-2xl shadow-sm transition-colors">
-                    <div class="flex gap-3 overflow-x-auto pb-1 no-scrollbar items-center" role="group" aria-label="Filter certifications and achievements by category">
-                        <button type="button" data-cert-filter="all" aria-pressed="true" onclick="filterCertificationsCategory('all')" class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary px-6 transition-all shadow-[0_0_15px_rgba(37,99,235,0.3)] text-white text-xs sm:text-sm font-black tracking-wide uppercase cursor-pointer">
-                            All
-                        </button>
-                        <button type="button" data-cert-filter="professional" aria-pressed="false" onclick="filterCertificationsCategory('professional')" class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-6 transition-all hover:bg-slate-200 dark:hover:bg-slate-700 hover:border-primary/30 text-slate-600 dark:text-slate-300 text-xs sm:text-sm font-bold tracking-wide uppercase cursor-pointer">
-                            Professional Certifications
-                        </button>
-                        <button type="button" data-cert-filter="workshops" aria-pressed="false" onclick="filterCertificationsCategory('workshops')" class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-6 transition-all hover:bg-slate-200 dark:hover:bg-slate-700 hover:border-primary/30 text-slate-600 dark:text-slate-300 text-xs sm:text-sm font-bold tracking-wide uppercase cursor-pointer">
-                            Workshops
-                        </button>
-                        <button type="button" data-cert-filter="hackathons" aria-pressed="false" onclick="filterCertificationsCategory('hackathons')" class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-6 transition-all hover:bg-slate-200 dark:hover:bg-slate-700 hover:border-primary/30 text-slate-600 dark:text-slate-300 text-xs sm:text-sm font-bold tracking-wide uppercase cursor-pointer">
-                            Hackathons &amp; Achievements
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Content: Workshops Section -->
-                <section id="workshops" class="w-full max-w-7xl px-4 sm:px-6 lg:px-8 pb-16 fade-in-up delay-200" aria-label="Technical Workshops">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-                        <div class="flex items-center gap-4">
-                            <div class="size-10 rounded-xl bg-teal-500/10 flex items-center justify-center text-teal-600 dark:text-teal-400 shadow-sm border border-teal-500/20">
-                                <span class="material-symbols-outlined text-[20px]">precision_manufacturing</span>
-                            </div>
-                            <div>
-                                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-teal-500/10 border border-teal-500/25 text-teal-700 dark:text-teal-300 text-[10px] font-black uppercase tracking-widest mb-1">
-                                    Technical Learning
-                                </div>
-                                <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
-                                    Workshops
-                                </h2>
-                            </div>
-                        </div>
-                        <span class="text-xs font-mono font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-700/80 self-start sm:self-auto">
-                            1 Verified Workshop
-                        </span>
-                    </div>
-
-                    <article class="bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border border-slate-200 dark:border-slate-800 rounded-[2rem] p-6 sm:p-8 shadow-lg hover:shadow-xl transition-all duration-300 flex flex-col md:flex-row items-center gap-8">
-                        <div class="w-full md:w-5/12 shrink-0">
                             <button type="button"
-                                onclick="openCertificateModal({ src: 'certificates/workshops/iot-energy-optimization-workshop.webp', title: 'Understanding and Optimizing Campus Building Energy Consumption', subtitle: 'Living Laboratory · Woxsen University · School of Technology · 6 October 2025', downloadName: 'iot-energy-optimization-workshop.webp' })"
-                                class="block w-full relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-md group/wimg cursor-pointer text-left"
-                                aria-label="Preview IoT Energy Optimization Workshop Certificate">
-                                <img src="certificates/workshops/iot-energy-optimization-workshop.webp" alt="Understanding and Optimizing Campus Building Energy Consumption Workshop Certificate - Woxsen University" class="w-full h-auto object-contain transition-transform duration-500 group-hover/wimg:scale-[1.03]" />
+                                onclick="openCertificateModal({ src: 'images/certs/patent.jpg', title: 'IoT Connectivity Device Design Patent', subtitle: 'Government of India · Design No. 470097-001 · August 19, 2025', downloadName: 'IoT-Design-Patent-470097-001.jpg' })"
+                                class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer">
+                                <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                                <span>View Patent Certificate</span>
                             </button>
                         </div>
 
                         <div class="flex-1 space-y-4">
                             <div class="flex flex-wrap items-center gap-2">
-                                <span class="px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/25 text-teal-700 dark:text-teal-300 text-[10px] font-black uppercase tracking-widest">
+                                <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-[10px] font-black uppercase tracking-widest" data-shuffle-text>
+                                    Intellectual Property
+                                </span>
+                                <span class="text-xs font-mono text-slate-500 dark:text-slate-400">
+                                    Registered Design Act, 2000
+                                </span>
+                            </div>
+
+                            <h3 class="text-2xl sm:text-3xl font-black text-[#0F172A] dark:text-white leading-tight">
+                                IoT Connectivity Device <span class="text-amber-600 dark:text-amber-400">Design Patent</span>
+                            </h3>
+
+                            <div class="grid grid-cols-3 gap-3 p-4 rounded-2xl bg-white/65 dark:bg-slate-900/60 border border-white/80 dark:border-slate-800">
+                                <div>
+                                    <span class="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider block">Issued By</span>
+                                    <span class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">Govt. of India</span>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider block">Design No.</span>
+                                    <span class="text-xs sm:text-sm font-mono font-extrabold text-slate-900 dark:text-white">470097-001</span>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider block">Date</span>
+                                    <span class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">Aug 19, 2025</span>
+                                </div>
+                            </div>
+
+                            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Official design patent registration for an IoT-based connectivity device, recognizing original smart device architecture and hardware-oriented innovation under the Designs Act, 2000.
+                            </p>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- CATEGORY FILTER BAR -->
+                <div class="w-full max-w-7xl px-4 sm:px-6 lg:px-8 pb-10 sticky top-[72px] z-40">
+                    <div class="aurora-stats-panel rounded-2xl px-4 py-3 flex gap-2.5 overflow-x-auto no-scrollbar items-center" role="group" aria-label="Filter certifications and achievements by category">
+                        <button type="button" data-cert-filter="all" aria-pressed="true" onclick="filterCertificationsCategory('all')" class="aurora-filter-btn active-filter flex h-9 shrink-0 items-center justify-center rounded-full px-5 text-xs font-bold uppercase tracking-wider cursor-pointer">
+                            All
+                        </button>
+                        <button type="button" data-cert-filter="professional" aria-pressed="false" onclick="filterCertificationsCategory('professional')" class="aurora-filter-btn flex h-9 shrink-0 items-center justify-center rounded-full px-5 text-xs font-bold uppercase tracking-wider cursor-pointer">
+                            Professional Certifications
+                        </button>
+                        <button type="button" data-cert-filter="workshops" aria-pressed="false" onclick="filterCertificationsCategory('workshops')" class="aurora-filter-btn flex h-9 shrink-0 items-center justify-center rounded-full px-5 text-xs font-bold uppercase tracking-wider cursor-pointer">
+                            Workshops
+                        </button>
+                        <button type="button" data-cert-filter="hackathons" aria-pressed="false" onclick="filterCertificationsCategory('hackathons')" class="aurora-filter-btn flex h-9 shrink-0 items-center justify-center rounded-full px-5 text-xs font-bold uppercase tracking-wider cursor-pointer">
+                            Hackathons &amp; Achievements
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 03. HACKATHONS & BUILD SPRINTS (3-COLUMN 3D FLIP GRID) -->
+                <section id="hackathons" class="w-full max-w-7xl px-4 sm:px-6 lg:px-8 pb-12" aria-label="Hackathons and Build Sprints">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                        <div class="flex items-center gap-3">
+                            <div class="size-9 rounded-xl bg-blue-600/10 text-blue-600 dark:text-blue-400 flex items-center justify-center border border-blue-500/20 shrink-0">
+                                <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400 block" data-shuffle-text>Competitive Engineering</span>
+                                <h2 class="text-2xl sm:text-3xl font-black text-[#0F172A] dark:text-white tracking-tight">
+                                    <span class="masked-heading"><span class="masked-heading-inner">Hackathons &amp; Build Sprints</span></span>
+                                </h2>
+                            </div>
+                        </div>
+                        <span class="px-3.5 py-1 rounded-full bg-white/70 dark:bg-slate-800 border border-white/85 dark:border-slate-700 text-xs font-mono font-bold text-slate-600 dark:text-slate-300 self-start sm:self-auto">
+                            3 Verified Events
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Hackathon 1: Environmental Hacks -->
+                        <article class="flip-card cert-flip-card is-featured group" tabindex="0" role="button" aria-pressed="false" aria-label="Flip Environmental Hacks Bharat Builds Tour 2026 card">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front flex flex-col justify-between">
+                                    <div class="px-4 pt-4 pb-2 shrink-0">
+                                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                                            <span class="px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-bold uppercase tracking-wider">WeMakeDevs × AWS</span>
+                                            <span class="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-[10px] font-bold uppercase">2026</span>
+                                        </div>
+                                        <div class="w-full h-40 rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900 flex items-center justify-center p-1.5">
+                                            <img src="certificates/hackathons/bharat-builds-tour-2026.webp" alt="Environmental Hacks Bharat Builds Tour 2026 Certificate" class="max-h-full max-w-full object-contain rounded-lg" />
+                                        </div>
+                                    </div>
+                                    <div class="px-4 pb-4 pt-1 flex flex-col flex-1 justify-between">
+                                        <div>
+                                            <h3 class="text-base font-black text-[#0F172A] dark:text-white leading-snug line-clamp-2 mb-1">
+                                                Environmental Hacks — Bharat Builds Tour 2026
+                                            </h3>
+                                            <p class="text-[11px] font-semibold text-blue-600 dark:text-blue-400">Certificate of Participation · Event 02</p>
+                                        </div>
+                                        <div class="pt-2.5 mt-2 border-t border-slate-200/60 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                                            <span class="inline-flex items-center gap-1">
+                                                <svg class="size-3.5 text-blue-600 dark:text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                                                Hover or tap for details
+                                            </span>
+                                            <span class="font-mono text-[10px]">RXWKS25QPN</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flip-card-back p-5 flex flex-col justify-between">
+                                    <div class="space-y-2.5 overflow-y-auto pr-1">
+                                        <div class="flex items-start justify-between gap-2 pb-2 border-b border-slate-200/70 dark:border-slate-800">
+                                            <div>
+                                                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">WeMakeDevs × AWS · Event 02</span>
+                                                <h3 class="text-base font-black text-[#0F172A] dark:text-white leading-snug">Environmental Hacks — Bharat Builds Tour 2026</h3>
+                                            </div>
+                                            <button type="button" data-flip-back class="shrink-0 px-2 py-1 rounded-lg bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10.5px] font-bold cursor-pointer">Back</button>
+                                        </div>
+                                        <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                                            Participated in Environmental Hacks, part of the Bharat Builds Tour, organized by WeMakeDevs in collaboration with AWS.
+                                        </p>
+                                        <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 space-y-0.5">
+                                            <div>Event Dates: 8–11 October 2026</div>
+                                            <div>Issued: 24 Oct 2026 · ID: RXWKS25QPN</div>
+                                        </div>
+                                    </div>
+                                    <div class="pt-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center gap-2">
+                                        <button type="button" data-no-flip
+                                            onclick="openCertificateModal({ src: 'certificates/hackathons/bharat-builds-tour-2026.webp', title: 'Environmental Hacks — Bharat Builds Tour 2026', subtitle: 'WeMakeDevs × AWS · Event 02 · 8–11 October 2026 · ID: RXWKS25QPN', downloadName: 'bharat-builds-tour-2026.webp' })"
+                                            class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-900 text-xs font-bold transition-colors cursor-pointer">
+                                            View Certificate
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Hackathon 2: First Commit -->
+                        <article class="flip-card cert-flip-card group" tabindex="0" role="button" aria-pressed="false" aria-label="Flip First Commit Bharat Builds Tour 2026 card">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front flex flex-col justify-between">
+                                    <div class="px-4 pt-4 pb-2 shrink-0">
+                                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                                            <span class="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-bold uppercase tracking-wider">WeMakeDevs × AWS</span>
+                                            <span class="px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[10px] font-bold uppercase">2026</span>
+                                        </div>
+                                        <div class="w-full h-40 rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900 flex items-center justify-center p-1.5">
+                                            <img src="images/certs/first_commit_hackathon_certificate.png" alt="First Commit Bharat Builds Tour 2026 Certificate" class="max-h-full max-w-full object-contain rounded-lg" />
+                                        </div>
+                                    </div>
+                                    <div class="px-4 pb-4 pt-1 flex flex-col flex-1 justify-between">
+                                        <div>
+                                            <h3 class="text-base font-black text-[#0F172A] dark:text-white leading-snug line-clamp-2 mb-1">
+                                                First Commit — Bharat Builds Tour 2026
+                                            </h3>
+                                            <p class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">Certificate of Participation · Event 01</p>
+                                        </div>
+                                        <div class="pt-2.5 mt-2 border-t border-slate-200/60 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                                            <span class="inline-flex items-center gap-1">
+                                                <svg class="size-3.5 text-blue-600 dark:text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                                                Hover or tap for details
+                                            </span>
+                                            <span class="font-mono text-[10px]">20 Sep 2026</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flip-card-back p-5 flex flex-col justify-between">
+                                    <div class="space-y-2.5 overflow-y-auto pr-1">
+                                        <div class="flex items-start justify-between gap-2 pb-2 border-b border-slate-200/70 dark:border-slate-800">
+                                            <div>
+                                                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">WeMakeDevs × AWS · Event 01</span>
+                                                <h3 class="text-base font-black text-[#0F172A] dark:text-white leading-snug">First Commit — Bharat Builds Tour 2026</h3>
+                                            </div>
+                                            <button type="button" data-flip-back class="shrink-0 px-2 py-1 rounded-lg bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10.5px] font-bold cursor-pointer">Back</button>
+                                        </div>
+                                        <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                                            Participated in First Commit, Event 01 of the Bharat Builds Tour, organized by WeMakeDevs in collaboration with AWS.
+                                        </p>
+                                        <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                                            Issued: September 20, 2026 · Certificate of Participation
+                                        </div>
+                                    </div>
+                                    <div class="pt-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center gap-2">
+                                        <button type="button" data-no-flip
+                                            onclick="openCertificateModal({ src: 'images/certs/First%20Commit%20Hackathon%20Certificates.pdf', title: 'First Commit — Bharat Builds Tour 2026', subtitle: 'WeMakeDevs × AWS · Event 01 · September 20, 2026', type: 'pdf', downloadName: 'First_Commit_Hackathon_Certificate.pdf' })"
+                                            class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-900 text-xs font-bold transition-colors cursor-pointer">
+                                            View Certificate
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Hackathon 3: Pixels to Products -->
+                        <article class="flip-card cert-flip-card group" tabindex="0" role="button" aria-pressed="false" aria-label="Flip Pixels to Products Cloudinary AI Hackathon 2026 card">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front flex flex-col justify-between">
+                                    <div class="px-4 pt-4 pb-2 shrink-0">
+                                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                                            <span class="px-2.5 py-0.5 rounded-full bg-sky-600 text-white text-[10px] font-bold uppercase tracking-wider">HackIndia &amp; Cloudinary</span>
+                                            <span class="px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[10px] font-bold uppercase">2026</span>
+                                        </div>
+                                        <div class="w-full h-40 rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900 flex items-center justify-center p-1.5">
+                                            <img src="images/certs/hackindia_certificate.png" alt="Pixels to Products Cloudinary AI Hackathon 2026 Certificate" class="max-h-full max-w-full object-contain rounded-lg" />
+                                        </div>
+                                    </div>
+                                    <div class="px-4 pb-4 pt-1 flex flex-col flex-1 justify-between">
+                                        <div>
+                                            <h3 class="text-base font-black text-[#0F172A] dark:text-white leading-snug line-clamp-2 mb-1">
+                                                Pixels to Products — Cloudinary AI Hackathon 2026
+                                            </h3>
+                                            <p class="text-[11px] font-semibold text-sky-600 dark:text-sky-400">Team Build Bros · Participation</p>
+                                        </div>
+                                        <div class="pt-2.5 mt-2 border-t border-slate-200/60 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                                            <span class="inline-flex items-center gap-1">
+                                                <svg class="size-3.5 text-blue-600 dark:text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                                                Hover or tap for details
+                                            </span>
+                                            <span class="font-mono text-[10px]">15 Sep 2026</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flip-card-back p-5 flex flex-col justify-between">
+                                    <div class="space-y-2.5 overflow-y-auto pr-1">
+                                        <div class="flex items-start justify-between gap-2 pb-2 border-b border-slate-200/70 dark:border-slate-800">
+                                            <div>
+                                                <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">HackIndia · Team Build Bros</span>
+                                                <h3 class="text-base font-black text-[#0F172A] dark:text-white leading-snug">Pixels to Products — Cloudinary AI Hackathon 2026</h3>
+                                            </div>
+                                            <button type="button" data-flip-back class="shrink-0 px-2 py-1 rounded-lg bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10.5px] font-bold cursor-pointer">Back</button>
+                                        </div>
+                                        <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                                            Participated as a member of Team Build Bros in the Pixels to Products — Cloudinary AI Hackathon 2026, exploring AI-driven product development.
+                                        </p>
+                                        <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                                            Date: September 15, 2026 · Certificate of Participation
+                                        </div>
+                                    </div>
+                                    <div class="pt-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center gap-2">
+                                        <button type="button" data-no-flip
+                                            onclick="openCertificateModal({ src: 'images/certs/hackindia_certificate.png', title: 'Pixels to Products — Cloudinary AI Hackathon 2026', subtitle: 'HackIndia & Cloudinary · Team Build Bros · September 15, 2026', downloadName: 'Pixels_To_Products_Cloudinary_AI_Hackathon_Certificate.png' })"
+                                            class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-900 text-xs font-bold transition-colors cursor-pointer">
+                                            View Certificate
+                                        </button>
+                                        <a href="https://www.linkedin.com/feed/update/urn:li:activity:7513180122385108993/" target="_blank" rel="noopener noreferrer" data-no-flip
+                                            class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-[#0A66C2] hover:bg-[#004182] text-white text-xs font-bold transition-colors">
+                                            Post
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 04. WORKSHOPS SECTION -->
+                <section id="workshops" class="w-full max-w-7xl px-4 sm:px-6 lg:px-8 pb-12" aria-label="Technical Workshops">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                        <div class="flex items-center gap-3">
+                            <div class="size-9 rounded-xl bg-teal-500/10 text-teal-600 dark:text-teal-400 flex items-center justify-center border border-teal-500/20 shrink-0">
+                                <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-teal-600 dark:text-teal-400 block" data-shuffle-text>Technical Learning</span>
+                                <h2 class="text-2xl sm:text-3xl font-black text-[#0F172A] dark:text-white tracking-tight">
+                                    <span class="masked-heading"><span class="masked-heading-inner">Workshops</span></span>
+                                </h2>
+                            </div>
+                        </div>
+                        <span class="px-3.5 py-1 rounded-full bg-white/70 dark:bg-slate-800 border border-white/85 dark:border-slate-700 text-xs font-mono font-bold text-slate-600 dark:text-slate-300 self-start sm:self-auto">
+                            1 Verified Workshop
+                        </span>
+                    </div>
+
+                    <article class="aurora-glass-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center gap-7">
+                        <div class="w-full md:w-5/12 max-w-sm shrink-0">
+                            <button type="button"
+                                onclick="openCertificateModal({ src: 'certificates/workshops/iot-energy-optimization-workshop.webp', title: 'Understanding and Optimizing Campus Building Energy Consumption', subtitle: 'Living Laboratory · Woxsen University · School of Technology · 6 October 2025', downloadName: 'iot-energy-optimization-workshop.webp' })"
+                                class="block w-full rounded-2xl overflow-hidden border border-white/85 dark:border-slate-700 bg-white/80 dark:bg-slate-900 shadow-sm cursor-pointer group/wimg"
+                                aria-label="Preview IoT Energy Optimization Workshop Certificate">
+                                <img src="certificates/workshops/iot-energy-optimization-workshop.webp" alt="Understanding and Optimizing Campus Building Energy Consumption Workshop Certificate - Woxsen University" class="w-full max-h-[240px] object-contain transition-transform duration-500 group-hover/wimg:scale-[1.02]" />
+                            </button>
+                        </div>
+
+                        <div class="flex-1 space-y-3.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-3 py-1 rounded-full bg-teal-500/15 border border-teal-500/25 text-teal-700 dark:text-teal-300 text-[10px] font-black uppercase tracking-widest">
                                     Technical Workshop
                                 </span>
                                 <span class="text-xs font-mono text-slate-500 dark:text-slate-400">
@@ -627,63 +498,59 @@
                                 </span>
                             </div>
 
-                            <h3 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight leading-snug">
+                            <h3 class="text-xl sm:text-2xl font-black text-[#0F172A] dark:text-white tracking-tight leading-snug">
                                 Understanding and Optimizing Campus Building Energy Consumption
                             </h3>
 
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/60 text-xs">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 rounded-2xl bg-white/65 dark:bg-slate-900/60 border border-white/80 dark:border-slate-800 text-xs">
                                 <div>
                                     <span class="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider block">Organizer</span>
-                                    <span class="font-extrabold text-slate-800 dark:text-slate-200">Living Laboratory</span>
+                                    <span class="font-extrabold text-slate-900 dark:text-white">Living Laboratory</span>
                                 </div>
                                 <div>
                                     <span class="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider block">Institution</span>
-                                    <span class="font-extrabold text-slate-800 dark:text-slate-200">Woxsen University</span>
+                                    <span class="font-extrabold text-slate-900 dark:text-white">Woxsen University</span>
                                 </div>
                                 <div>
                                     <span class="text-[10px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider block">School</span>
-                                    <span class="font-extrabold text-slate-800 dark:text-slate-200">School of Technology</span>
+                                    <span class="font-extrabold text-slate-900 dark:text-white">School of Technology</span>
                                 </div>
                             </div>
 
-                            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                                 Participated in a hands-on workshop focused on understanding and optimizing campus building energy consumption, organized by the Living Laboratory at Woxsen University.
                             </p>
 
                             <div class="flex flex-wrap items-center gap-3 pt-1">
                                 <button type="button"
                                     onclick="openCertificateModal({ src: 'certificates/workshops/iot-energy-optimization-workshop.webp', title: 'Understanding and Optimizing Campus Building Energy Consumption', subtitle: 'Living Laboratory · Woxsen University · School of Technology · 6 October 2025', downloadName: 'iot-energy-optimization-workshop.webp' })"
-                                    class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs shadow-sm transition-all cursor-pointer"
-                                    aria-label="View IoT Workshop Certificate">
-                                    <span class="material-symbols-outlined text-base">visibility</span>
-                                    <span>View Certificate</span>
+                                    class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs shadow-sm transition-colors cursor-pointer">
+                                    View Certificate
                                 </button>
                                 <a href="certificates/workshops/iot-energy-optimization-workshop.webp" download="iot-energy-optimization-workshop.webp"
-                                    class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs border border-slate-200 dark:border-slate-700 transition-colors">
-                                    <span class="material-symbols-outlined text-base">download</span>
-                                    <span>Download</span>
+                                    class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/80 hover:bg-white dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs border border-slate-200 dark:border-slate-700 transition-colors">
+                                    Download
                                 </a>
                             </div>
                         </div>
                     </article>
                 </section>
 
-                <!-- Content: Professional Certifications -->
-                <div id="professional-certifications" class="w-full max-w-7xl px-4 sm:px-6 lg:px-8 pb-16 fade-in-up delay-300">
-                    <div class="flex items-center gap-4 mb-10">
-                        <div class="size-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-500 shadow-sm border border-blue-500/20">
-                            <span class="material-symbols-outlined text-[20px]">laptop_mac</span>
+                <!-- 05. PROFESSIONAL CERTIFICATIONS (DELOITTE FEATURED + COMPACT 3-COLUMN FLIP GRID) -->
+                <section id="professional-certifications" class="w-full max-w-7xl px-4 sm:px-6 lg:px-8 pb-12" aria-label="Professional Certifications">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="size-9 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center border border-blue-500/20 shrink-0">
+                            <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
                         </div>
-                        <h2 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
-                            Professional Certifications
+                        <h2 class="text-2xl sm:text-3xl font-black text-[#0F172A] dark:text-white tracking-tight">
+                            <span class="masked-heading"><span class="masked-heading-inner">Professional Certifications</span></span>
                         </h2>
                     </div>
-                    
-                    <!-- ID for Javascript to inject cards -->
-                    <div id="certifications-list-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                        <!-- Certifications loaded dynamically -->
+
+                    <div id="certifications-list-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                        <!-- Certifications loaded dynamically by js/dynamic-content.js -->
                     </div>
-                </div>
+                </section>
             </div>
         </main>
     <!-- Executive Master Footer -->
@@ -850,6 +717,16 @@
     <script src="js/dynamic-content.js"></script>
     <script src="js/interactions.js"></script>
     <script src="js/palette.js"></script>
+    <script src="js/skills-aurora.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('#hackathons .flip-card').forEach(card => {
+                if (typeof window.bindFlipCardInteractions === 'function') {
+                    window.bindFlipCardInteractions(card);
+                }
+            });
+        });
+    </script>
 </body>
 
 </html>
