@@ -91,9 +91,10 @@ export default function Lanyard({
 
         const isPortrait = orientation !== 'landscape';
         const cardScale = size / 0.65;
-        const cardW = (isPortrait ? 2.05 : 2.87) * cardScale;
-        const cardH = (isPortrait ? 2.87 : 2.05) * cardScale;
-        const cardD = 0.045;
+        const aspectRatio = 1185 / 843;
+        const cardW = (isPortrait ? 2.05 : 2.05 * aspectRatio) * cardScale;
+        const cardH = (isPortrait ? 2.05 * aspectRatio : 2.05) * cardScale;
+        const cardD = 0.04;
 
         const cardAssembly = new THREE.Group();
         scene.add(cardAssembly);
@@ -131,13 +132,15 @@ export default function Lanyard({
             clearcoatRoughness: isGlossy ? 0.1 : 0.45
         });
         const cardBody = new THREE.Mesh(bodyGeo, bodyMat);
-        cardBody.position.y = -cardH / 2 - 0.18;
+        cardBody.position.y = -cardH / 2 - 0.08;
         cardAssembly.add(cardBody);
 
-        const faceGeo = new THREE.PlaneGeometry(cardW * 0.985, cardH * 0.985);
+        const faceGeo = new THREE.PlaneGeometry(cardW, cardH);
         const frontMat = new THREE.MeshPhysicalMaterial({
             color: 0xffffff,
-            roughness: isGlossy ? 0.2 : 0.55,
+            transparent: true,
+            alphaTest: 0.4,
+            roughness: isGlossy ? 0.18 : 0.55,
             clearcoat: isGlossy ? 0.92 : 0.1,
             clearcoatRoughness: isGlossy ? 0.08 : 0.4
         });
@@ -147,7 +150,9 @@ export default function Lanyard({
 
         const backMat = new THREE.MeshPhysicalMaterial({
             color: 0xffffff,
-            roughness: isGlossy ? 0.2 : 0.55,
+            transparent: true,
+            alphaTest: 0.4,
+            roughness: isGlossy ? 0.18 : 0.55,
             clearcoat: isGlossy ? 0.92 : 0.1,
             clearcoatRoughness: isGlossy ? 0.08 : 0.4
         });
@@ -156,19 +161,19 @@ export default function Lanyard({
         backMesh.rotation.y = Math.PI;
         cardAssembly.add(backMesh);
 
-        // Metallic hardware (silver / gold / dark)
+        // Silver metallic hardware aligned through the card's upper slot
         const metalColor = metal === 'gold' ? 0xfbbf24 : metal === 'dark' ? 0x334155 : 0xdbe2ea;
         const metalMat = new THREE.MeshStandardMaterial({
             color: metalColor,
-            metalness: 0.88,
-            roughness: 0.22
+            metalness: 0.9,
+            roughness: 0.2
         });
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.02, 12, 28), metalMat);
-        ring.position.set(0, -0.14, 0);
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.022, 16, 36), metalMat);
+        ring.position.set(0, -0.15, 0);
         cardAssembly.add(ring);
 
-        const clasp = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.20, 0.09), metalMat);
-        clasp.position.set(0, 0.02, 0);
+        const clasp = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.20, 0.095), metalMat);
+        clasp.position.set(0, -0.01, 0);
         cardAssembly.add(clasp);
 
         // Anchor & fabric strap
@@ -195,7 +200,7 @@ export default function Lanyard({
                 if (strapTex) {
                     strapTex.wrapS = THREE.RepeatWrapping;
                     strapTex.wrapT = THREE.RepeatWrapping;
-                    strapTex.repeat.set(1, 2.2);
+                    strapTex.repeat.set(1, 3);
                     strapMat.map = strapTex;
                     strapMat.color.setHex(0xffffff);
                     strapMat.needsUpdate = true;
