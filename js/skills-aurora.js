@@ -210,10 +210,53 @@
         }
     }
 
+    /* ── 5. CURVED SVG TEXTPATH LOOP ── */
+    function initCurvedTextLoop() {
+        const container = document.getElementById('curved-ribbon-wrap');
+        const tp1 = document.getElementById('curved-textpath-1');
+        const tp2 = document.getElementById('curved-textpath-2');
+        if (!container || !tp1 || !tp2) return;
+
+        if (prefersReduced) {
+            tp1.setAttribute('startOffset', '5%');
+            tp2.setAttribute('startOffset', '105%');
+            return;
+        }
+
+        let offset = 0; // percentage [0 .. 100)
+        let isHovered = false;
+        let rafId = null;
+        let lastTime = performance.now();
+
+        container.addEventListener('mouseenter', () => { isHovered = true; });
+        container.addEventListener('mouseleave', () => { isHovered = false; });
+
+        function tick(now) {
+            const dt = Math.min(0.05, (now - lastTime) * 0.001);
+            lastTime = now;
+
+            if (!document.hidden && !prefersReduced) {
+                const speed = isHovered ? 1.8 : 6.5; // % per second; slows smoothly on hover
+                offset = (offset + speed * dt) % 100;
+                tp1.setAttribute('startOffset', `${-offset}%`);
+                tp2.setAttribute('startOffset', `${100 - offset}%`);
+            }
+
+            rafId = requestAnimationFrame(tick);
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            lastTime = performance.now();
+        });
+
+        rafId = requestAnimationFrame(tick);
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
         initMaskedHeadings();
         initTextLoop();
         initShuffleText();
         initSplitFlap();
+        initCurvedTextLoop();
     });
 })();

@@ -93,15 +93,17 @@
     );
 }
 
-/* Dark contrast card variant (for What I Build / Problems I Love Solving) */
+/* Dark contrast card variant (What I Build / Problems I Love Solving) */
 .aurora-dark-glass-card {
     position: relative;
     overflow: hidden;
-    background: rgba(11, 19, 36, 0.92);
-    border: 1px solid rgba(59, 130, 246, 0.22);
+    background: rgba(15, 23, 42, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(148, 163, 184, 0.18);
     box-shadow:
-        0 12px 36px rgba(15, 23, 42, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        0 14px 38px rgba(15, 23, 42, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
     transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
                 border-color 280ms ease,
                 box-shadow 280ms ease;
@@ -249,7 +251,69 @@
     100% { transform: rotateX(0deg); opacity: 1; }
 }
 
-/* 6. Reduced Motion */
+/* 6. Unified Statistics Glass Panel */
+.aurora-stats-panel {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.56);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.90);
+    box-shadow:
+        0 10px 36px rgba(31, 56, 88, 0.08),
+        0 20px 50px rgba(59, 130, 246, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.aurora-stats-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(255, 255, 255, 0.45) 35%, transparent 65%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.aurora-stats-panel > * {
+    position: relative;
+    z-index: 2;
+}
+
+.dark .aurora-stats-panel {
+    background: rgba(15, 23, 42, 0.78);
+    border-color: rgba(148, 163, 184, 0.2);
+}
+
+/* 7. Curved SVG Text Loop Ribbon */
+.curved-ribbon-wrap {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    box-shadow: 0 16px 40px rgba(37, 99, 235, 0.16), 0 4px 14px rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.curved-ribbon-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 84px;
+}
+
+/* 8. Connected Workflow Timeline Line */
+.workflow-track-line {
+    position: absolute;
+    top: 2.35rem;
+    left: 6%;
+    right: 6%;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(37, 99, 235, 0.25), rgba(6, 182, 212, 0.45), rgba(124, 58, 237, 0.35));
+    z-index: 0;
+}
+
+/* 9. Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
     .masked-heading-inner {
         transform: none !important;
