@@ -98,60 +98,71 @@
                 </p>
             </section>
 
-            <!-- Category Filter Buttons (Aurora Glass Pills) -->
+            <!-- Category Filter Buttons (Aurora Glass Pills with SVG Icons) -->
             <section class="flex flex-wrap justify-center gap-2.5 animate-fade-in delay-100" role="group" aria-label="Filter projects by category">
                 <button data-filter="all" aria-pressed="true"
-                    class="filter-btn aurora-filter-btn active-filter px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
-                    ✦ All Projects
+                    class="filter-btn aurora-filter-btn active-filter inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
+                    <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                    <span data-filter-label>All Projects</span>
                 </button>
                 <button data-filter="ai-ml" aria-pressed="false"
-                    class="filter-btn aurora-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
-                    🤖 AI &amp; ML
+                    class="filter-btn aurora-filter-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
+                    <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/></svg>
+                    <span data-filter-label>AI &amp; ML</span>
                 </button>
                 <button data-filter="cv" aria-pressed="false"
-                    class="filter-btn aurora-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
-                    👁 Computer Vision
+                    class="filter-btn aurora-filter-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
+                    <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <span data-filter-label>Computer Vision</span>
                 </button>
                 <button data-filter="web" aria-pressed="false"
-                    class="filter-btn aurora-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
-                    🌐 Web Apps
+                    class="filter-btn aurora-filter-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
+                    <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>
+                    <span data-filter-label>Web Apps</span>
                 </button>
                 <button data-filter="desktop" aria-pressed="false"
-                    class="filter-btn aurora-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
-                    💻 Desktop
+                    class="filter-btn aurora-filter-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
+                    <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    <span data-filter-label>Desktop</span>
                 </button>
                 <button data-filter="data" aria-pressed="false"
-                    class="filter-btn aurora-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
-                    📊 Data Science
+                    class="filter-btn aurora-filter-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
+                    <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    <span data-filter-label>Data Science</span>
                 </button>
                 <button data-filter="iot" aria-pressed="false"
-                    class="filter-btn aurora-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
-                    📡 IoT &amp; Smart Systems
+                    class="filter-btn aurora-filter-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
+                    <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+                    <span data-filter-label>IoT &amp; Smart Systems</span>
                 </button>
                 <button data-filter="healthcare" aria-pressed="false"
-                    class="filter-btn aurora-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
-                    🏥 Healthcare
+                    class="filter-btn aurora-filter-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
+                    <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2c0 1.1.9 2 2 2h5v5c0 1.1.9 2 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z"/></svg>
+                    <span data-filter-label>Healthcare</span>
                 </button>
                 <button data-filter="systems" aria-pressed="false"
-                    class="filter-btn aurora-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
-                    ⚙️ Systems
+                    class="filter-btn aurora-filter-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
+                    <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+                    <span data-filter-label>Systems</span>
                 </button>
                 <button data-filter="smartcity" aria-pressed="false"
-                    class="filter-btn aurora-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
-                    🚗 Smart City
+                    class="filter-btn aurora-filter-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
+                    <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M6 9v3a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9"/><path d="M12 13v2"/></svg>
+                    <span data-filter-label>Smart City</span>
                 </button>
                 <button data-filter="devtools" aria-pressed="false"
-                    class="filter-btn aurora-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
-                    🛠 Dev Tools
+                    class="filter-btn aurora-filter-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
+                    <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                    <span data-filter-label>Dev Tools</span>
                 </button>
             </section>
 
-            <!-- ── AI & MACHINE LEARNING ── -->
+            <!-- AI & MACHINE LEARNING -->
             <section id="section-ai-ml" class="flex flex-col gap-6">
                 <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/45 dark:bg-slate-900/50 backdrop-blur-md border border-white/85 dark:border-slate-800/70 shadow-[0_4px_18px_rgba(31,56,88,0.05)]">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-1.5 h-7 bg-violet-500 rounded-full shrink-0"></div>
-                        <i class="material-symbols-outlined text-violet-600 dark:text-violet-400 text-[20px] shrink-0" aria-hidden="true">neurology</i>
+                        <svg class="size-[18px] text-violet-600 dark:text-violet-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/></svg>
                         <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight truncate">AI &amp; Machine Learning</h2>
                     </div>
                     <span class="px-3 py-1 rounded-full bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/20 text-xs font-bold shrink-0">Loading...</span>
@@ -159,12 +170,12 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-ai-ml"></div>
             </section>
 
-            <!-- ── COMPUTER VISION ── -->
+            <!-- COMPUTER VISION -->
             <section id="section-cv" class="flex flex-col gap-6">
                 <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/45 dark:bg-slate-900/50 backdrop-blur-md border border-white/85 dark:border-slate-800/70 shadow-[0_4px_18px_rgba(31,56,88,0.05)]">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-1.5 h-7 bg-purple-500 rounded-full shrink-0"></div>
-                        <i class="material-symbols-outlined text-purple-600 dark:text-purple-400 text-[20px] shrink-0" aria-hidden="true">visibility</i>
+                        <svg class="size-[18px] text-purple-600 dark:text-purple-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
                         <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight truncate">Computer Vision</h2>
                     </div>
                     <span class="px-3 py-1 rounded-full bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20 text-xs font-bold shrink-0">Loading...</span>
@@ -172,12 +183,12 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-cv"></div>
             </section>
 
-            <!-- ── WEB APPLICATIONS ── -->
+            <!-- WEB APPLICATIONS -->
             <section id="section-web" class="flex flex-col gap-6">
                 <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/45 dark:bg-slate-900/50 backdrop-blur-md border border-white/85 dark:border-slate-800/70 shadow-[0_4px_18px_rgba(31,56,88,0.05)]">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-1.5 h-7 bg-rose-500 rounded-full shrink-0"></div>
-                        <i class="material-symbols-outlined text-rose-600 dark:text-rose-400 text-[20px] shrink-0" aria-hidden="true">language</i>
+                        <svg class="size-[18px] text-rose-600 dark:text-rose-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>
                         <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight truncate">Full-Stack Web Applications</h2>
                     </div>
                     <span class="px-3 py-1 rounded-full bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/20 text-xs font-bold shrink-0">Loading...</span>
@@ -185,12 +196,12 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-web"></div>
             </section>
 
-            <!-- ── DESKTOP APPLICATIONS ── -->
+            <!-- DESKTOP APPLICATIONS -->
             <section id="section-desktop" class="flex flex-col gap-6">
                 <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/45 dark:bg-slate-900/50 backdrop-blur-md border border-white/85 dark:border-slate-800/70 shadow-[0_4px_18px_rgba(31,56,88,0.05)]">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-1.5 h-7 bg-orange-500 rounded-full shrink-0"></div>
-                        <i class="material-symbols-outlined text-orange-600 dark:text-orange-400 text-[20px] shrink-0" aria-hidden="true">desktop_windows</i>
+                        <svg class="size-[18px] text-orange-600 dark:text-orange-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
                         <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight truncate">Desktop Applications</h2>
                     </div>
                     <span class="px-3 py-1 rounded-full bg-orange-500/10 text-orange-700 dark:text-orange-300 border border-orange-500/20 text-xs font-bold shrink-0">Loading...</span>
@@ -198,12 +209,12 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-desktop"></div>
             </section>
 
-            <!-- ── DATA SCIENCE & ANALYTICS ── -->
+            <!-- DATA SCIENCE & ANALYTICS -->
             <section id="section-data" class="flex flex-col gap-6">
                 <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/45 dark:bg-slate-900/50 backdrop-blur-md border border-white/85 dark:border-slate-800/70 shadow-[0_4px_18px_rgba(31,56,88,0.05)]">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-1.5 h-7 bg-amber-500 rounded-full shrink-0"></div>
-                        <i class="material-symbols-outlined text-amber-600 dark:text-amber-400 text-[20px] shrink-0" aria-hidden="true">analytics</i>
+                        <svg class="size-[18px] text-amber-600 dark:text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
                         <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight truncate">Data Science &amp; Analytics</h2>
                     </div>
                     <span class="px-3 py-1 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20 text-xs font-bold shrink-0">Loading...</span>
@@ -211,12 +222,12 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-data"></div>
             </section>
 
-            <!-- ── IoT & SMART SYSTEMS ── -->
+            <!-- IoT & SMART SYSTEMS -->
             <section id="section-iot" class="flex flex-col gap-6">
                 <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/45 dark:bg-slate-900/50 backdrop-blur-md border border-white/85 dark:border-slate-800/70 shadow-[0_4px_18px_rgba(31,56,88,0.05)]">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-1.5 h-7 bg-emerald-500 rounded-full shrink-0"></div>
-                        <i class="material-symbols-outlined text-emerald-600 dark:text-emerald-400 text-[20px] shrink-0" aria-hidden="true">sensors</i>
+                        <svg class="size-[18px] text-emerald-600 dark:text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
                         <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight truncate">IoT &amp; Smart Systems</h2>
                     </div>
                     <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 text-xs font-bold shrink-0">Loading...</span>
@@ -224,12 +235,12 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-iot"></div>
             </section>
 
-            <!-- ── HEALTHCARE ── -->
+            <!-- HEALTHCARE -->
             <section id="section-healthcare" class="flex flex-col gap-6">
                 <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/45 dark:bg-slate-900/50 backdrop-blur-md border border-white/85 dark:border-slate-800/70 shadow-[0_4px_18px_rgba(31,56,88,0.05)]">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-1.5 h-7 bg-red-500 rounded-full shrink-0"></div>
-                        <i class="material-symbols-outlined text-red-600 dark:text-red-400 text-[20px] shrink-0" aria-hidden="true">medical_services</i>
+                        <svg class="size-[18px] text-red-600 dark:text-red-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2c0 1.1.9 2 2 2h5v5c0 1.1.9 2 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z"/></svg>
                         <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight truncate">Healthcare &amp; Medical Technology</h2>
                     </div>
                     <span class="px-3 py-1 rounded-full bg-red-500/10 text-red-700 dark:text-red-300 border border-red-500/20 text-xs font-bold shrink-0">Loading...</span>
@@ -237,12 +248,12 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-healthcare"></div>
             </section>
 
-            <!-- ── SYSTEMS PROGRAMMING ── -->
+            <!-- SYSTEMS PROGRAMMING -->
             <section id="section-systems" class="flex flex-col gap-6">
                 <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/45 dark:bg-slate-900/50 backdrop-blur-md border border-white/85 dark:border-slate-800/70 shadow-[0_4px_18px_rgba(31,56,88,0.05)]">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-1.5 h-7 bg-blue-500 rounded-full shrink-0"></div>
-                        <i class="material-symbols-outlined text-blue-600 dark:text-blue-400 text-[20px] shrink-0" aria-hidden="true">memory</i>
+                        <svg class="size-[18px] text-blue-600 dark:text-blue-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
                         <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight truncate">Systems Programming &amp; OS</h2>
                     </div>
                     <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20 text-xs font-bold shrink-0">Loading...</span>
@@ -250,12 +261,12 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-systems"></div>
             </section>
 
-            <!-- ── SMART CITY & AUTOMATION ── -->
+            <!-- SMART CITY & AUTOMATION -->
             <section id="section-smartcity" class="flex flex-col gap-6">
                 <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/45 dark:bg-slate-900/50 backdrop-blur-md border border-white/85 dark:border-slate-800/70 shadow-[0_4px_18px_rgba(31,56,88,0.05)]">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-1.5 h-7 bg-sky-500 rounded-full shrink-0"></div>
-                        <i class="material-symbols-outlined text-sky-600 dark:text-sky-400 text-[20px] shrink-0" aria-hidden="true">location_city</i>
+                        <svg class="size-[18px] text-sky-600 dark:text-sky-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M6 9v3a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9"/><path d="M12 13v2"/></svg>
                         <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight truncate">Smart City &amp; Automation</h2>
                     </div>
                     <span class="px-3 py-1 rounded-full bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20 text-xs font-bold shrink-0">Loading...</span>
@@ -263,12 +274,12 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-smartcity"></div>
             </section>
 
-            <!-- ── DEVELOPER TOOLS ── -->
+            <!-- DEVELOPER TOOLS -->
             <section id="section-devtools" class="flex flex-col gap-6">
                 <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/45 dark:bg-slate-900/50 backdrop-blur-md border border-white/85 dark:border-slate-800/70 shadow-[0_4px_18px_rgba(31,56,88,0.05)]">
                     <div class="flex items-center gap-3 min-w-0">
                         <div class="w-1.5 h-7 bg-indigo-500 rounded-full shrink-0"></div>
-                        <i class="material-symbols-outlined text-indigo-600 dark:text-indigo-400 text-[20px] shrink-0" aria-hidden="true">build</i>
+                        <svg class="size-[18px] text-indigo-600 dark:text-indigo-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
                         <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight truncate">Developer Tools</h2>
                     </div>
                     <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 text-xs font-bold shrink-0">Loading...</span>

@@ -317,7 +317,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                             <a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" data-no-flip
                                 class="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-blue-600 dark:text-blue-400 hover:underline max-w-full truncate"
                                 title="Open ${githubUsername}/${escapeHtml(repo.name)} on GitHub">
-                                <span class="material-symbols-outlined text-[13px] shrink-0">code</span>
+                                <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
                                 <span class="truncate">${githubUsername}/${escapeHtml(repo.name)}</span>
                             </a>
 
@@ -326,14 +326,14 @@ document.addEventListener('DOMContentLoaded', async () => {
                             </p>
                         </div>
 
-                        <div class="pt-2.5 mt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                        <div class="pt-2.5 mt-2 border-t border-slate-100/80 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                             <span class="inline-flex items-center gap-1.5">
-                                <span class="material-symbols-outlined text-[15px] text-blue-600 dark:text-blue-400">360</span>
+                                <svg class="size-3.5 text-blue-600 dark:text-blue-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
                                 Click to explore project
                             </span>
                             <span class="inline-flex items-center gap-2 text-slate-400">
-                                <span class="inline-flex items-center gap-0.5 font-mono text-[10px]"><span class="material-symbols-outlined text-[12px]">star</span>${repo.stargazers_count || 0}</span>
-                                <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+                                <span class="inline-flex items-center gap-1 font-mono text-[10px]"><svg class="size-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>${repo.stargazers_count || 0}</span>
+                                <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                             </span>
                         </div>
                     </div>
@@ -375,21 +375,21 @@ document.addEventListener('DOMContentLoaded', async () => {
                         </div>
                     </div>
 
-                    <div class="pt-3 mt-2 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2 shrink-0">
+                    <div class="pt-3 mt-2 border-t border-slate-200/80 dark:border-slate-800 flex items-center gap-2 shrink-0">
                         <a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" data-no-flip
                             class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-900 text-xs font-bold transition-colors">
-                            <span class="material-symbols-outlined text-[15px]">code</span>
+                            <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
                             <span>GitHub</span>
                         </a>
                         ${liveUrl ? `
                         <a href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener noreferrer" data-no-flip
                             class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-colors">
-                            <span class="material-symbols-outlined text-[15px]">open_in_new</span>
+                            <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                             <span>Live Demo</span>
                         </a>` : `
                         <button type="button" data-open-readme data-no-flip
-                            class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:border-blue-500 text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors cursor-pointer">
-                            <span class="material-symbols-outlined text-[15px]">description</span>
+                            class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/80 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:border-blue-500 text-slate-700 dark:text-slate-200 text-xs font-bold transition-colors cursor-pointer">
+                            <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                             <span>README</span>
                         </button>`}
                     </div>
@@ -469,27 +469,27 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     });
 
-    // Update total count on the "All Projects" filter button
+    // Update total count on the "All Projects" filter button (preserving SVG icon)
     const totalCount = repos.length;
-    const btnAll = document.querySelector('[data-filter="all"]');
-    if (btnAll) btnAll.textContent = `✦ All Projects (${totalCount})`;
+    const btnAllLabel = document.querySelector('[data-filter="all"] [data-filter-label]');
+    if (btnAllLabel) btnAllLabel.textContent = `All Projects (${totalCount})`;
 
     const buttonLabels = {
-        'ai-ml': '🤖 AI & ML',
-        'cv': '👁 Computer Vision',
-        'web': '🌐 Web Apps',
-        'desktop': '💻 Desktop',
-        'data': '📊 Data Science',
-        'iot': '📡 IoT & Smart Systems',
-        'healthcare': '🏥 Healthcare',
-        'systems': '⚙️ Systems',
-        'smartcity': '🚗 Smart City',
-        'devtools': '🛠 Dev Tools'
+        'ai-ml': 'AI & ML',
+        'cv': 'Computer Vision',
+        'web': 'Web Apps',
+        'desktop': 'Desktop',
+        'data': 'Data Science',
+        'iot': 'IoT & Smart Systems',
+        'healthcare': 'Healthcare',
+        'systems': 'Systems',
+        'smartcity': 'Smart City',
+        'devtools': 'Dev Tools'
     };
 
     categoryKeys.forEach(k => {
-        const btn = document.querySelector(`[data-filter="${k}"]`);
-        if (btn) btn.textContent = `${buttonLabels[k]} (${counts[k]})`;
+        const btnLabel = document.querySelector(`[data-filter="${k}"] [data-filter-label]`);
+        if (btnLabel) btnLabel.textContent = `${buttonLabels[k]} (${counts[k]})`;
 
         const grid = document.getElementById(`grid-${k}`);
         if (grid && grid.previousElementSibling) {
@@ -500,9 +500,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     });
 
-    const heroDesc = document.querySelector('section p.text-slate-500');
+    const heroDesc = document.querySelector('main section p');
     if (heroDesc) {
-        heroDesc.textContent = `A collection of ${totalCount} projects spanning AI, Computer Vision, Web Apps, Desktop Systems, Data Science, and IoT — click any card to flip for tech stack and details.`;
+        heroDesc.textContent = `A collection of ${totalCount} projects spanning AI, Computer Vision, Web Apps, Desktop Systems, Data Science, and IoT — hover or click any card to explore tech stack and details.`;
     }
 
     if (typeof window.filterProjects === 'function') {
