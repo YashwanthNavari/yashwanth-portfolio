@@ -20,6 +20,7 @@
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link rel="stylesheet" href="css/premium-effects.css">
     <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/lanyard.css">
     <script src="js/theme.js"></script>
         <script id="tailwind-config">
         tailwind.config = {
@@ -63,17 +64,11 @@
                 ENGINEER
             </div>
 
-            <div class="lg:col-span-4 flex justify-center lg:justify-start relative z-10">
-                <div class="relative w-full max-w-[320px] sm:max-w-[350px] aspect-square rounded-full overflow-hidden shadow-2xl ring-4 ring-white dark:ring-slate-800 group transition-transform duration-700 hover:scale-[1.02]">
-                    <div class="absolute inset-0 bg-gradient-to-t from-primary/30 via-transparent to-transparent z-10 opacity-40 group-hover:opacity-20 transition-opacity pointer-events-none"></div>
-                    <img alt="Navari Yashwanth Reddy - Software Engineer"
-                        class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
-                        src="images/avatar_circle.png" />
-                   
-                    <!-- Floating Patent Badge on About Page -->
-                    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 bg-amber-500 text-white px-4 py-1.5 rounded-full shadow-xl flex items-center gap-1.5 border-2 border-white dark:border-slate-800 whitespace-nowrap animate-bounce">
-                        <span class="material-symbols-outlined text-sm">workspace_premium</span>
-                        <span class="text-[10px] font-black uppercase tracking-widest">Patent Holder</span>
+            <div class="lg:col-span-4 flex justify-center lg:justify-start relative z-10 w-full">
+                <div id="about-lanyard" class="about-lanyard" aria-label="Interactive 3D ID Card for Navari Yashwanth Reddy">
+                    <div class="lanyard-hint">
+                        <span>Drag to swing · Click to flip</span>
+                        <button type="button" class="lanyard-flip-btn" aria-label="Flip 3D ID Card">Flip</button>
                     </div>
                 </div>
             </div>
@@ -645,6 +640,23 @@
     <script src="js/interactions.js"></script>
     <script src="js/palette.js"></script>
     <script src="js/github-activity-widget.js" defer></script>
+    <script src="js/lanyard-3d.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof window.initAboutLanyard === 'function') {
+                window.initAboutLanyard({
+                    container: '#about-lanyard',
+                    frontImage: 'images/lanyard/card-front.png',
+                    backImage: 'images/lanyard/card-back.png',
+                    strapImage: 'images/lanyard/band.png',
+                    gravity: 1,
+                    damping: 0.5,
+                    breeze: 0.3,
+                    size: 0.65
+                });
+            }
+        });
+    </script>
 </body>
 
 </html>
