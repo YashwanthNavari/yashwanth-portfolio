@@ -236,7 +236,7 @@
             lastTime = now;
 
             if (!document.hidden && !prefersReduced) {
-                const speed = isHovered ? 1.8 : 6.5; // % per second; slows smoothly on hover
+                const speed = isHovered ? 1.4 : 4.5; // ~22s per cycle; slows smoothly on hover
                 offset = (offset + speed * dt) % 100;
                 tp1.setAttribute('startOffset', `${-offset}%`);
                 tp2.setAttribute('startOffset', `${100 - offset}%`);

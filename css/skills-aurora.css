@@ -285,21 +285,43 @@
     border-color: rgba(148, 163, 184, 0.2);
 }
 
-/* 7. Curved SVG Text Loop Ribbon */
-.curved-ribbon-wrap {
+/* 7. Full-Bleed Curved SVG Text Ribbon (No box, no border, edge-to-edge) */
+.full-bleed-text-ribbon {
+    width: 100vw;
     position: relative;
-    width: 100%;
+    left: 50%;
+    transform: translateX(-50%);
     overflow: hidden;
-    border-radius: 1.5rem;
-    box-shadow: 0 16px 40px rgba(37, 99, 235, 0.16), 0 4px 14px rgba(15, 23, 42, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.55);
+    padding: 0.75rem 0;
+    margin: 0.5rem 0 2rem;
+    background: transparent;
+    border: none;
+    box-shadow: none;
 }
 
-.curved-ribbon-svg {
+.ribbon-svg {
     display: block;
     width: 100%;
     height: auto;
-    min-height: 84px;
+    min-height: 110px;
+    max-height: 190px;
+    overflow: visible;
+}
+
+.ribbon-shape {
+    fill: none;
+    stroke: url(#ribbonGradient);
+    stroke-width: 56;
+    stroke-linecap: butt;
+}
+
+@media (max-width: 639px) {
+    .ribbon-svg {
+        min-height: 92px;
+    }
+    .ribbon-shape {
+        stroke-width: 52;
+    }
 }
 
 /* 8. Connected Workflow Timeline Line */

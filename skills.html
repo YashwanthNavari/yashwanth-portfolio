@@ -68,8 +68,8 @@
     class="skills-aurora-bg font-display text-[#111318] dark:text-white transition-colors duration-200 overflow-x-hidden">
     <div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
         <div class="layout-container flex h-full grow flex-col">
-            <div class="flex flex-1 justify-center py-5 px-4 md:px-10 lg:px-32">
-                <div class="layout-content-container flex flex-col max-w-[1100px] flex-1">
+            <div class="flex flex-1 justify-center py-5 px-4 sm:px-6 lg:px-8">
+                <div class="layout-content-container flex flex-col max-w-7xl flex-1">
                     <!-- 01. ENGINEERING CAPABILITIES HERO -->
                     <section class="flex flex-col gap-5 py-8 md:py-12" aria-label="Engineering Capabilities Introduction">
                         <div class="flex flex-col gap-3.5">
@@ -144,33 +144,31 @@
                         </div>
                     </section>
 
-                    <!-- 03. SIGNATURE CURVED SVG TEXT LOOP RIBBON -->
-                    <section class="pb-12" aria-label="Engineering Capabilities Marquee">
-                        <div id="curved-ribbon-wrap" class="curved-ribbon-wrap">
-                            <svg class="curved-ribbon-svg" viewBox="0 0 1200 124" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Software Engineering, Artificial Intelligence, Full-Stack Development, Data Science, Cloud Engineering">
-                                <defs>
-                                    <linearGradient id="auroraRibbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                        <stop offset="0%" stop-color="#1d4ed8" />
-                                        <stop offset="50%" stop-color="#4f46e5" />
-                                        <stop offset="100%" stop-color="#7c3aed" />
-                                    </linearGradient>
-                                    <path id="auroraWaveTextPath" d="M -80,68 Q 300,26 600,64 T 1280,60" fill="none" />
-                                </defs>
-                                <rect x="0" y="0" width="1200" height="124" fill="url(#auroraRibbonGrad)" />
-                                <path d="M 0,14 Q 300,-4 600,14 T 1200,14" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
-                                <path d="M 0,110 Q 300,92 600,110 T 1200,110" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
-                                <text fill="#ffffff" font-family="'Outfit', 'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="800" letter-spacing="3.2" dominant-baseline="middle">
-                                    <textPath id="curved-textpath-1" href="#auroraWaveTextPath" startOffset="0%">
-                                        SOFTWARE ENGINEERING &#160;&#8226;&#160; ARTIFICIAL INTELLIGENCE &#160;&#8226;&#160; FULL-STACK DEVELOPMENT &#160;&#8226;&#160; DATA SCIENCE &#160;&#8226;&#160; CLOUD ENGINEERING &#160;&#8226;&#160;
-                                    </textPath>
-                                </text>
-                                <text fill="#ffffff" font-family="'Outfit', 'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="800" letter-spacing="3.2" dominant-baseline="middle">
-                                    <textPath id="curved-textpath-2" href="#auroraWaveTextPath" startOffset="100%">
-                                        SOFTWARE ENGINEERING &#160;&#8226;&#160; ARTIFICIAL INTELLIGENCE &#160;&#8226;&#160; FULL-STACK DEVELOPMENT &#160;&#8226;&#160; DATA SCIENCE &#160;&#8226;&#160; CLOUD ENGINEERING &#160;&#8226;&#160;
-                                    </textPath>
-                                </text>
-                            </svg>
-                        </div>
+                    <!-- 03. FULL-BLEED CURVED SVG WAVE TEXT RIBBON -->
+                    <section id="curved-ribbon-wrap" class="full-bleed-text-ribbon" aria-label="Engineering Capabilities Marquee">
+                        <svg class="ribbon-svg" viewBox="0 0 1440 190" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Software Engineering, Artificial Intelligence, Full-Stack Development, Data Science, Cloud Engineering, System Architecture">
+                            <defs>
+                                <linearGradient id="ribbonGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#2457E8" />
+                                    <stop offset="50%" stop-color="#5136E8" />
+                                    <stop offset="100%" stop-color="#8138ED" />
+                                </linearGradient>
+                                <path id="ribbonWavePath" d="M -360,95 C -240,25 -120,25 0,95 S 240,165 360,95 S 600,25 720,95 S 960,165 1080,95 S 1320,25 1440,95 S 1680,165 1800,95" />
+                            </defs>
+
+                            <use href="#ribbonWavePath" class="ribbon-shape" />
+
+                            <text fill="#ffffff" font-family="'Outfit', 'Plus Jakarta Sans', sans-serif" font-size="22" font-weight="800" letter-spacing="3.5" dominant-baseline="central">
+                                <textPath id="curved-textpath-1" href="#ribbonWavePath" startOffset="0%">
+                                    SOFTWARE ENGINEERING &#160;&#10022;&#160; ARTIFICIAL INTELLIGENCE &#160;&#10022;&#160; FULL-STACK DEVELOPMENT &#160;&#10022;&#160; DATA SCIENCE &#160;&#10022;&#160; CLOUD ENGINEERING &#160;&#10022;&#160; SYSTEM ARCHITECTURE &#160;&#10022;&#160;
+                                </textPath>
+                            </text>
+                            <text fill="#ffffff" font-family="'Outfit', 'Plus Jakarta Sans', sans-serif" font-size="22" font-weight="800" letter-spacing="3.5" dominant-baseline="central">
+                                <textPath id="curved-textpath-2" href="#ribbonWavePath" startOffset="100%">
+                                    SOFTWARE ENGINEERING &#160;&#10022;&#160; ARTIFICIAL INTELLIGENCE &#160;&#10022;&#160; FULL-STACK DEVELOPMENT &#160;&#10022;&#160; DATA SCIENCE &#160;&#10022;&#160; CLOUD ENGINEERING &#160;&#10022;&#160; SYSTEM ARCHITECTURE &#160;&#10022;&#160;
+                                </textPath>
+                            </text>
+                        </svg>
                     </section>
 
                     <!-- 04. INTERACTIVE TECHNOLOGY VISUALIZATION -->

@@ -2,6 +2,19 @@
    PREMIUM PORTFOLIO EFFECTS — Global Animation Layer
    ============================================================ */
 
+/* Global box-sizing & zero default body margin */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+}
+
 /* ── 1. BASE TRANSITIONS & VARIABLES ── */
 :root {
     --glow-primary: rgba(37, 99, 235, 0.4);
