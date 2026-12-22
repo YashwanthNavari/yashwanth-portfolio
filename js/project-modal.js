@@ -48,16 +48,17 @@ const projectModalController = (() => {
         document.addEventListener('click', (e) => {
             const card = e.target.closest('.project-item');
             const link = e.target.closest('a');
+            const readmeTrigger = e.target.closest('[data-open-readme]');
 
-            // If it's a project card
             if (card) {
-                console.log("Project Card Clicked:", card.dataset.repo);
+                // On 3D flip cards, only open modal when clicking the explicit details/readme trigger
+                if (card.classList.contains('flip-card') && !readmeTrigger) {
+                    return;
+                }
 
                 // If it's NOT a link, OR it's a link to "#" (placeholder)
                 if (!link || link.getAttribute('href') === '#' || link.getAttribute('href') === 'javascript:void(0)') {
-                    // Only open modal if we didn't click a real external link or a filter button
                     if (!e.target.closest('.filter-btn')) {
-                        console.log("Opening modal for:", card.dataset.repo);
                         e.preventDefault();
                         open(card);
                     }
