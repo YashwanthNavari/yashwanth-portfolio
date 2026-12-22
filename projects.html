@@ -73,167 +73,208 @@
     <script src="js/nav.js"></script>
 </head>
 
-<body class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col font-display text-slate-900 dark:text-slate-100 overflow-x-hidden">
-    <main class="flex-grow w-full px-4 md:px-10 lg:px-32 py-10 md:py-16">
+<body class="bg-[#F8FAFC] dark:bg-background-dark min-h-screen flex flex-col font-display text-slate-900 dark:text-slate-100 overflow-x-hidden relative">
+    <!-- Aurora Glass Ambient Background (3 subtle radial light sources) -->
+    <div aria-hidden="true" class="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-gradient-to-b from-white via-[#F8FAFC] to-white dark:from-[#0a0f1c] dark:via-[#0f172a] dark:to-[#0a0f1c]">
+        <!-- 1. Upper-left: Soft Blue -->
+        <div class="absolute -top-40 -left-40 w-[560px] h-[560px] rounded-full blur-[120px]" style="background: radial-gradient(circle, rgba(59, 130, 246, 0.11) 0%, transparent 70%);"></div>
+        <!-- 2. Upper-right: Light Cyan -->
+        <div class="absolute -top-32 -right-32 w-[520px] h-[520px] rounded-full blur-[120px]" style="background: radial-gradient(circle, rgba(6, 182, 212, 0.10) 0%, transparent 70%);"></div>
+        <!-- 3. Lower-middle: Subtle Lavender -->
+        <div class="absolute bottom-[-180px] left-1/2 -translate-x-1/2 w-[680px] h-[480px] rounded-full blur-[130px]" style="background: radial-gradient(circle, rgba(139, 92, 246, 0.08) 0%, transparent 70%);"></div>
+    </div>
+
+    <main class="relative z-10 flex-grow w-full px-4 md:px-10 lg:px-28 py-10 md:py-16">
         <div class="max-w-6xl mx-auto flex flex-col gap-12">
 
             <!-- Hero Header -->
             <section class="flex flex-col items-center text-center gap-4 py-4 animate-fade-in">
-                <div class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold tracking-wide uppercase">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/75 dark:bg-slate-900/70 backdrop-blur-md border border-blue-200/80 dark:border-blue-800/60 text-blue-700 dark:text-blue-300 text-[11px] font-bold tracking-[0.16em] uppercase shadow-xs">
+                    <span class="size-1.5 rounded-full bg-blue-600 dark:bg-blue-400"></span>
                     Portfolio Showcase
                 </div>
                 <h1 class="text-4xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white">
-                    My <span class="text-primary">Projects</span>
+                    My <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-sky-500 to-teal-500">Projects</span>
                 </h1>
-                <p class="text-slate-500 dark:text-slate-400 max-w-2xl text-lg">
+                <p class="text-slate-600 dark:text-slate-400 max-w-2xl text-base sm:text-lg leading-relaxed">
                     A collection of projects spanning AI, Computer Vision, Web Apps, Desktop Systems, Data Science, and IoT — built to solve real-world problems.
                 </p>
             </section>
 
-            <!-- Category Filter Buttons -->
-            <section class="flex flex-wrap justify-center gap-2 animate-fade-in delay-100">
-                <button data-filter="all"
-                    class="filter-btn active-filter px-4 py-2 rounded-full bg-primary text-white text-sm font-semibold shadow-md shadow-blue-500/20 transition-all hover:scale-105">
+            <!-- Category Filter Buttons (Aurora Glass Pills) -->
+            <section class="flex flex-wrap justify-center gap-2.5 animate-fade-in delay-100" role="group" aria-label="Filter projects by category">
+                <button data-filter="all" aria-pressed="true"
+                    class="filter-btn aurora-filter-btn active-filter px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
                     ✦ All Projects
                 </button>
-                <button data-filter="ai-ml"
-                    class="filter-btn px-4 py-2 rounded-full bg-white dark:bg-[#1c2333] border border-gray-200 dark:border-[#283045] text-slate-600 dark:text-slate-300 text-sm font-medium hover:border-violet-500 hover:text-violet-500 transition-all">
-                    🤖 AI & ML
+                <button data-filter="ai-ml" aria-pressed="false"
+                    class="filter-btn aurora-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
+                    🤖 AI &amp; ML
                 </button>
-                <button data-filter="cv"
-                    class="filter-btn px-4 py-2 rounded-full bg-white dark:bg-[#1c2333] border border-gray-200 dark:border-[#283045] text-slate-600 dark:text-slate-300 text-sm font-medium hover:border-purple-500 hover:text-purple-500 transition-all">
+                <button data-filter="cv" aria-pressed="false"
+                    class="filter-btn aurora-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
                     👁 Computer Vision
                 </button>
-                <button data-filter="web"
-                    class="filter-btn px-4 py-2 rounded-full bg-white dark:bg-[#1c2333] border border-gray-200 dark:border-[#283045] text-slate-600 dark:text-slate-300 text-sm font-medium hover:border-rose-500 hover:text-rose-500 transition-all">
+                <button data-filter="web" aria-pressed="false"
+                    class="filter-btn aurora-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
                     🌐 Web Apps
                 </button>
-                <button data-filter="desktop"
-                    class="filter-btn px-4 py-2 rounded-full bg-white dark:bg-[#1c2333] border border-gray-200 dark:border-[#283045] text-slate-600 dark:text-slate-300 text-sm font-medium hover:border-orange-500 hover:text-orange-500 transition-all">
+                <button data-filter="desktop" aria-pressed="false"
+                    class="filter-btn aurora-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
                     💻 Desktop
                 </button>
-                <button data-filter="data"
-                    class="filter-btn px-4 py-2 rounded-full bg-white dark:bg-[#1c2333] border border-gray-200 dark:border-[#283045] text-slate-600 dark:text-slate-300 text-sm font-medium hover:border-amber-500 hover:text-amber-500 transition-all">
+                <button data-filter="data" aria-pressed="false"
+                    class="filter-btn aurora-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
                     📊 Data Science
                 </button>
-                <button data-filter="iot"
-                    class="filter-btn px-4 py-2 rounded-full bg-white dark:bg-[#1c2333] border border-gray-200 dark:border-[#283045] text-slate-600 dark:text-slate-300 text-sm font-medium hover:border-emerald-500 hover:text-emerald-500 transition-all">
-                    📡 IoT & Smart Systems
+                <button data-filter="iot" aria-pressed="false"
+                    class="filter-btn aurora-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
+                    📡 IoT &amp; Smart Systems
                 </button>
-                <button data-filter="healthcare"
-                    class="filter-btn px-4 py-2 rounded-full bg-white dark:bg-[#1c2333] border border-gray-200 dark:border-[#283045] text-slate-600 dark:text-slate-300 text-sm font-medium hover:border-red-500 hover:text-red-500 transition-all">
+                <button data-filter="healthcare" aria-pressed="false"
+                    class="filter-btn aurora-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
                     🏥 Healthcare
                 </button>
-                <button data-filter="systems"
-                    class="filter-btn px-4 py-2 rounded-full bg-white dark:bg-[#1c2333] border border-gray-200 dark:border-[#283045] text-slate-600 dark:text-slate-300 text-sm font-medium hover:border-blue-500 hover:text-blue-500 transition-all">
+                <button data-filter="systems" aria-pressed="false"
+                    class="filter-btn aurora-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
                     ⚙️ Systems
                 </button>
-                <button data-filter="smartcity"
-                    class="filter-btn px-4 py-2 rounded-full bg-white dark:bg-[#1c2333] border border-gray-200 dark:border-[#283045] text-slate-600 dark:text-slate-300 text-sm font-medium hover:border-sky-500 hover:text-sky-500 transition-all">
+                <button data-filter="smartcity" aria-pressed="false"
+                    class="filter-btn aurora-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
                     🚗 Smart City
                 </button>
-                <button data-filter="devtools"
-                    class="filter-btn px-4 py-2 rounded-full bg-white dark:bg-[#1c2333] border border-gray-200 dark:border-[#283045] text-slate-600 dark:text-slate-300 text-sm font-medium hover:border-indigo-500 hover:text-indigo-500 transition-all">
+                <button data-filter="devtools" aria-pressed="false"
+                    class="filter-btn aurora-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer">
                     🛠 Dev Tools
                 </button>
             </section>
 
             <!-- ── AI & MACHINE LEARNING ── -->
             <section id="section-ai-ml" class="flex flex-col gap-6">
-                <div class="flex items-center gap-3">
-                    <div class="w-1 h-8 bg-violet-500 rounded-full"></div>
-                    <h2 class="text-2xl font-black text-slate-900 dark:text-white">🤖 AI & Machine Learning</h2>
-                    <span class="ml-2 px-3 py-0.5 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 border border-violet-500/20 text-xs font-bold">Loading...</span>
+                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/55 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-800/70">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-1.5 h-7 bg-violet-500 rounded-full shrink-0"></div>
+                        <i class="material-symbols-outlined text-violet-600 dark:text-violet-400 text-[20px] shrink-0" aria-hidden="true">neurology</i>
+                        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight truncate">AI &amp; Machine Learning</h2>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/20 text-xs font-bold shrink-0">Loading...</span>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-ai-ml"></div>
             </section>
 
             <!-- ── COMPUTER VISION ── -->
             <section id="section-cv" class="flex flex-col gap-6">
-                <div class="flex items-center gap-3">
-                    <div class="w-1 h-8 bg-purple-500 rounded-full"></div>
-                    <h2 class="text-2xl font-black text-slate-900 dark:text-white">👁 Computer Vision</h2>
-                    <span class="ml-2 px-3 py-0.5 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 text-xs font-bold">Loading...</span>
+                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/55 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-800/70">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-1.5 h-7 bg-purple-500 rounded-full shrink-0"></div>
+                        <i class="material-symbols-outlined text-purple-600 dark:text-purple-400 text-[20px] shrink-0" aria-hidden="true">visibility</i>
+                        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight truncate">Computer Vision</h2>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/20 text-xs font-bold shrink-0">Loading...</span>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-cv"></div>
             </section>
 
             <!-- ── WEB APPLICATIONS ── -->
             <section id="section-web" class="flex flex-col gap-6">
-                <div class="flex items-center gap-3">
-                    <div class="w-1 h-8 bg-rose-500 rounded-full"></div>
-                    <h2 class="text-2xl font-black text-slate-900 dark:text-white">🌐 Full-Stack Web Applications</h2>
-                    <span class="ml-2 px-3 py-0.5 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 text-xs font-bold">Loading...</span>
+                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/55 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-800/70">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-1.5 h-7 bg-rose-500 rounded-full shrink-0"></div>
+                        <i class="material-symbols-outlined text-rose-600 dark:text-rose-400 text-[20px] shrink-0" aria-hidden="true">language</i>
+                        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight truncate">Full-Stack Web Applications</h2>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/20 text-xs font-bold shrink-0">Loading...</span>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-web"></div>
             </section>
 
             <!-- ── DESKTOP APPLICATIONS ── -->
             <section id="section-desktop" class="flex flex-col gap-6">
-                <div class="flex items-center gap-3">
-                    <div class="w-1 h-8 bg-orange-500 rounded-full"></div>
-                    <h2 class="text-2xl font-black text-slate-900 dark:text-white">💻 Desktop Applications</h2>
-                    <span class="ml-2 px-3 py-0.5 rounded-full bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-500/20 text-xs font-bold">Loading...</span>
+                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/55 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-800/70">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-1.5 h-7 bg-orange-500 rounded-full shrink-0"></div>
+                        <i class="material-symbols-outlined text-orange-600 dark:text-orange-400 text-[20px] shrink-0" aria-hidden="true">desktop_windows</i>
+                        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight truncate">Desktop Applications</h2>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-orange-500/10 text-orange-700 dark:text-orange-300 border border-orange-500/20 text-xs font-bold shrink-0">Loading...</span>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-desktop"></div>
             </section>
 
             <!-- ── DATA SCIENCE & ANALYTICS ── -->
             <section id="section-data" class="flex flex-col gap-6">
-                <div class="flex items-center gap-3">
-                    <div class="w-1 h-8 bg-amber-500 rounded-full"></div>
-                    <h2 class="text-2xl font-black text-slate-900 dark:text-white">📊 Data Science & Analytics</h2>
-                    <span class="ml-2 px-3 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 text-xs font-bold">Loading...</span>
+                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/55 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-800/70">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-1.5 h-7 bg-amber-500 rounded-full shrink-0"></div>
+                        <i class="material-symbols-outlined text-amber-600 dark:text-amber-400 text-[20px] shrink-0" aria-hidden="true">analytics</i>
+                        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight truncate">Data Science &amp; Analytics</h2>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20 text-xs font-bold shrink-0">Loading...</span>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-data"></div>
             </section>
 
             <!-- ── IoT & SMART SYSTEMS ── -->
             <section id="section-iot" class="flex flex-col gap-6">
-                <div class="flex items-center gap-3">
-                    <div class="w-1 h-8 bg-emerald-500 rounded-full"></div>
-                    <h2 class="text-2xl font-black text-slate-900 dark:text-white">📡 IoT & Smart Systems</h2>
-                    <span class="ml-2 px-3 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-xs font-bold">Loading...</span>
+                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/55 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-800/70">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-1.5 h-7 bg-emerald-500 rounded-full shrink-0"></div>
+                        <i class="material-symbols-outlined text-emerald-600 dark:text-emerald-400 text-[20px] shrink-0" aria-hidden="true">sensors</i>
+                        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight truncate">IoT &amp; Smart Systems</h2>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 text-xs font-bold shrink-0">Loading...</span>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-iot"></div>
             </section>
 
             <!-- ── HEALTHCARE ── -->
             <section id="section-healthcare" class="flex flex-col gap-6">
-                <div class="flex items-center gap-3">
-                    <div class="w-1 h-8 bg-red-500 rounded-full"></div>
-                    <h2 class="text-2xl font-black text-slate-900 dark:text-white">🏥 Healthcare & Medical Technology</h2>
-                    <span class="ml-2 px-3 py-0.5 rounded-full bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20 text-xs font-bold">Loading...</span>
+                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/55 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-800/70">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-1.5 h-7 bg-red-500 rounded-full shrink-0"></div>
+                        <i class="material-symbols-outlined text-red-600 dark:text-red-400 text-[20px] shrink-0" aria-hidden="true">medical_services</i>
+                        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight truncate">Healthcare &amp; Medical Technology</h2>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-red-500/10 text-red-700 dark:text-red-300 border border-red-500/20 text-xs font-bold shrink-0">Loading...</span>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-healthcare"></div>
             </section>
 
             <!-- ── SYSTEMS PROGRAMMING ── -->
             <section id="section-systems" class="flex flex-col gap-6">
-                <div class="flex items-center gap-3">
-                    <div class="w-1 h-8 bg-blue-500 rounded-full"></div>
-                    <h2 class="text-2xl font-black text-slate-900 dark:text-white">⚙️ Systems Programming & OS</h2>
-                    <span class="ml-2 px-3 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 text-xs font-bold">Loading...</span>
+                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/55 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-800/70">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-1.5 h-7 bg-blue-500 rounded-full shrink-0"></div>
+                        <i class="material-symbols-outlined text-blue-600 dark:text-blue-400 text-[20px] shrink-0" aria-hidden="true">memory</i>
+                        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight truncate">Systems Programming &amp; OS</h2>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/20 text-xs font-bold shrink-0">Loading...</span>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-systems"></div>
             </section>
 
             <!-- ── SMART CITY & AUTOMATION ── -->
             <section id="section-smartcity" class="flex flex-col gap-6">
-                <div class="flex items-center gap-3">
-                    <div class="w-1 h-8 bg-sky-500 rounded-full"></div>
-                    <h2 class="text-2xl font-black text-slate-900 dark:text-white">🚗 Smart City & Automation</h2>
-                    <span class="ml-2 px-3 py-0.5 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 text-xs font-bold">Loading...</span>
+                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/55 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-800/70">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-1.5 h-7 bg-sky-500 rounded-full shrink-0"></div>
+                        <i class="material-symbols-outlined text-sky-600 dark:text-sky-400 text-[20px] shrink-0" aria-hidden="true">location_city</i>
+                        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight truncate">Smart City &amp; Automation</h2>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/20 text-xs font-bold shrink-0">Loading...</span>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-smartcity"></div>
             </section>
 
             <!-- ── DEVELOPER TOOLS ── -->
             <section id="section-devtools" class="flex flex-col gap-6">
-                <div class="flex items-center gap-3">
-                    <div class="w-1 h-8 bg-indigo-500 rounded-full"></div>
-                    <h2 class="text-2xl font-black text-slate-900 dark:text-white">🛠 Developer Tools</h2>
-                    <span class="ml-2 px-3 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 text-xs font-bold">Loading...</span>
+                <div class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-white/55 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-800/70">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-1.5 h-7 bg-indigo-500 rounded-full shrink-0"></div>
+                        <i class="material-symbols-outlined text-indigo-600 dark:text-indigo-400 text-[20px] shrink-0" aria-hidden="true">build</i>
+                        <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight truncate">Developer Tools</h2>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 text-xs font-bold shrink-0">Loading...</span>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="grid-devtools"></div>
             </section>
@@ -533,6 +574,23 @@
     <script src="js/project-modal.js"></script>
     <script src="js/github-fetch.js" defer></script>
     <script src="js/interactions.js"></script>
+    <button id="aurora-scroll-top" type="button" aria-label="Scroll back to top"
+        onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+        class="aurora-floating-btn fixed bottom-24 right-5 z-40 size-11 rounded-full hidden items-center justify-center text-slate-800 dark:text-slate-100 hover:scale-105 active:scale-95 transition-all cursor-pointer">
+        <span class="material-symbols-outlined text-xl">arrow_upward</span>
+    </button>
+
+    <script>
+        (function () {
+            const btn = document.getElementById('aurora-scroll-top');
+            if (!btn) return;
+            window.addEventListener('scroll', () => {
+                const show = window.scrollY > 360;
+                btn.classList.toggle('hidden', !show);
+                btn.classList.toggle('flex', show);
+            }, { passive: true });
+        })();
+    </script>
     <script src="js/palette.js"></script>
 </body>
 

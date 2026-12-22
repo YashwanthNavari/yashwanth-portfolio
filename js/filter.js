@@ -18,11 +18,20 @@ document.addEventListener('DOMContentLoaded', () => {
             button.addEventListener('click', () => {
                 // Update active button visual state
                 filterButtons.forEach(btn => {
-                    btn.classList.remove('bg-primary', 'text-white', 'shadow-md', 'shadow-blue-500/20', 'active-filter');
-                    btn.classList.add('bg-white', 'dark:bg-[#1c2333]', 'text-slate-600', 'dark:text-slate-300');
+                    btn.classList.remove('active-filter', 'font-semibold');
+                    btn.setAttribute('aria-pressed', 'false');
+                    if (!btn.classList.contains('aurora-filter-btn')) {
+                        btn.classList.remove('bg-primary', 'text-white', 'shadow-md', 'shadow-blue-500/20');
+                        btn.classList.add('bg-white', 'dark:bg-[#1c2333]', 'text-slate-600', 'dark:text-slate-300');
+                    }
                 });
-                button.classList.remove('bg-white', 'dark:bg-[#1c2333]', 'text-slate-600', 'dark:text-slate-300');
-                button.classList.add('bg-primary', 'text-white', 'shadow-md', 'shadow-blue-500/20', 'active-filter');
+
+                button.classList.add('active-filter', 'font-semibold');
+                button.setAttribute('aria-pressed', 'true');
+                if (!button.classList.contains('aurora-filter-btn')) {
+                    button.classList.remove('bg-white', 'dark:bg-[#1c2333]', 'text-slate-600', 'dark:text-slate-300');
+                    button.classList.add('bg-primary', 'text-white', 'shadow-md', 'shadow-blue-500/20');
+                }
 
                 // Update state and filter
                 currentCategory = button.getAttribute('data-filter');
