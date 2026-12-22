@@ -247,64 +247,23 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     function getFrontVisual(repo, meta, cfg) {
-        if (repo.name === 'Surface-AI') {
-            return `
-            <div class="relative w-full h-48 bg-slate-950 overflow-hidden border-b border-slate-800 p-5 flex flex-col justify-between">
-                <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(37,99,235,0.28),transparent_60%)] pointer-events-none"></div>
-                <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(to right, rgba(148,163,184,0.2) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.2) 1px, transparent 1px); background-size: 24px 24px;"></div>
-                <div class="relative z-10 flex items-center justify-between gap-2">
-                    <span class="px-2.5 py-1 rounded-full bg-blue-600 text-white text-[10px] font-black uppercase tracking-widest">Featured</span>
-                    <span class="px-2.5 py-1 rounded-full bg-teal-500/20 border border-teal-400/30 text-teal-300 text-[10px] font-mono font-bold">CNN · Explainability</span>
-                </div>
-                <div class="relative z-10 flex items-center justify-between gap-3 my-auto">
-                    <div class="size-12 rounded-2xl bg-blue-600/20 border border-blue-400/30 flex items-center justify-center text-blue-300">
-                        <span class="material-symbols-outlined text-2xl">precision_manufacturing</span>
-                    </div>
-                    <div class="flex-1 text-right">
-                        <span class="block text-[10px] font-mono uppercase tracking-widest text-slate-400">Industrial Vision</span>
-                        <span class="text-xs font-bold text-teal-300">Defect Inspection &amp; Abstention</span>
-                    </div>
-                </div>
-            </div>`;
-        }
-
-        if (repo.name === 'releascope') {
-            return `
-            <div class="relative w-full h-48 bg-slate-950 overflow-hidden border-b border-slate-800 p-5 flex flex-col justify-between">
-                <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(20,184,166,0.25),transparent_60%)] pointer-events-none"></div>
-                <div class="relative z-10 flex items-center justify-between gap-2">
-                    <span class="px-2.5 py-1 rounded-full bg-teal-600 text-white text-[10px] font-black uppercase tracking-widest">Featured</span>
-                    <span class="px-2.5 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-[10px] font-mono font-bold">CI/CD Intelligence</span>
-                </div>
-                <div class="relative z-10 flex items-center justify-between gap-3 my-auto">
-                    <div class="size-12 rounded-2xl bg-teal-500/20 border border-teal-400/30 flex items-center justify-center text-teal-300">
-                        <span class="material-symbols-outlined text-2xl">verified_user</span>
-                    </div>
-                    <div class="flex-1 text-right">
-                        <span class="block text-[10px] font-mono uppercase tracking-widest text-slate-400">Release Assurance</span>
-                        <span class="text-xs font-bold text-blue-300">Diagnostics &amp; Remediation</span>
-                    </div>
-                </div>
-            </div>`;
-        }
-
+        const ogImageUrl = `https://opengraph.githubassets.com/1/${githubUsername}/${encodeURIComponent(repo.name)}`;
         return `
-        <div class="relative w-full h-44 bg-gradient-to-br ${cfg.headerBg} border-b border-slate-200/80 dark:border-slate-800 p-5 flex flex-col justify-between overflow-hidden">
-            <div class="relative z-10 flex items-center justify-between gap-2">
-                <span class="px-2.5 py-1 rounded-full ${cfg.badgeBg} text-white text-[10px] font-black uppercase tracking-widest">${cfg.label}</span>
-                ${meta && meta.featured
-                    ? '<span class="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-700 dark:text-amber-300 text-[10px] font-black uppercase tracking-widest">Featured</span>'
-                    : `<span class="px-2 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[10px] font-mono font-bold">${escapeHtml(repo.language || 'Code')}</span>`
-                }
+        <div class="relative px-4 pt-4 pb-2 shrink-0">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="px-2.5 py-0.5 rounded-full ${cfg.badgeBg} text-white text-[10px] font-bold uppercase tracking-wider shrink-0">${cfg.label}</span>
+                    ${meta && meta.featured ? '<span class="px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-[10px] font-bold uppercase tracking-wider shrink-0">Featured</span>' : ''}
+                </div>
+                <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-[10px] font-mono font-semibold shrink-0">${escapeHtml(repo.language || 'Code')}</span>
             </div>
-            <div class="relative z-10 flex items-center justify-between mt-auto">
-                <div class="size-11 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 flex items-center justify-center ${cfg.accent} shadow-sm">
-                    <span class="material-symbols-outlined text-2xl">${cfg.icon}</span>
-                </div>
-                <div class="flex items-center gap-3 text-xs font-mono text-slate-600 dark:text-slate-400">
-                    <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">star</span>${repo.stargazers_count || 0}</span>
-                    <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">fork_right</span>${repo.forks_count || 0}</span>
-                </div>
+
+            <div class="relative w-full aspect-[16/8.2] rounded-xl overflow-hidden border border-slate-200/90 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 shadow-xs">
+                <img src="${ogImageUrl}"
+                    onerror="this.onerror=null;this.src='images/software.png';"
+                    alt="${escapeHtml(repo.name)} project preview"
+                    loading="lazy"
+                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
             </div>
         </div>`;
     }
@@ -328,76 +287,88 @@ document.addEventListener('DOMContentLoaded', async () => {
         const techStack = buildTechStack(repo, meta);
         const highlights = buildHighlights(repo, meta, cfg);
         const liveUrl = repo.homepage && repo.homepage.trim() ? repo.homepage.trim() : '';
+        const isFeatured = Boolean(meta && meta.featured);
 
         const wrapper = document.createElement('article');
-        wrapper.className = 'flip-card project-item animate-fade-in';
+        wrapper.className = 'flip-card group project-item animate-fade-in';
         wrapper.setAttribute('tabindex', '0');
         wrapper.setAttribute('role', 'button');
         wrapper.setAttribute('aria-pressed', 'false');
         wrapper.setAttribute('aria-label', `Flip project card for ${displayName}`);
         wrapper.setAttribute('data-category', category);
         wrapper.setAttribute('data-repo', repo.name);
-        wrapper.setAttribute('data-image', fallbackImage);
+        wrapper.setAttribute('data-image', `https://opengraph.githubassets.com/1/${githubUsername}/${encodeURIComponent(repo.name)}`);
 
         wrapper.innerHTML = `
             <div class="flip-card-inner">
                 <!-- FRONT FACE -->
-                <div class="flip-card-front bg-white dark:bg-[#0d1117] border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                <div class="flip-card-front rounded-[22px] bg-white dark:bg-[#0d1117] ${isFeatured ? 'border border-blue-500/40 dark:border-blue-500/45 ring-1 ring-blue-500/15 shadow-md' : 'border border-slate-200/90 dark:border-slate-800 shadow-sm'} flex flex-col justify-between">
                     ${getFrontVisual(repo, meta, cfg)}
 
-                    <div class="p-5 sm:p-6 flex flex-col flex-1 justify-between bg-white dark:bg-[#0d1117]">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-1.5">
-                                <span class="text-[11px] font-bold uppercase tracking-wider ${cfg.accent}">${cfg.label}</span>
-                                ${meta && meta.featured ? '<span class="text-[10px] font-mono font-bold text-blue-600 dark:text-blue-400">Priority Project</span>' : ''}
+                    <div class="px-4 pb-4 pt-1 flex flex-col flex-1 justify-between bg-white dark:bg-[#0d1117]">
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="text-base sm:text-[17px] font-black text-[#0F172A] dark:text-white leading-snug line-clamp-1">
+                                    ${escapeHtml(displayName)}
+                                </h3>
+                                ${isFeatured ? '<span class="text-[10px] font-semibold text-teal-600 dark:text-teal-400 shrink-0">Priority</span>' : ''}
                             </div>
-                            <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white leading-snug line-clamp-1 mb-2">
-                                ${escapeHtml(displayName)}
-                            </h3>
-                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2">
+
+                            <a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" data-no-flip
+                                class="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-blue-600 dark:text-blue-400 hover:underline max-w-full truncate"
+                                title="Open ${githubUsername}/${escapeHtml(repo.name)} on GitHub">
+                                <span class="material-symbols-outlined text-[13px] shrink-0">code</span>
+                                <span class="truncate">${githubUsername}/${escapeHtml(repo.name)}</span>
+                            </a>
+
+                            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2">
                                 ${escapeHtml(tagline)}
                             </p>
                         </div>
 
-                        <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                        <div class="pt-2.5 mt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                             <span class="inline-flex items-center gap-1.5">
-                                <span class="material-symbols-outlined text-[16px] text-primary">360</span>
-                                Click to view stack &amp; details
+                                <span class="material-symbols-outlined text-[15px] text-blue-600 dark:text-blue-400">360</span>
+                                Click to explore project
                             </span>
-                            <span class="material-symbols-outlined text-[16px] text-slate-400">arrow_forward</span>
+                            <span class="inline-flex items-center gap-2 text-slate-400">
+                                <span class="inline-flex items-center gap-0.5 font-mono text-[10px]"><span class="material-symbols-outlined text-[12px]">star</span>${repo.stargazers_count || 0}</span>
+                                <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+                            </span>
                         </div>
                     </div>
                 </div>
 
                 <!-- BACK FACE -->
-                <div class="flip-card-back bg-slate-50 dark:bg-[#0b1220] border border-blue-500/30 dark:border-blue-500/35 shadow-lg p-5 sm:p-6 flex flex-col justify-between">
+                <div class="flip-card-back rounded-[22px] bg-[#F8FAFC] dark:bg-[#0b1220] border border-blue-500/30 dark:border-blue-500/35 shadow-lg p-5 flex flex-col justify-between">
                     <div class="space-y-3 overflow-y-auto pr-1">
-                        <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-start justify-between gap-2 pb-2 border-b border-slate-200/80 dark:border-slate-800">
                             <div class="min-w-0">
-                                <span class="text-[10px] font-mono font-bold uppercase tracking-widest ${cfg.accent}">${cfg.label}</span>
-                                <h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white leading-snug truncate">
+                                <span class="text-[10px] font-mono font-bold uppercase tracking-wider ${cfg.accent}">${cfg.label}</span>
+                                <h3 class="text-base sm:text-[17px] font-black text-[#0F172A] dark:text-white leading-snug truncate">
                                     ${escapeHtml(displayName)}
                                 </h3>
+                                <span class="block text-[10.5px] font-mono text-slate-500 dark:text-slate-400 truncate">${githubUsername}/${escapeHtml(repo.name)}</span>
                             </div>
-                            <button type="button" data-flip-back class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-bold hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors cursor-pointer" aria-label="Flip back to front of ${escapeHtml(displayName)}">
+                            <button type="button" data-flip-back class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-[11px] font-bold hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer" aria-label="Flip back to front of ${escapeHtml(displayName)}">
                                 <span class="material-symbols-outlined text-[14px]">flip_to_front</span>
                                 Back
                             </button>
                         </div>
 
-                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">
+                        <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
                             ${escapeHtml(rawDesc)}
                         </p>
 
                         <div>
-                            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Tech Stack</p>
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Technologies</p>
                             <div class="flex flex-wrap gap-1.5">
                                 ${techStack.map(t => `<span class="px-2 py-0.5 rounded-md bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200">${escapeHtml(t)}</span>`).join('')}
                             </div>
                         </div>
 
                         <div>
-                            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Technical Highlights</p>
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Key Features</p>
                             <ul class="space-y-1 text-[11.5px] text-slate-600 dark:text-slate-300">
                                 ${highlights.map(h => `<li class="flex items-start gap-1.5"><span class="text-teal-600 dark:text-teal-400 font-bold leading-tight">•</span><span>${escapeHtml(h)}</span></li>`).join('')}
                             </ul>
@@ -406,7 +377,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
                     <div class="pt-3 mt-2 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2 shrink-0">
                         <a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" data-no-flip
-                            class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-900 text-xs font-bold transition-colors">
+                            class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-900 text-xs font-bold transition-colors">
                             <span class="material-symbols-outlined text-[15px]">code</span>
                             <span>GitHub</span>
                         </a>
