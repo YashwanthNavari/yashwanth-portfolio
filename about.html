@@ -53,6 +53,17 @@
         }
     </style>
     <script src="js/nav.js"></script>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "react": "https://esm.sh/react@18.3.1",
+            "react-dom/client": "https://esm.sh/react-dom@18.3.1/client?external=react",
+            "three": "https://esm.sh/three@0.160.0"
+        }
+    }
+    </script>
+
 </head>
 
 <body
@@ -66,9 +77,9 @@
 
             <div class="lg:col-span-4 flex justify-center lg:justify-start relative z-10 w-full">
                 <div id="about-lanyard" class="about-lanyard" aria-label="Interactive 3D ID Card for Navari Yashwanth Reddy">
-                    <div class="lanyard-hint">
-                        <span>Drag to swing · Click to flip</span>
-                        <button type="button" class="lanyard-flip-btn" aria-label="Flip 3D ID Card">Flip</button>
+                    <div id="lanyard-react-root" class="lanyard-react-root"></div>
+                    <div class="lanyard-hint" aria-hidden="true">
+                        <span>Drag to swing · Click the card to flip</span>
                     </div>
                 </div>
             </div>
@@ -640,23 +651,7 @@
     <script src="js/interactions.js"></script>
     <script src="js/palette.js"></script>
     <script src="js/github-activity-widget.js" defer></script>
-    <script src="js/lanyard-3d.js" defer></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            if (typeof window.initAboutLanyard === 'function') {
-                window.initAboutLanyard({
-                    container: '#about-lanyard',
-                    frontImage: 'images/lanyard/card-front.png',
-                    backImage: 'images/lanyard/card-back.png',
-                    strapImage: 'images/lanyard/band.png',
-                    gravity: 1,
-                    damping: 0.5,
-                    breeze: 0.3,
-                    size: 0.65
-                });
-            }
-        });
-    </script>
+    <script type="module" src="js/lanyard-react-mount.js"></script>
 </body>
 
 </html>
