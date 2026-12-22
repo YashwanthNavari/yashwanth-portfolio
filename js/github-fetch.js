@@ -290,7 +290,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const isFeatured = Boolean(meta && meta.featured);
 
         const wrapper = document.createElement('article');
-        wrapper.className = 'flip-card group project-item animate-fade-in';
+        wrapper.className = 'flip-card group project-item animate-fade-in' + (isFeatured ? ' is-featured' : '');
         wrapper.setAttribute('tabindex', '0');
         wrapper.setAttribute('role', 'button');
         wrapper.setAttribute('aria-pressed', 'false');
@@ -302,10 +302,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         wrapper.innerHTML = `
             <div class="flip-card-inner">
                 <!-- FRONT FACE -->
-                <div class="flip-card-front rounded-[22px] bg-white dark:bg-[#0d1117] ${isFeatured ? 'border border-blue-500/40 dark:border-blue-500/45 ring-1 ring-blue-500/15 shadow-md' : 'border border-slate-200/90 dark:border-slate-800 shadow-sm'} flex flex-col justify-between">
+                <div class="flip-card-front flex flex-col justify-between">
                     ${getFrontVisual(repo, meta, cfg)}
 
-                    <div class="px-4 pb-4 pt-1 flex flex-col flex-1 justify-between bg-white dark:bg-[#0d1117]">
+                    <div class="px-4 pb-4 pt-1 flex flex-col flex-1 justify-between">
                         <div class="space-y-1.5">
                             <div class="flex items-center justify-between gap-2">
                                 <h3 class="text-base sm:text-[17px] font-black text-[#0F172A] dark:text-white leading-snug line-clamp-1">
@@ -340,7 +340,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 </div>
 
                 <!-- BACK FACE -->
-                <div class="flip-card-back rounded-[22px] bg-[#F8FAFC] dark:bg-[#0b1220] border border-blue-500/30 dark:border-blue-500/35 shadow-lg p-5 flex flex-col justify-between">
+                <div class="flip-card-back p-5 flex flex-col justify-between">
                     <div class="space-y-3 overflow-y-auto pr-1">
                         <div class="flex items-start justify-between gap-2 pb-2 border-b border-slate-200/80 dark:border-slate-800">
                             <div class="min-w-0">
@@ -437,6 +437,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         }, { passive: true });
 
+        const canHoverFlip = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
         wrapper.addEventListener('click', (e) => {
             if (handledTouch) {
                 handledTouch = false;
@@ -444,6 +446,13 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
             if (e.target.closest('[data-no-flip]')) return;
             toggleFlip();
+        });
+
+        wrapper.addEventListener('mouseleave', () => {
+            if (canHoverFlip && wrapper.classList.contains('is-flipped')) {
+                wrapper.classList.remove('is-flipped');
+                wrapper.setAttribute('aria-pressed', 'false');
+            }
         });
 
         wrapper.addEventListener('keydown', (e) => {

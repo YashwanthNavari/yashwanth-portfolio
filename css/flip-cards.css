@@ -1,4 +1,4 @@
-/* Interactive 3D Project Flip Cards */
+/* Interactive 3D Project Flip Cards with Glassmorphism & Auto Hover Flip */
 .flip-card {
     perspective: 1100px;
     height: 430px;
@@ -24,17 +24,37 @@
     will-change: transform;
 }
 
-@media (hover: hover) {
+/* Desktop fine-pointer: automatic 3D flip on container hover (flicker-free) */
+@media (hover: hover) and (pointer: fine) {
     .flip-card:hover .flip-card-inner {
-        transform: translateY(-4px);
-    }
-    .flip-card.is-flipped:hover .flip-card-inner {
         transform: rotateY(180deg) translateY(-4px);
+    }
+
+    .flip-card:hover .flip-card-front {
+        pointer-events: none;
+    }
+
+    .flip-card:hover .flip-card-back {
+        pointer-events: auto;
+        border-color: rgba(37, 99, 235, 0.32);
+        box-shadow: 0 18px 48px rgba(30, 64, 120, 0.14), 0 4px 14px rgba(13, 148, 136, 0.08);
+    }
+
+    .dark .flip-card:hover .flip-card-back {
+        border-color: rgba(56, 189, 248, 0.35);
+        box-shadow: 0 18px 48px rgba(2, 6, 23, 0.55);
     }
 }
 
+/* Manual click / tap / keyboard flip state */
 .flip-card.is-flipped .flip-card-inner {
     transform: rotateY(180deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .flip-card.is-flipped:hover .flip-card-inner {
+        transform: rotateY(180deg) translateY(-4px);
+    }
 }
 
 .flip-card:focus-visible .flip-card-front,
@@ -50,8 +70,21 @@
     height: 100%;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
-    border-radius: 1.25rem;
+    border-radius: 22px;
     overflow: hidden;
+    transition: border-color 300ms ease, box-shadow 300ms ease;
+
+    /* Fallback surface when backdrop-filter is unsupported */
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(59, 130, 246, 0.16);
+    box-shadow: 0 12px 40px rgba(30, 64, 120, 0.08);
+}
+
+.flip-card-back {
+    background: rgba(248, 250, 252, 0.95);
+    transform: rotateY(180deg);
+    z-index: 1;
+    pointer-events: none;
 }
 
 .flip-card-front {
@@ -59,10 +92,74 @@
     pointer-events: auto;
 }
 
-.flip-card-back {
-    transform: rotateY(180deg);
-    z-index: 1;
+@supports (backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px)) {
+    .flip-card-front {
+        background: rgba(255, 255, 255, 0.78);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.75);
+        box-shadow: 0 12px 40px rgba(30, 64, 120, 0.08), inset 0 0 0 1px rgba(59, 130, 246, 0.12);
+    }
+
+    .flip-card-back {
+        background: rgba(248, 250, 252, 0.86);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(59, 130, 246, 0.22);
+        box-shadow: 0 14px 42px rgba(30, 64, 120, 0.1);
+    }
+}
+
+.dark .flip-card-front {
+    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    box-shadow: 0 12px 40px rgba(2, 6, 23, 0.45);
+}
+
+.dark .flip-card-back {
+    background: rgba(11, 18, 32, 0.88);
+    border: 1px solid rgba(56, 189, 248, 0.24);
+    box-shadow: 0 14px 42px rgba(2, 6, 23, 0.5);
+}
+
+.flip-card.is-featured .flip-card-front {
+    border-color: rgba(37, 99, 235, 0.30);
+}
+
+.dark .flip-card.is-featured .flip-card-front {
+    border-color: rgba(56, 189, 248, 0.32);
+}
+
+/* Subtle upper glass reflection (non-blocking) */
+.flip-card-front::before,
+.flip-card-back::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        165deg,
+        rgba(255, 255, 255, 0.48) 0%,
+        rgba(255, 255, 255, 0.10) 28%,
+        transparent 52%
+    );
     pointer-events: none;
+    z-index: 1;
+}
+
+.dark .flip-card-front::before,
+.dark .flip-card-back::before {
+    background: linear-gradient(
+        165deg,
+        rgba(255, 255, 255, 0.10) 0%,
+        rgba(255, 255, 255, 0.02) 28%,
+        transparent 52%
+    );
+}
+
+.flip-card-front > *,
+.flip-card-back > * {
+    position: relative;
+    z-index: 2;
 }
 
 .flip-card.is-flipped .flip-card-front {
@@ -77,9 +174,13 @@
     .flip-card-inner {
         transition-duration: 0.01ms !important;
     }
-    .flip-card:hover .flip-card-inner {
-        transform: none;
+
+    @media (hover: hover) and (pointer: fine) {
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
     }
+
     .flip-card.is-flipped:hover .flip-card-inner {
         transform: rotateY(180deg);
     }
