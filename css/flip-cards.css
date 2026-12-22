@@ -15,25 +15,146 @@
     }
 }
 
-/* Compact variant for Certifications & Hackathons Gallery */
-.flip-card.cert-flip-card {
-    height: 360px;
+/* Hackathon Achievement 3D Flip Cards (55% Certificate Preview) */
+.flip-card.hackathon-flip-card {
+    height: 465px;
 }
 
 @media (min-width: 640px) {
-    .flip-card.cert-flip-card {
-        height: 375px;
+    .flip-card.hackathon-flip-card {
+        height: 490px;
     }
 }
 
-.flip-card.cert-flip-card-compact {
-    height: 325px;
+/* Premium Credential Showcase Card System (Patent, Workshop, Deloitte, Gallery) */
+.credential-showcase-card {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow:
+        0 12px 35px rgba(30, 64, 175, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 320ms ease,
+                box-shadow 320ms ease;
 }
 
-@media (min-width: 640px) {
-    .flip-card.cert-flip-card-compact {
-        height: 340px;
+@supports (backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px)) {
+    .credential-showcase-card {
+        background: rgba(255, 255, 255, 0.76);
+        backdrop-filter: blur(20px) saturate(145%);
+        -webkit-backdrop-filter: blur(20px) saturate(145%);
     }
+}
+
+.credential-showcase-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        130deg,
+        rgba(255, 255, 255, 0.65) 0%,
+        rgba(255, 255, 255, 0.18) 28%,
+        transparent 58%
+    );
+    opacity: 0.85;
+    transition: opacity 320ms ease, transform 420ms ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.credential-showcase-card > * {
+    position: relative;
+    z-index: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .credential-showcase-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(59, 130, 246, 0.35);
+        box-shadow:
+            0 20px 48px rgba(30, 64, 175, 0.12),
+            0 6px 18px rgba(15, 23, 42, 0.05),
+            inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .credential-showcase-card:hover::before {
+        opacity: 1;
+        transform: translateX(6px);
+    }
+}
+
+.credential-showcase-card.is-patent {
+    border-color: rgba(245, 158, 11, 0.35);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .credential-showcase-card.is-patent:hover {
+        border-color: rgba(217, 119, 6, 0.55);
+        box-shadow:
+            0 22px 52px rgba(180, 83, 9, 0.12),
+            inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+}
+
+.credential-showcase-card.is-deloitte {
+    border-color: rgba(16, 185, 129, 0.35);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .credential-showcase-card.is-deloitte:hover {
+        border-color: rgba(5, 150, 105, 0.55);
+        box-shadow:
+            0 22px 52px rgba(5, 150, 105, 0.12),
+            inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+}
+
+.credential-preview-frame {
+    background: linear-gradient(145deg, rgba(248, 250, 252, 0.95), rgba(239, 246, 255, 0.72));
+    border: 1px solid rgba(203, 213, 225, 0.65);
+    box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.credential-preview-img {
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.credential-showcase-card:hover .credential-preview-img,
+.flip-card.hackathon-flip-card:hover .credential-preview-img {
+    transform: scale(1.025);
+}
+
+.credential-action-arrow {
+    transition: transform 240ms ease;
+}
+
+.credential-action-link:hover .credential-action-arrow,
+.credential-showcase-card:hover .credential-action-arrow {
+    transform: translateX(3px);
+}
+
+.dark .credential-showcase-card {
+    background: rgba(15, 23, 42, 0.78);
+    border-color: rgba(148, 163, 184, 0.2);
+    box-shadow: 0 14px 40px rgba(2, 6, 23, 0.45);
+}
+
+.dark .credential-showcase-card::before {
+    background: linear-gradient(
+        150deg,
+        rgba(255, 255, 255, 0.08) 0%,
+        rgba(255, 255, 255, 0.02) 30%,
+        transparent 56%
+    );
+}
+
+.dark .credential-preview-frame {
+    background: rgba(15, 23, 42, 0.9);
+    border-color: rgba(51, 65, 85, 0.75);
 }
 
 .flip-card-inner {

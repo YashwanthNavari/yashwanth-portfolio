@@ -421,37 +421,37 @@ function loadCertifications() {
             });
             const isPdf = cert.fileType === 'pdf' || /\.pdf(\?|$)/i.test(cert.link);
 
-            // Featured Deloitte Card (Level 1)
+            // Featured Deloitte Card (Editorial Showcase)
             if (cert.featured) {
                 const featuredHTML = `
-                <article class="sm:col-span-2 lg:col-span-3 aurora-glass-card rounded-3xl border border-emerald-500/35 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                    <div class="flex-1 space-y-3.5">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-600 text-white text-[10px] font-black uppercase tracking-widest">
+                <article class="md:col-span-2 xl:col-span-3 credential-showcase-card is-deloitte p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                    <div class="flex-1 space-y-4">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-black uppercase tracking-widest">
                                 <svg class="size-3 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                                 ${cert.badge || 'Featured Certification'}
                             </span>
-                            <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/75 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[11px] font-bold border border-slate-200/80 dark:border-slate-700">
+                            <span class="text-xs font-bold text-slate-600 dark:text-slate-300">
                                 Deloitte · Forage
                             </span>
                             <span class="text-xs font-mono text-slate-500 dark:text-slate-400">
-                                Issued: ${dateLabel}
+                                Issued ${dateLabel}
                             </span>
                         </div>
 
-                        <h3 class="text-2xl sm:text-3xl font-black text-[#0F172A] dark:text-white tracking-tight">
+                        <h3 class="text-2xl sm:text-3xl font-black text-[#0F172A] dark:text-white tracking-tight leading-tight">
                             ${cert.title}
                         </h3>
 
-                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
                             ${cert.description}
                         </p>
 
-                        <div class="flex flex-wrap items-center gap-2 text-xs">
-                            <span class="px-2.5 py-1 rounded-lg bg-emerald-50/90 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 font-semibold border border-emerald-200/80 dark:border-emerald-800/50">
+                        <div class="flex flex-wrap items-center gap-2.5 text-xs">
+                            <span class="px-3 py-1 rounded-lg bg-emerald-50/90 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 font-semibold border border-emerald-200/80 dark:border-emerald-800/50">
                                 Areas: ${cert.areas || 'Coding and Development'}
                             </span>
-                            <span class="px-2.5 py-1 rounded-lg bg-white/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold border border-slate-200/80 dark:border-slate-700">
+                            <span class="px-3 py-1 rounded-lg bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold border border-slate-200/80 dark:border-slate-700">
                                 Job Simulation Certificate
                             </span>
                         </div>
@@ -459,33 +459,34 @@ function loadCertifications() {
                         <div class="flex flex-wrap items-center gap-3 pt-1">
                             <button type="button"
                                 onclick="openCertificateModal({ src: '${cert.link}', title: '${cert.title.replace(/'/g, "\\'")}', subtitle: 'Deloitte · Forage · Issued ${dateLabel}', type: 'pdf', downloadName: 'Deloitte-Technology-Job-Simulation.pdf' })"
-                                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-900 font-bold text-xs shadow-sm transition-all cursor-pointer"
+                                class="credential-action-link inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-900 font-bold text-xs shadow-sm transition-all cursor-pointer"
                                 aria-label="View Deloitte Technology Job Simulation Certificate">
                                 <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
                                 <span>View Certificate</span>
+                                <svg class="size-3.5 credential-action-arrow shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                             </button>
                             <a href="${cert.link}" download="Deloitte-Technology-Job-Simulation.pdf"
-                                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/80 hover:bg-white dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs border border-slate-200 dark:border-slate-700 transition-colors">
+                                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/85 hover:bg-white dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs border border-slate-200 dark:border-slate-700 transition-colors">
                                 <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                                 <span>Download PDF</span>
                             </a>
                         </div>
                     </div>
 
-                    <div class="w-full lg:w-[300px] shrink-0">
+                    <div class="w-full lg:w-[340px] shrink-0">
                         <button type="button"
                             onclick="openCertificateModal({ src: '${cert.link}', title: '${cert.title.replace(/'/g, "\\'")}', subtitle: 'Deloitte · Forage · Issued ${dateLabel}', type: 'pdf', downloadName: 'Deloitte-Technology-Job-Simulation.pdf' })"
-                            class="w-full text-left rounded-2xl border border-emerald-500/25 bg-white/80 dark:bg-slate-950/90 p-5 hover:border-emerald-500/60 transition-all group cursor-pointer shadow-sm"
+                            class="credential-preview-frame credential-action-link w-full text-left rounded-2xl p-6 transition-all cursor-pointer"
                             aria-label="Preview Deloitte Certificate PDF">
-                            <div class="flex items-center justify-between mb-3">
-                                <span class="text-xl font-black tracking-tight text-slate-900 dark:text-white">Deloitte<span class="text-emerald-500">.</span></span>
-                                <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 text-[10px] font-mono font-bold uppercase">PDF</span>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-2xl font-black tracking-tight text-slate-900 dark:text-white">Deloitte<span class="text-emerald-500">.</span></span>
+                                <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 text-[10px] font-mono font-bold uppercase">Verified PDF</span>
                             </div>
-                            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Forage Virtual Experience</p>
-                            <p class="text-sm font-bold text-slate-800 dark:text-slate-100 mb-3">Technology Job Simulation</p>
-                            <div class="flex items-center justify-between pt-3 border-t border-slate-200/80 dark:border-slate-800 text-xs font-bold text-emerald-600 dark:text-emerald-400">
-                                <span>Open Official PDF</span>
-                                <svg class="size-4 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Forage Virtual Experience</p>
+                            <p class="text-base font-extrabold text-slate-900 dark:text-slate-100 mb-4">Technology Job Simulation</p>
+                            <div class="flex items-center justify-between pt-3.5 border-t border-slate-200/80 dark:border-slate-700 text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                                <span>Open Official Credential</span>
+                                <svg class="size-4 credential-action-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                             </div>
                         </button>
                     </div>
@@ -494,123 +495,84 @@ function loadCertifications() {
                 return;
             }
 
-            // Level 2: Compact 3D Flip Card for remaining professional certifications
+            // Professional Certification Gallery Card (Prominent Preview + Clean Editorial Hierarchy)
             const hasStructuredMeta = Boolean(cert.level || cert.lessons || cert.duration || cert.certificateId);
             const safeTitle = cert.title.replace(/'/g, "\\'");
             const safeCat = cert.category.replace(/'/g, "\\'");
 
-            const frontVisual = isPdf
+            const previewArea = isPdf
                 ? `
-                <div class="px-4 pt-4 pb-2 shrink-0">
-                    <div class="flex items-center justify-between gap-2 mb-2.5">
-                        <span class="px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-bold uppercase tracking-wider truncate">${cert.category}</span>
-                        <span class="px-2 py-0.5 rounded bg-blue-500/10 text-blue-700 dark:text-blue-300 text-[10px] font-mono font-bold uppercase shrink-0">PDF</span>
-                    </div>
-                    <div class="w-full h-32 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white/75 dark:bg-slate-900/70 p-4 flex flex-col justify-between">
-                        <div class="flex items-center gap-3">
-                            <div class="size-10 rounded-xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0">
-                                <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                            </div>
-                            <div class="min-w-0">
-                                <p class="text-[11px] font-mono font-bold text-slate-500 dark:text-slate-400 truncate">${cert.certificateId || 'Verified PDF'}</p>
-                                <p class="text-xs font-bold text-slate-800 dark:text-slate-200 line-clamp-1">${cert.category}</p>
-                            </div>
-                        </div>
-                        ${hasStructuredMeta ? `
-                        <div class="flex flex-wrap gap-1.5 text-[10.5px] font-semibold text-slate-600 dark:text-slate-300">
-                            ${cert.level ? `<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">${cert.level}</span>` : ''}
-                            ${cert.lessons ? `<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">${cert.lessons} Lessons</span>` : ''}
-                            ${cert.duration ? `<span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">${cert.duration}</span>` : ''}
-                        </div>` : `<span class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Official Certificate Document</span>`}
-                    </div>
-                </div>`
-                : `
-                <div class="px-4 pt-4 pb-2 shrink-0">
-                    <div class="flex items-center justify-between gap-2 mb-2.5">
-                        <span class="px-2.5 py-0.5 rounded-full bg-slate-900 dark:bg-blue-600 text-white text-[10px] font-bold uppercase tracking-wider truncate">${cert.category}</span>
-                        <span class="text-[10.5px] font-mono font-semibold text-slate-500 dark:text-slate-400 shrink-0">${dateLabel}</span>
-                    </div>
-                    <div class="w-full h-32 rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900 flex items-center justify-center p-1.5">
-                        <img alt="${cert.title} - ${cert.category}" loading="lazy"
-                            class="max-h-full max-w-full object-contain rounded-lg"
-                            src="${cert.image}" />
-                    </div>
-                </div>`;
-
-            const backAction = isPdf
-                ? `
-                <button type="button" data-no-flip
+                <button type="button"
                     onclick="openCertificateModal({ src: '${cert.link}', title: '${safeTitle}', subtitle: '${safeCat} · ${dateLabel}', type: 'pdf' })"
-                    class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-900 text-xs font-bold transition-colors cursor-pointer">
-                    <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                    <span>View Certificate</span>
+                    class="credential-preview-frame w-full h-48 rounded-2xl p-4 flex flex-col justify-between text-left cursor-pointer overflow-hidden"
+                    aria-label="Preview ${cert.title} PDF certificate">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">Official Credential</span>
+                        <span class="px-2 py-0.5 rounded bg-blue-600/10 text-blue-700 dark:text-blue-300 text-[10px] font-mono font-bold uppercase">PDF</span>
+                    </div>
+                    <div class="my-auto py-2">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">${cert.category}</p>
+                        <p class="text-sm font-black text-slate-900 dark:text-white leading-snug line-clamp-2">${cert.title}</p>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-slate-200/80 dark:border-slate-700/80 text-[11px]">
+                        <span class="font-mono font-semibold text-slate-600 dark:text-slate-300 truncate">${cert.certificateId || 'Verified Document'}</span>
+                        ${hasStructuredMeta && cert.level ? `<span class="px-2 py-0.5 rounded bg-white/90 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold shrink-0">${cert.level}</span>` : ''}
+                    </div>
                 </button>`
                 : `
-                <button type="button" data-no-flip
+                <button type="button"
                     onclick="openCertificateModal({ src: '${cert.image}', title: '${safeTitle}', subtitle: '${safeCat} · ${dateLabel}' })"
-                    class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-900 text-xs font-bold transition-colors cursor-pointer">
-                    <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                    <span>Preview</span>
+                    class="credential-preview-frame w-full h-48 rounded-2xl p-2.5 flex items-center justify-center cursor-pointer overflow-hidden"
+                    aria-label="Preview ${cert.title} certificate">
+                    <img alt="${cert.title} - ${cert.category}" loading="lazy"
+                        class="credential-preview-img max-h-full max-w-full object-contain rounded-lg shadow-sm"
+                        src="${cert.image}" />
+                </button>`;
+
+            const actionFooter = isPdf
+                ? `
+                <button type="button"
+                    onclick="openCertificateModal({ src: '${cert.link}', title: '${safeTitle}', subtitle: '${safeCat} · ${dateLabel}', type: 'pdf' })"
+                    class="credential-action-link inline-flex items-center gap-1.5 text-xs font-bold text-[#0F172A] dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer">
+                    <span>View Credential</span>
+                    <svg class="size-3.5 credential-action-arrow shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                 </button>
-                <a href="${cert.link}" target="_blank" rel="noopener noreferrer" data-no-flip
-                    class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-colors">
+                <a href="${cert.link}" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400 transition-colors">
+                    <span>Open PDF</span>
+                </a>`
+                : `
+                <button type="button"
+                    onclick="openCertificateModal({ src: '${cert.image}', title: '${safeTitle}', subtitle: '${safeCat} · ${dateLabel}' })"
+                    class="credential-action-link inline-flex items-center gap-1.5 text-xs font-bold text-[#0F172A] dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer">
+                    <span>View Certificate</span>
+                    <svg class="size-3.5 credential-action-arrow shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+                <a href="${cert.link}" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:text-blue-500 dark:text-blue-400 transition-colors">
                     <span>Verify</span>
                     <svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                 </a>`;
 
             const cardEl = document.createElement('article');
-            cardEl.className = 'flip-card cert-flip-card-compact group';
-            cardEl.setAttribute('tabindex', '0');
-            cardEl.setAttribute('role', 'button');
-            cardEl.setAttribute('aria-pressed', 'false');
-            cardEl.setAttribute('aria-label', `Flip certificate card for ${cert.title}`);
+            cardEl.className = 'credential-showcase-card p-5 flex flex-col justify-between gap-4';
 
             cardEl.innerHTML = `
-                <div class="flip-card-inner">
-                    <div class="flip-card-front flex flex-col justify-between">
-                        ${frontVisual}
-                        <div class="px-4 pb-4 pt-1 flex flex-col flex-1 justify-between">
-                            <div>
-                                <h3 class="text-sm sm:text-base font-black text-[#0F172A] dark:text-white leading-snug line-clamp-2 mb-1">
-                                    ${cert.title}
-                                </h3>
-                                <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                                    ${dateLabel}
-                                </p>
-                            </div>
-                            <div class="pt-2.5 mt-2 border-t border-slate-200/60 dark:border-slate-800 flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                                <span class="inline-flex items-center gap-1">
-                                    <svg class="size-3.5 text-blue-600 dark:text-blue-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
-                                    View Details
-                                </span>
-                                <span class="font-mono text-[10px] text-slate-400">${cert.certificateId || 'C-' + cert.id.toString().padStart(3, '0')}</span>
-                            </div>
-                        </div>
+                <div class="space-y-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 truncate">${cert.category}</span>
+                        <span class="text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400 shrink-0">${dateLabel}</span>
                     </div>
-                    <div class="flip-card-back p-5 flex flex-col justify-between">
-                        <div class="space-y-2.5 overflow-y-auto pr-1">
-                            <div class="flex items-start justify-between gap-2 pb-2 border-b border-slate-200/70 dark:border-slate-800">
-                                <div class="min-w-0">
-                                    <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 block truncate">${cert.category}</span>
-                                    <h3 class="text-sm sm:text-base font-black text-[#0F172A] dark:text-white leading-snug">${cert.title}</h3>
-                                </div>
-                                <button type="button" data-flip-back class="shrink-0 px-2 py-1 rounded-lg bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10.5px] font-bold text-slate-700 dark:text-slate-300 cursor-pointer">Back</button>
-                            </div>
-                            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${cert.description}</p>
-                            <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                                Issued: ${dateLabel}${cert.certificateId ? ' · ID: ' + cert.certificateId : ''}
-                            </div>
-                        </div>
-                        <div class="pt-3 mt-2 border-t border-slate-200/70 dark:border-slate-800 flex items-center gap-2 shrink-0">
-                            ${backAction}
-                        </div>
-                    </div>
+                    ${previewArea}
+                    <h3 class="text-base sm:text-[17px] font-black text-[#0F172A] dark:text-white leading-snug">
+                        ${cert.title}
+                    </h3>
+                </div>
+                <div class="pt-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-3">
+                    ${actionFooter}
                 </div>
             `;
 
-            if (typeof window.bindFlipCardInteractions === 'function') {
-                window.bindFlipCardInteractions(cardEl);
-            }
             container.appendChild(cardEl);
         });
     } catch (error) {
