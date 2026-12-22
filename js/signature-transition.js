@@ -168,9 +168,27 @@
   /**
    * Start 3.0s Cinematic Home Page Transition
    */
-  function startIntro() {
+  function startIntro(forceReplay) {
     overlayEl = document.getElementById('cinematic-transition-overlay');
     if (!overlayEl) return;
+
+    const isMobile = window.innerWidth < 768;
+    const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let alreadyPlayed = false;
+    try {
+      alreadyPlayed = sessionStorage.getItem('sigIntroDone') === '1';
+    } catch (e) {}
+
+    // On mobile, reduced-motion, or repeat session visits (unless explicitly replayed),
+    // unveil hero immediately for fast LCP & Speed Index.
+    if (!forceReplay && (isMobile || isReduced || alreadyPlayed)) {
+      finishTransition();
+      return;
+    }
+
+    try {
+      sessionStorage.setItem('sigIntroDone', '1');
+    } catch (e) {}
 
     document.body.classList.add('sig-transition-active');
 
@@ -205,13 +223,13 @@
 
   // Run as soon as DOM is ready
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', startIntro);
+    document.addEventListener('DOMContentLoaded', () => startIntro(false));
   } else {
-    startIntro();
+    startIntro(false);
   }
 
   window.SignatureTransition = {
-    replay: startIntro,
+    replay: () => startIntro(true),
     finish: finishTransition
   };
 

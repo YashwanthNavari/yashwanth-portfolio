@@ -11,8 +11,14 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     initTypingEffect();
-    initTiltEffect();
+    if (canHover && !reducedMotion) {
+        initTiltEffect();
+        initCustomCursor();
+    }
     initBackgroundAnimation();
     initScrollReveal();
     initTerminalTypewriter();
@@ -21,7 +27,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initKonamiCode();
     initLiveTime();
     initActivityHeatmap();
-    initCustomCursor();
     initScrollProgress();
     initTelemetry();
 });
@@ -143,27 +148,39 @@ function initBackgroundAnimation() {
     let mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
     let targetMouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.addEventListener('mousemove', (e) => {
         targetMouse.x = e.clientX;
         targetMouse.y = e.clientY;
-    });
+    }, { passive: true });
 
     // Resize handler
     function resize() {
         width = canvas.width = window.innerWidth;
         height = canvas.height = window.innerHeight;
-        initNodes(); // Re-initialize to fit new screen size
+        initNodes();
     }
 
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', resize, { passive: true });
 
-    function getThemeColors() {
+    function readThemeColors() {
         const style = getComputedStyle(document.documentElement);
         return {
             primary: style.getPropertyValue('--main-color').trim() || '#0ea5e9',
             secondary: style.getPropertyValue('--secondary-color').trim() || '#2563eb',
             isDark: document.documentElement.classList.contains('dark')
         };
+    }
+
+    let cachedColors = readThemeColors();
+    if ('MutationObserver' in window) {
+        new MutationObserver(() => {
+            cachedColors = readThemeColors();
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    function getThemeColors() {
+        return cachedColors;
     }
 
     class Node {
@@ -235,21 +252,19 @@ function initBackgroundAnimation() {
             const x = this.start.renderX + (this.end.renderX - this.start.renderX) * this.t;
             const y = this.start.renderY + (this.end.renderY - this.start.renderY) * this.t;
             
-            ctx.save();
             ctx.beginPath();
             ctx.arc(x, y, 2, 0, Math.PI * 2);
             ctx.fillStyle = this.color;
-            ctx.shadowBlur = 10;
-            ctx.shadowColor = this.color;
             ctx.fill();
-            ctx.restore();
         }
     }
 
     function initNodes() {
         nodes = [];
-        const count = Math.floor((width * height) / 15000); // Dynamic density
-        for (let i = 0; i < Math.min(count, 100); i++) {
+        const isMobile = width < 768;
+        const maxNodes = isMobile ? 28 : 58;
+        const count = Math.floor((width * height) / 18000);
+        for (let i = 0; i < Math.min(count, maxNodes); i++) {
             nodes.push(new Node(i));
         }
     }
@@ -321,8 +336,19 @@ function initBackgroundAnimation() {
             return !p.update();
         });
 
-        requestAnimationFrame(animate);
+        if (!reducedMotion && !document.hidden) {
+            bgRafId = requestAnimationFrame(animate);
+        } else {
+            bgRafId = null;
+        }
     }
+
+    let bgRafId = null;
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !reducedMotion && bgRafId === null) {
+            bgRafId = requestAnimationFrame(animate);
+        }
+    });
 
     animate();
 }

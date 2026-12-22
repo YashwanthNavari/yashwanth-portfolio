@@ -3,9 +3,10 @@
  * Interactive 3D Globe with clickable tech stack nodes using Three.js
  */
 
-document.addEventListener('DOMContentLoaded', () => {
+function initTechGlobe() {
     const container = document.getElementById('globe-container');
-    if (!container || typeof THREE === 'undefined') return;
+    if (!container || typeof THREE === 'undefined' || container.dataset.globeMounted === 'true') return;
+    container.dataset.globeMounted = 'true';
 
     // 1. Setup Scene, Camera, Renderer
     const scene = new THREE.Scene();
@@ -264,4 +265,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     animate();
-});
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initTechGlobe, { once: true });
+} else {
+    initTechGlobe();
+}

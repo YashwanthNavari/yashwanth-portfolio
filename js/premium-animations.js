@@ -17,19 +17,24 @@
     };
 
     ready(() => {
+        const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
         initScrollProgress();
         initStickyNav();
         initScrollReveal();
-        initGlowCards();
-        initTiltCards();
+        if (canHover && !reducedMotion) {
+            initGlowCards();
+            initTiltCards();
+            initCursorSpotlight();
+            initSpotlightSections();
+            initMagneticButtons();
+        }
         initRippleButtons();
-        initCursorSpotlight();
         initAnimatedCounters();
         initPageTransitions();
         initStaggerGroups();
-        initSpotlightSections();
         initTypedSubtitle();
-        initMagneticButtons();
         initNavActiveLinks();
     });
 
@@ -41,13 +46,20 @@
         bar.id = 'scroll-progress';
         document.body.prepend(bar);
 
+        let ticking = false;
         const update = () => {
+            ticking = false;
             const scrollTop = window.scrollY;
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
             const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
             bar.style.width = pct + '%';
         };
-        window.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(update);
+            }
+        }, { passive: true });
         update();
     }
 
@@ -185,25 +197,27 @@
         let mouseY = window.innerHeight / 2;
         let currentX = mouseX;
         let currentY = mouseY;
+        let frame = null;
+
+        const lerp = (start, end, t) => start + (end - start) * t;
+        const tick = () => {
+            currentX = lerp(currentX, mouseX, 0.12);
+            currentY = lerp(currentY, mouseY, 0.12);
+            spotlight.style.left = currentX + 'px';
+            spotlight.style.top = currentY + 'px';
+            if (Math.abs(mouseX - currentX) > 0.4 || Math.abs(mouseY - currentY) > 0.4) {
+                frame = requestAnimationFrame(tick);
+            } else {
+                frame = null;
+            }
+        };
 
         document.addEventListener('mousemove', (e) => {
             mouseX = e.clientX;
             mouseY = e.clientY;
-        });
+            if (!frame) frame = requestAnimationFrame(tick);
+        }, { passive: true });
 
-        // Smooth lag follow
-        const lerp = (start, end, t) => start + (end - start) * t;
-        let frame;
-        const tick = () => {
-            currentX = lerp(currentX, mouseX, 0.08);
-            currentY = lerp(currentY, mouseY, 0.08);
-            spotlight.style.left = currentX + 'px';
-            spotlight.style.top = currentY + 'px';
-            frame = requestAnimationFrame(tick);
-        };
-        tick();
-
-        // Hide spotlight when mouse leaves
         document.addEventListener('mouseleave', () => {
             spotlight.style.opacity = '0';
         });
@@ -257,7 +271,6 @@
     function initPageTransitions() {
         document.querySelectorAll('a[href]').forEach(link => {
             const href = link.getAttribute('href');
-            // Only internal same-origin links
             if (!href || href.startsWith('#') || href.startsWith('mailto') ||
                 href.startsWith('http') || href.startsWith('javascript')) return;
 
@@ -265,25 +278,13 @@
                 e.preventDefault();
                 const main = document.querySelector('main, body > .relative');
                 if (main) {
-                    main.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                    main.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
                     main.style.opacity = '0';
-                    main.style.transform = 'translateY(-12px)';
+                    main.style.transform = 'translateY(-10px)';
                 }
-                setTimeout(() => { window.location.href = href; }, 300);
+                setTimeout(() => { window.location.href = href; }, 250);
             });
         });
-
-        // Fade in on load
-        const main = document.querySelector('main, body > .relative');
-        if (main) {
-            main.style.opacity = '0';
-            main.style.transform = 'translateY(12px)';
-            main.style.transition = 'opacity 0.5s ease 0.1s, transform 0.5s ease 0.1s';
-            requestAnimationFrame(() => {
-                main.style.opacity = '1';
-                main.style.transform = 'translateY(0)';
-            });
-        }
     }
 
     /* ─────────────────────────────────────────────
