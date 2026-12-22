@@ -465,7 +465,7 @@
 
     <!-- Interactive Scripts for Contact Page -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
     <script>
         // 1. Topic Chip Selection Logic
         function selectTopicChip(topicName, element) {
@@ -602,7 +602,7 @@
             <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-slate-900/90 via-slate-800/60 to-slate-900/90 border border-slate-700/80 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                 <div class="flex items-center gap-4">
                     <div class="relative shrink-0">
-                        <img src="images/avatar_circle.png" onerror="this.src='https://github.com/YashwanthNavari.png'" alt="Navari Yashwanth Reddy - Software Engineer" class="size-14 rounded-2xl object-cover border-2 border-primary/40 shadow-lg">
+                        <img src="images/avatar_circle.png" onerror="this.src='https://github.com/YashwanthNavari.png'" alt="Navari Yashwanth Reddy - Software Engineer" class="size-14 rounded-2xl object-cover border-2 border-primary/40 shadow-lg" loading="lazy" decoding="async">
                         <span class="absolute -bottom-1 -right-1 size-4 bg-emerald-500 border-2 border-slate-900 rounded-full" title="Open for Roles"></span>
                     </div>
                     <div>
@@ -742,10 +742,11 @@
             </div>
         </div>
     </footer>
-    <script src="js/premium-animations.js"></script>
-    <script src="js/contact.js"></script>
-    <script src="js/interactions.js"></script>
-    <script src="js/palette.js"></script>
+    <script src="js/premium-animations.js" defer></script>
+    <script src="js/contact.js" defer></script>
+    <script src="js/interactions.js" defer></script>
+    <script src="js/palette.js" defer></script>
+    <script src="js/lazy-loader.js" defer></script>
 </body>
 
 </html>

@@ -301,7 +301,7 @@
             <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-slate-900/90 via-slate-800/60 to-slate-900/90 border border-slate-700/80 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                 <div class="flex items-center gap-4">
                     <div class="relative shrink-0">
-                        <img src="images/avatar_circle.png" onerror="this.src='https://github.com/YashwanthNavari.png'" alt="Navari Yashwanth Reddy - Software Engineer" class="size-14 rounded-2xl object-cover border-2 border-primary/40 shadow-lg">
+                        <img src="images/avatar_circle.png" onerror="this.src='https://github.com/YashwanthNavari.png'" alt="Navari Yashwanth Reddy - Software Engineer" class="size-14 rounded-2xl object-cover border-2 border-primary/40 shadow-lg" loading="lazy" decoding="async">
                         <span class="absolute -bottom-1 -right-1 size-4 bg-emerald-500 border-2 border-slate-900 rounded-full" title="Open for Roles"></span>
                     </div>
                     <div>
@@ -531,7 +531,7 @@
                             
                             <!-- Project Image Preview -->
                             <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm aspect-video bg-slate-200 dark:bg-slate-900 relative group">
-                                <img id="modal-image" src="" alt="Project Preview" class="w-full h-full object-cover">
+                                <img id="modal-image" src="" alt="Project Preview" class="w-full h-full object-cover" loading="lazy" decoding="async">
                                 <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                                     <span id="modal-category" class="bg-white/90 dark:bg-slate-900/90 text-primary px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg">PROJECT</span>
                                 </div>
@@ -576,12 +576,12 @@
     </dialog>
 
     <!-- Markdown Parser CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
 
-    <script src="js/premium-animations.js"></script>
-    <script src="js/project-modal.js"></script>
+    <script src="js/premium-animations.js" defer></script>
+    <script src="js/project-modal.js" defer></script>
     <script src="js/github-fetch.js" defer></script>
-    <script src="js/interactions.js"></script>
+    <script src="js/interactions.js" defer></script>
     <button id="aurora-scroll-top" type="button" aria-label="Scroll back to top"
         onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
         class="aurora-floating-btn fixed bottom-24 right-5 z-40 size-11 rounded-full hidden items-center justify-center text-slate-800 dark:text-slate-100 hover:scale-105 active:scale-95 transition-all cursor-pointer">
@@ -599,7 +599,8 @@
             }, { passive: true });
         })();
     </script>
-    <script src="js/palette.js"></script>
+    <script src="js/palette.js" defer></script>
+    <script src="js/lazy-loader.js" defer></script>
 </body>
 
 </html>
