@@ -3,24 +3,24 @@
    Icy-Blue Glass + Staggered Word Reveal + Descriptor Loop + 5-Profile Ecosystem
    ========================================================================== */
 
-/* 1. Word-by-Word Masked Headline Reveal & Gradient */
-.hero-word-wrap {
-    display: inline-block;
+/* 1. Two-Line Masked Headline Reveal & Gradient (Progressive Enhancement) */
+.hero-line-wrap {
+    display: block;
     overflow: hidden;
-    vertical-align: bottom;
-    padding-bottom: 0.08em;
-    margin-bottom: -0.08em;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
 }
 
-.hero-word-inner {
-    display: inline-block;
-    opacity: 0;
-    transform: translateY(24px);
-    animation: heroWordReveal 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    animation-delay: var(--hw-delay, 0ms);
+.hero-line-inner {
+    display: block;
+    animation: heroLineReveal 640ms cubic-bezier(0.16, 1, 0.3, 1) var(--hl-delay, 0ms) backwards;
 }
 
-@keyframes heroWordReveal {
+@keyframes heroLineReveal {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
     to {
         opacity: 1;
         transform: translateY(0);
@@ -28,6 +28,7 @@
 }
 
 .hero-sig-gradient {
+    display: inline;
     background: linear-gradient(115deg, #2563EB 0%, #06B6D4 48%, #10B981 85%, #2563EB 100%);
     background-size: 220% auto;
     -webkit-background-clip: text;
@@ -182,7 +183,7 @@
 
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
-    .hero-word-inner,
+    .hero-line-inner,
     .hero-fade-up {
         opacity: 1 !important;
         transform: none !important;
