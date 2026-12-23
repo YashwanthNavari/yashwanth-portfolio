@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="css/tailwind.prod.css" />
     <link rel="stylesheet" href="css/premium-effects.css">
     <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/contact-hub.css">
     <script src="js/theme.js"></script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
@@ -35,7 +36,7 @@
 </head>
 
 <body
-    class="bg-background-light dark:bg-background-dark text-[#111318] dark:text-white font-display overflow-x-hidden flex flex-col min-h-screen">
+    class="contact-hub-bg text-[#111318] dark:text-white font-display overflow-x-hidden flex flex-col min-h-screen">
     <!-- Main Content -->
     <main class="flex-grow flex flex-col items-center justify-center w-full px-4 sm:px-6 lg:px-10 py-10 sm:py-16 relative overflow-hidden">
         <!-- Ambient Atmospheric Backdrops -->
@@ -48,7 +49,7 @@
             <!-- 1. HERO SECTION & AVAILABILITY STATUS -->
             <div class="flex flex-col gap-5 max-w-3xl">
                 <!-- Status Pill -->
-                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-500/10 dark:bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-bold font-mono w-fit shadow-sm">
+                <div class="chub-fade-up inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/75 dark:bg-slate-900/75 backdrop-blur-md border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs font-bold font-mono w-fit shadow-sm" style="--cf-delay: 40ms;">
                     <span class="relative flex h-2.5 w-2.5">
                         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                         <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
@@ -57,26 +58,28 @@
                 </div>
 
                 <!-- Main Headline -->
-                <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-[1.08] tracking-tight text-slate-900 dark:text-white font-display">
-                    Let's Turn Data Into <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500">Impact</span>.<br class="hidden sm:inline"> Connect With Me.
+                <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-[1.08] tracking-tight text-[#08111F] dark:text-white font-display">
+                    <span class="chub-word-wrap"><span class="chub-word-inner" style="--cw-delay: 60ms;">Let's Turn Data Into <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#06B6D4]">Impact</span>.</span></span>
+                    <br class="hidden sm:inline">
+                    <span class="chub-word-wrap"><span class="chub-word-inner" style="--cw-delay: 150ms;">Connect With Me.</span></span>
                 </h1>
 
                 <!-- Subtitle -->
-                <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg font-normal leading-relaxed max-w-2xl">
+                <p class="chub-fade-up text-slate-600 dark:text-slate-300 text-base sm:text-lg font-normal leading-relaxed max-w-2xl" style="--cf-delay: 220ms;">
                     Whether you are discussing a full-time engineering opportunity, planning an AI/ML initiative, exploring patent research, or seeking a technical collaborator — my inbox is always monitored.
                 </p>
             </div>
 
-            <!-- 2. HIGH-IMPACT DIRECT CHANNELS GRID (4 Executive Cards) -->
+            <!-- 2. HIGH-IMPACT DIRECT CHANNELS GRID (4 Glass Cards) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
                 
-                <!-- Channel 1: Direct WhatsApp Fast Connect (NEW) -->
-                <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-emerald-500/30 dark:border-emerald-500/30 shadow-sm hover:shadow-lg hover:border-emerald-500/60 transition-all duration-300 flex flex-col justify-between gap-4 group">
+                <!-- Channel 1: Direct WhatsApp Fast Connect -->
+                <div class="chub-glass chub-card chub-scroll-reveal p-5 sm:p-6 rounded-2xl border-emerald-500/30 flex flex-col justify-between gap-4 group">
                     <div class="flex items-start justify-between">
-                        <div class="size-11 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center group-hover:scale-105 transition-transform">
-                            <svg class="size-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.971.536 1.77.818 2.796.818 3.179 0 5.766-2.587 5.766-5.766 0-3.18-2.587-5.768-5.766-5.768zm0 10.355c-.886 0-1.68-.242-2.383-.699l-.17-.11-1.765.463.471-1.722-.119-.189c-.52-.823-.794-1.503-.794-2.498 0-2.531 2.059-4.59 4.591-4.59 2.531 0 4.59 2.059 4.59 4.59 0 2.532-2.059 4.588-4.59 4.588z"/></svg>
+                        <div class="chub-card-icon size-11 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                            <svg class="size-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.971.536 1.77.818 2.796.818 3.179 0 5.766-2.587 5.766-5.766 0-3.18-2.587-5.768-5.766-5.768zm0 10.355c-.886 0-1.68-.242-2.383-.699l-.17-.11-1.765.463.471-1.722-.119-.189c-.52-.823-.794-1.503-.794-2.498 0-2.531 2.059-4.59 4.591-4.59 2.531 0 4.59 2.059 4.59 4.59 0 2.532-2.059 4.588-4.59 4.588z"/></svg>
                         </div>
-                        <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center gap-1">
+                        <span class="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center gap-1">
                             <span class="size-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Instant Chat
                         </span>
                     </div>
@@ -88,24 +91,24 @@
                         <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Direct personal chat with Yashwanth.</p>
                     </div>
                     <div class="grid grid-cols-2 gap-2 pt-1">
-                        <button type="button" onclick="copyPhoneToClipboard()" id="copy-phone-btn" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold transition-all border border-slate-200 dark:border-slate-700 shadow-sm">
+                        <button type="button" onclick="copyPhoneToClipboard()" id="copy-phone-btn" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/80 hover:bg-white dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold transition-all border border-slate-200/80 dark:border-slate-700 shadow-xs cursor-pointer">
                             <span class="material-symbols-outlined text-[15px]">content_copy</span>
                             <span id="copy-phone-btn-label">Copy</span>
                         </button>
                         <a href="https://api.whatsapp.com/send?phone=916303236366&text=Hi%20Yashwanth,%20I'm%20reaching%20out%20from%20your%20portfolio!" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all shadow-md shadow-emerald-500/20">
-                            <svg class="size-3.5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.971.536 1.77.818 2.796.818 3.179 0 5.766-2.587 5.766-5.766 0-3.18-2.587-5.768-5.766-5.768zm0 10.355c-.886 0-1.68-.242-2.383-.699l-.17-.11-1.765.463.471-1.722-.119-.189c-.52-.823-.794-1.503-.794-2.498 0-2.531 2.059-4.59 4.591-4.59 2.531 0 4.59 2.059 4.59 4.59 0 2.532-2.059 4.588-4.59 4.588z"/></svg>
+                            <svg class="size-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.971.536 1.77.818 2.796.818 3.179 0 5.766-2.587 5.766-5.766 0-3.18-2.587-5.768-5.766-5.768zm0 10.355c-.886 0-1.68-.242-2.383-.699l-.17-.11-1.765.463.471-1.722-.119-.189c-.52-.823-.794-1.503-.794-2.498 0-2.531 2.059-4.59 4.591-4.59 2.531 0 4.59 2.059 4.59 4.59 0 2.532-2.059 4.588-4.59 4.588z"/></svg>
                             <span>Chat</span>
                         </a>
                     </div>
                 </div>
 
                 <!-- Channel 2: Direct Email with Copy & Send -->
-                <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800/90 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between gap-4 group">
+                <div class="chub-glass chub-card chub-scroll-reveal p-5 sm:p-6 rounded-2xl flex flex-col justify-between gap-4 group">
                     <div class="flex items-start justify-between">
-                        <div class="size-11 rounded-xl bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+                        <div class="chub-card-icon size-11 rounded-xl bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 flex items-center justify-center">
                             <span class="material-symbols-outlined text-[24px]">mail</span>
                         </div>
-                        <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+                        <span class="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-white/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-700">
                             Primary Email
                         </span>
                     </div>
@@ -117,7 +120,7 @@
                         <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Guaranteed response within 12-24 hrs.</p>
                     </div>
                     <div class="grid grid-cols-2 gap-2 pt-1">
-                        <button onclick="copyEmailToClipboard()" id="copy-email-btn" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold transition-all border border-slate-200 dark:border-slate-700 shadow-sm">
+                        <button type="button" onclick="copyEmailToClipboard()" id="copy-email-btn" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/80 hover:bg-white dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold transition-all border border-slate-200/80 dark:border-slate-700 shadow-xs cursor-pointer">
                             <span class="material-symbols-outlined text-[15px]">content_copy</span>
                             <span id="copy-btn-label">Copy</span>
                         </button>
@@ -129,19 +132,19 @@
                 </div>
 
                 <!-- Channel 3: Verified LinkedIn Connection -->
-                <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800/90 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between gap-4 group">
+                <div class="chub-glass chub-card chub-scroll-reveal p-5 sm:p-6 rounded-2xl flex flex-col justify-between gap-4 group">
                     <div class="flex items-start justify-between">
-                        <div class="size-11 rounded-xl bg-[#0A66C2]/10 text-[#0A66C2] flex items-center justify-center group-hover:scale-105 transition-transform">
-                            <svg class="size-5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.738-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        <div class="chub-card-icon size-11 rounded-xl bg-[#0A66C2]/10 text-[#0A66C2] flex items-center justify-center">
+                            <svg class="size-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.738-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
                         </div>
-                        <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+                        <span class="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
                             Verified Network
                         </span>
                     </div>
                     <div>
                         <p class="text-xs font-black uppercase tracking-wider text-slate-400 font-display">LinkedIn Profile</p>
-                        <h3 class="text-base font-bold text-slate-900 dark:text-white mt-0.5 truncate">Navari Yashwanth reddy</h3>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Data Science ? Patent ? AI/ML</p>
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white mt-0.5 truncate">Navari Yashwanth Reddy</h3>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Software · Patent · AI/ML</p>
                     </div>
                     <div class="pt-1">
                         <a href="https://www.linkedin.com/in/navari-yashwanth-reddy-4a7065357/" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#0A66C2] hover:bg-[#004182] text-white text-xs font-bold transition-all shadow-md shadow-[#0A66C2]/20">
@@ -152,12 +155,12 @@
                 </div>
 
                 <!-- Channel 4: Base Location & Live Timezone Clock -->
-                <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800/90 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between gap-4 group">
+                <div class="chub-glass chub-card chub-scroll-reveal p-5 sm:p-6 rounded-2xl flex flex-col justify-between gap-4 group">
                     <div class="flex items-start justify-between">
-                        <div class="size-11 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+                        <div class="chub-card-icon size-11 rounded-xl bg-cyan-50 dark:bg-cyan-900/20 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
                             <span class="material-symbols-outlined text-[24px]">schedule</span>
                         </div>
-                        <span id="live-ist-time" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                        <span id="live-ist-time" class="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                             --:--:-- IST
                         </span>
                     </div>
@@ -167,7 +170,7 @@
                         <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">India Standard Time (UTC +5:30)</p>
                     </div>
                     <div class="pt-1">
-                        <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                        <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/70 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
                             <span class="size-2 rounded-full bg-emerald-500 animate-pulse"></span>
                             <span class="truncate">Open to Global Remote</span>
                         </div>
@@ -176,44 +179,44 @@
 
             </div>
 
-            <!-- 3. FORM & MAP INTERACTIVE WORKSPACE (Two-Column Layout) -->
+            <!-- 3. FORM & MAP INTERACTIVE WORKSPACE (Primary Form / Secondary Location) -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 
-                <!-- LEFT: INTERACTIVE CONTACT FORM WITH QUICK TOPIC CHIPS (7 cols) -->
-                <div class="lg:col-span-7 bg-white dark:bg-slate-900/90 rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-800/90 shadow-sm p-6 sm:p-8 md:p-10 flex flex-col gap-6 relative overflow-hidden">
+                <!-- LEFT: PRIMARY GLASS CONTACT FORM CENTERPIECE (7 cols) -->
+                <div class="lg:col-span-7 chub-glass chub-form-panel chub-scroll-reveal rounded-3xl p-6 sm:p-8 md:p-10 flex flex-col gap-6 relative overflow-hidden">
                     
                     <!-- Form Header -->
-                    <div class="flex flex-col gap-1.5 pb-2 border-b border-slate-100 dark:border-slate-800">
-                        <div class="flex items-center gap-2">
-                            <span class="size-2 rounded-full bg-primary animate-ping"></span>
-                            <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white font-display">Send a Direct Message</h2>
+                    <div class="flex flex-col gap-1.5 pb-4 border-b border-blue-200/60 dark:border-slate-800">
+                        <div class="flex items-center gap-2.5">
+                            <span class="size-2 rounded-full bg-[#2563EB]"></span>
+                            <h2 class="text-xl sm:text-2xl font-black text-[#08111F] dark:text-white font-display">Send a Direct Message</h2>
                         </div>
-                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Fill in your inquiry below or tap a quick category to pre-fill the topic.</p>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">Fill in your inquiry below or tap a quick category to pre-fill the topic.</p>
                     </div>
 
-                    <!-- Quick Topic Chips (Interactive Selection) -->
-                    <div class="flex flex-col gap-2">
+                    <!-- Quick Topic Chips (Interactive Selection, Zero Emojis) -->
+                    <div class="flex flex-col gap-2.5">
                         <label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 font-display">
                             I am reaching out regarding:
                         </label>
                         <div class="flex flex-wrap gap-2" id="topic-chips-container">
-                            <button type="button" onclick="selectTopicChip('Full-time Opportunity', this)" class="topic-chip active px-3 py-1.5 rounded-full text-xs font-bold border transition-all flex items-center gap-1.5 bg-primary text-white border-primary shadow-sm">
-                                <span>💼</span> Full-Time Role
+                            <button type="button" onclick="selectTopicChip('Full-time Opportunity', this)" class="topic-chip active px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all flex items-center gap-1.5 bg-primary text-white border-primary shadow-sm cursor-pointer">
+                                Full-Time Role
                             </button>
-                            <button type="button" onclick="selectTopicChip('AI / Machine Learning Project', this)" class="topic-chip px-3 py-1.5 rounded-full text-xs font-bold border transition-all flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-primary/50">
-                                <span>🤖</span> AI / ML Project
+                            <button type="button" onclick="selectTopicChip('AI / Machine Learning Project', this)" class="topic-chip px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all flex items-center gap-1.5 bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-primary/50 cursor-pointer">
+                                AI / ML Project
                             </button>
-                            <button type="button" onclick="selectTopicChip('Data Science Consultation', this)" class="topic-chip px-3 py-1.5 rounded-full text-xs font-bold border transition-all flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-primary/50">
-                                <span>📊</span> Data Science
+                            <button type="button" onclick="selectTopicChip('Data Science Consultation', this)" class="topic-chip px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all flex items-center gap-1.5 bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-primary/50 cursor-pointer">
+                                Data Science
                             </button>
-                            <button type="button" onclick="selectTopicChip('Full-Stack Development', this)" class="topic-chip px-3 py-1.5 rounded-full text-xs font-bold border transition-all flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-primary/50">
-                                <span>🌐</span> Full-Stack Dev
+                            <button type="button" onclick="selectTopicChip('Full-Stack Development', this)" class="topic-chip px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all flex items-center gap-1.5 bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-primary/50 cursor-pointer">
+                                Full-Stack Dev
                             </button>
-                            <button type="button" onclick="selectTopicChip('Research & Patent Discussion', this)" class="topic-chip px-3 py-1.5 rounded-full text-xs font-bold border transition-all flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-primary/50">
-                                <span>💡</span> Patent / Research
+                            <button type="button" onclick="selectTopicChip('Research & Patent Discussion', this)" class="topic-chip px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all flex items-center gap-1.5 bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-primary/50 cursor-pointer">
+                                Patent / Research
                             </button>
-                            <button type="button" onclick="selectTopicChip('Just saying hi', this)" class="topic-chip px-3 py-1.5 rounded-full text-xs font-bold border transition-all flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-primary/50">
-                                <span>☕</span> Quick Hello
+                            <button type="button" onclick="selectTopicChip('Just saying hi', this)" class="topic-chip px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all flex items-center gap-1.5 bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-primary/50 cursor-pointer">
+                                Quick Hello
                             </button>
                         </div>
                     </div>
@@ -229,7 +232,7 @@
                                 <div class="relative">
                                     <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">person</span>
                                     <input id="name" name="name" required type="text" placeholder="e.g. Alex Chen"
-                                        class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/50 h-11 pl-10 pr-4 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-primary focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all duration-200" />
+                                        class="w-full rounded-xl border border-blue-200/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800/50 h-11 pl-10 pr-4 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-primary focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all duration-200" />
                                 </div>
                             </label>
 
@@ -241,8 +244,9 @@
                                 <div class="relative">
                                     <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">mail</span>
                                     <input id="email" name="email" required type="email" placeholder="e.g. alex@company.com"
-                                        class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/50 h-11 pl-10 pr-4 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-primary focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all duration-200" />
+                                        class="w-full rounded-xl border border-blue-200/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800/50 h-11 pl-10 pr-4 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-primary focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all duration-200" />
                                 </div>
+                                <span id="email-validation-hint" class="hidden text-[11px] font-semibold text-rose-500"></span>
                             </label>
                         </div>
 
@@ -255,7 +259,7 @@
                                 <div class="relative">
                                     <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">business</span>
                                     <input id="company" name="company" type="text" placeholder="e.g. Google, Startup, or University"
-                                        class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/50 h-11 pl-10 pr-4 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-primary focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all duration-200" />
+                                        class="w-full rounded-xl border border-blue-200/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800/50 h-11 pl-10 pr-4 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-primary focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all duration-200" />
                                 </div>
                             </label>
 
@@ -266,14 +270,14 @@
                                 </span>
                                 <div class="relative">
                                     <select id="subject" name="subject" required
-                                        class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/50 h-11 px-4 text-sm text-slate-900 dark:text-white focus:border-primary focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all duration-200 appearance-none">
-                                        <option value="Full-time Opportunity" selected>💼 Full-time Opportunity</option>
-                                        <option value="AI / Machine Learning Project">🤖 AI / Machine Learning Project</option>
-                                        <option value="Data Science Consultation">📊 Data Science Consultation</option>
-                                        <option value="Full-Stack Development">🌐 Full-Stack Development</option>
-                                        <option value="Research & Patent Discussion">💡 Research &amp; Patent Discussion</option>
-                                        <option value="Just saying hi">☕ Just saying hi</option>
-                                        <option value="Other Inquiry">💬 Other Inquiry</option>
+                                        class="w-full rounded-xl border border-blue-200/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800/50 h-11 px-4 text-sm text-slate-900 dark:text-white focus:border-primary focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all duration-200 appearance-none">
+                                        <option value="Full-time Opportunity" selected>Full-time Opportunity</option>
+                                        <option value="AI / Machine Learning Project">AI / Machine Learning Project</option>
+                                        <option value="Data Science Consultation">Data Science Consultation</option>
+                                        <option value="Full-Stack Development">Full-Stack Development</option>
+                                        <option value="Research & Patent Discussion">Research &amp; Patent Discussion</option>
+                                        <option value="Just saying hi">Just saying hi</option>
+                                        <option value="Other Inquiry">Other Inquiry</option>
                                     </select>
                                     <span class="material-symbols-outlined pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400">unfold_more</span>
                                 </div>
@@ -291,10 +295,10 @@
                             <textarea id="message" name="message" required maxlength="1000" rows="4"
                                 oninput="document.getElementById('char-counter').textContent = this.value.length + ' / 1000'"
                                 placeholder="Describe your project, role, timeline, or idea in detail..."
-                                class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/50 p-4 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-primary focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all duration-200 resize-y min-h-[120px]"></textarea>
+                                class="w-full rounded-xl border border-blue-200/80 dark:border-slate-700 bg-white/80 dark:bg-slate-800/50 p-4 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-primary focus:bg-white dark:focus:bg-slate-900 focus:ring-2 focus:ring-primary/20 focus:outline-none transition-all duration-200 resize-y min-h-[120px]"></textarea>
                         </label>
 
-                        <!-- Form Status Feedback Container (Replaces basic alert) -->
+                        <!-- Form Status Feedback Container -->
                         <div id="statusMessage" class="hidden p-4 rounded-xl text-xs sm:text-sm font-semibold transition-all"></div>
 
                         <!-- Submit Button Bar (Direct WhatsApp Integration) -->
@@ -303,8 +307,8 @@
                                 <span class="material-symbols-outlined text-[16px] text-emerald-500">lock</span>
                                 <span>Direct delivery to WhatsApp: <strong class="text-slate-800 dark:text-slate-200 font-mono">+91 6303236366</strong></span>
                             </div>
-                            <button type="submit" id="submit-contact-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:via-teal-500 hover:to-emerald-600 text-white font-bold text-sm shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 group">
-                                <svg class="size-4 fill-current text-white" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.971.536 1.77.818 2.796.818 3.179 0 5.766-2.587 5.766-5.766 0-3.18-2.587-5.768-5.766-5.768zm0 10.355c-.886 0-1.68-.242-2.383-.699l-.17-.11-1.765.463.471-1.722-.119-.189c-.52-.823-.794-1.503-.794-2.498 0-2.531 2.059-4.59 4.591-4.59 2.531 0 4.59 2.059 4.59 4.59 0 2.532-2.059 4.588-4.59 4.588z"/></svg>
+                            <button type="submit" id="submit-contact-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:via-teal-500 hover:to-emerald-600 text-white font-bold text-sm shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 group cursor-pointer">
+                                <svg class="size-4 fill-current text-white" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.971.536 1.77.818 2.796.818 3.179 0 5.766-2.587 5.766-5.766 0-3.18-2.587-5.768-5.766-5.768zm0 10.355c-.886 0-1.68-.242-2.383-.699l-.17-.11-1.765.463.471-1.722-.119-.189c-.52-.823-.794-1.503-.794-2.498 0-2.531 2.059-4.59 4.591-4.59 2.531 0 4.59 2.059 4.59 4.59 0 2.532-2.059 4.588-4.59 4.588z"/></svg>
                                 <span id="submit-btn-text">Send via WhatsApp</span>
                                 <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">send</span>
                             </button>
@@ -313,14 +317,14 @@
 
                 </div>
 
-                <!-- RIGHT: BASE LOCATION SHOWCASE & LIVE MAP (5 cols) -->
-                <div class="lg:col-span-5 flex flex-col gap-4">
+                <!-- RIGHT: SECONDARY ELEVATED LOCATION & SOCIAL HUB (5 cols) -->
+                <div class="lg:col-span-5 flex flex-col gap-5">
                     
                     <!-- Map Card -->
-                    <div class="bg-white dark:bg-slate-900/90 rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-800/90 shadow-sm overflow-hidden flex flex-col">
+                    <div class="chub-glass chub-scroll-reveal rounded-3xl overflow-hidden flex flex-col">
                         
                         <!-- Map Visual Window -->
-                        <div class="relative h-[280px] sm:h-[320px] w-full z-0 bg-slate-100 dark:bg-slate-800">
+                        <div class="relative h-[270px] sm:h-[300px] w-full z-0 bg-slate-100 dark:bg-slate-800">
                             <div id="map" class="w-full h-full"></div>
 
                             <!-- Floating Coordinate Pill over map -->
@@ -331,13 +335,13 @@
                         </div>
 
                         <!-- Map Card Details -->
-                        <div class="p-5 sm:p-6 flex flex-col gap-3.5 border-t border-slate-100 dark:border-slate-800">
-                            <div class="flex items-start justify-between">
+                        <div class="p-5 sm:p-6 flex flex-col gap-4 border-t border-blue-200/60 dark:border-slate-800">
+                            <div class="flex items-start justify-between gap-3">
                                 <div>
                                     <h3 class="text-base font-bold text-slate-900 dark:text-white font-display">Innovation &amp; Research Hub</h3>
                                     <p class="text-xs text-slate-500 dark:text-slate-400">Hyderabad, Telangana, India</p>
                                 </div>
-                                <span class="px-2.5 py-1 rounded-lg bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider">
+                                <span class="px-2.5 py-1 rounded-lg bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider shrink-0">
                                     Active Base
                                 </span>
                             </div>
@@ -356,22 +360,37 @@
                                     <span>Open to Remote &amp; On-Site Relocation</span>
                                 </li>
                             </ul>
+
+                            <a href="https://www.google.com/maps?q=17.3850,78.4867" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-white/80 hover:bg-white dark:bg-slate-800 dark:hover:bg-slate-700 border border-blue-200/70 dark:border-slate-700 text-xs font-bold text-[#2563EB] dark:text-cyan-400 transition-all">
+                                <span class="material-symbols-outlined text-[16px]">map</span>
+                                <span>Open in Maps</span>
+                            </a>
                         </div>
                     </div>
 
                     <!-- Direct Social Profiles Quick Strip -->
-                    <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800/90 shadow-sm flex items-center justify-between">
-                        <span class="text-xs font-bold text-slate-600 dark:text-slate-300 font-display">
+                    <div class="chub-glass chub-scroll-reveal p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <span class="text-xs font-bold text-slate-700 dark:text-slate-300 font-display">
                             Follow My Engineering Work
                         </span>
-                        <div class="flex items-center gap-2">
-                            <a href="https://github.com/YashwanthNavari" target="_blank" rel="noopener noreferrer" class="size-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-900 hover:text-white dark:hover:bg-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-300 transition-all hover:scale-105" title="GitHub Repository">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <a href="https://github.com/YashwanthNavari" target="_blank" rel="noopener noreferrer" class="size-9 rounded-xl bg-white/80 dark:bg-slate-800 hover:bg-slate-900 hover:text-white flex items-center justify-center text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700 transition-all hover:scale-105" title="GitHub" aria-label="GitHub Profile">
                                 <svg class="size-4.5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
                             </a>
-                            <a href="https://www.linkedin.com/in/navari-yashwanth-reddy-4a7065357/" target="_blank" rel="noopener noreferrer" class="size-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-[#0A66C2] hover:text-white dark:hover:bg-[#0A66C2] flex items-center justify-center text-slate-700 dark:text-slate-300 transition-all hover:scale-105" title="LinkedIn Profile">
+                            <a href="https://www.linkedin.com/in/navari-yashwanth-reddy-4a7065357/" target="_blank" rel="noopener noreferrer" class="size-9 rounded-xl bg-white/80 dark:bg-slate-800 hover:bg-[#0A66C2] hover:text-white flex items-center justify-center text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700 transition-all hover:scale-105" title="LinkedIn" aria-label="LinkedIn Profile">
                                 <svg class="size-4.5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
                             </a>
-                            <a href="resume.html" class="size-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white dark:hover:bg-emerald-600 flex items-center justify-center text-slate-700 dark:text-slate-300 transition-all hover:scale-105" title="Interactive Resume">
+                            <a href="https://hackindia.org/profile/navari_yashwanth_reddy" target="_blank" rel="noopener noreferrer" class="size-9 rounded-xl bg-white/80 dark:bg-slate-800 hover:bg-cyan-600 hover:text-white flex items-center justify-center text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700 transition-all hover:scale-105" title="HackIndia" aria-label="HackIndia Profile">
+                                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            </a>
+                            <a href="https://www.wemakedevs.org/yashwanthreddy" target="_blank" rel="noopener noreferrer" class="size-9 rounded-xl bg-white/80 dark:bg-slate-800 hover:bg-blue-600 hover:text-white flex items-center justify-center text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700 transition-all hover:scale-105" title="WeMakeDevs" aria-label="WeMakeDevs Profile">
+                                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            </a>
+                            <a href="https://www.youtube.com/@navariyashwanthreddy" target="_blank" rel="noopener noreferrer" class="size-9 rounded-xl bg-white/80 dark:bg-slate-800 hover:bg-red-600 hover:text-white flex items-center justify-center text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700 transition-all hover:scale-105" title="YouTube" aria-label="YouTube Channel">
+                                <svg class="size-4 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                            </a>
+                            <a href="resume.html" class="size-9 rounded-xl bg-white/80 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white flex items-center justify-center text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700 transition-all hover:scale-105" title="Interactive Resume" aria-label="Interactive Resume">
                                 <span class="material-symbols-outlined text-[18px]">description</span>
                             </a>
                         </div>
@@ -381,7 +400,7 @@
 
             </div>
 
-            <!-- 4. FREQUENTLY ASKED QUESTIONS (FAQ ACCORDION) -->
+            <!-- 4. FREQUENTLY ASKED QUESTIONS (INTERACTIVE GLASS ACCORDION) -->
             <div class="pt-6 sm:pt-10 flex flex-col gap-6">
                 <div class="flex flex-col gap-1 text-center sm:text-left">
                     <span class="text-xs font-black uppercase tracking-widest text-primary font-mono">Everything You Need to Know</span>
@@ -390,47 +409,75 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <!-- FAQ 1 -->
-                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800/90 space-y-2">
-                        <h4 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white flex items-center gap-2">
-                            <span class="material-symbols-outlined text-primary text-[18px]">work</span>
-                            What roles are you currently open to?
-                        </h4>
-                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                            I am primarily considering full-time positions in <strong>Software Engineering</strong>, <strong>Full-Stack Development</strong>, and <strong>Backend Systems</strong>, as well as select technical projects.
-                        </p>
+                    <div class="chub-glass chub-faq-item is-open chub-scroll-reveal rounded-2xl p-5">
+                        <button type="button" class="chub-faq-trigger w-full flex items-center justify-between gap-3 text-left cursor-pointer" aria-expanded="true">
+                            <span class="font-bold text-sm sm:text-base text-slate-900 dark:text-white flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary text-[18px]">work</span>
+                                What roles are you currently open to?
+                            </span>
+                            <span class="material-symbols-outlined chub-faq-chevron text-slate-400">expand_more</span>
+                        </button>
+                        <div class="chub-faq-body">
+                            <div class="chub-faq-inner">
+                                <p class="pt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                    I am primarily considering full-time positions in <strong>Software Engineering</strong>, <strong>Full-Stack Development</strong>, and <strong>Backend Systems</strong>, as well as select technical projects.
+                                </p>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- FAQ 2 -->
-                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800/90 space-y-2">
-                        <h4 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white flex items-center gap-2">
-                            <span class="material-symbols-outlined text-emerald-500 text-[18px]">public</span>
-                            Are you available for remote work or relocation?
-                        </h4>
-                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                            Yes. I am experienced in asynchronous, distributed team communication across global time zones and am open to on-site relocation for high-impact roles.
-                        </p>
+                    <div class="chub-glass chub-faq-item chub-scroll-reveal rounded-2xl p-5">
+                        <button type="button" class="chub-faq-trigger w-full flex items-center justify-between gap-3 text-left cursor-pointer" aria-expanded="false">
+                            <span class="font-bold text-sm sm:text-base text-slate-900 dark:text-white flex items-center gap-2">
+                                <span class="material-symbols-outlined text-emerald-500 text-[18px]">public</span>
+                                Are you available for remote work or relocation?
+                            </span>
+                            <span class="material-symbols-outlined chub-faq-chevron text-slate-400">expand_more</span>
+                        </button>
+                        <div class="chub-faq-body">
+                            <div class="chub-faq-inner">
+                                <p class="pt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                    Yes. I am experienced in asynchronous, distributed team communication across global time zones and am open to on-site relocation for high-impact roles.
+                                </p>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- FAQ 3 -->
-                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800/90 space-y-2">
-                        <h4 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white flex items-center gap-2">
-                            <span class="material-symbols-outlined text-blue-500 text-[18px]">speed</span>
-                            How fast do you typically respond?
-                        </h4>
-                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                            I review incoming messages multiple times a day. You can expect a response within <strong>12 to 24 hours</strong> during regular weekdays.
-                        </p>
+                    <div class="chub-glass chub-faq-item chub-scroll-reveal rounded-2xl p-5">
+                        <button type="button" class="chub-faq-trigger w-full flex items-center justify-between gap-3 text-left cursor-pointer" aria-expanded="false">
+                            <span class="font-bold text-sm sm:text-base text-slate-900 dark:text-white flex items-center gap-2">
+                                <span class="material-symbols-outlined text-blue-500 text-[18px]">speed</span>
+                                How fast do you typically respond?
+                            </span>
+                            <span class="material-symbols-outlined chub-faq-chevron text-slate-400">expand_more</span>
+                        </button>
+                        <div class="chub-faq-body">
+                            <div class="chub-faq-inner">
+                                <p class="pt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                    I review incoming messages multiple times a day. You can expect a response within <strong>12 to 24 hours</strong> during regular weekdays.
+                                </p>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- FAQ 4 -->
-                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800/90 space-y-2">
-                        <h4 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white flex items-center gap-2">
-                            <span class="material-symbols-outlined text-amber-500 text-[18px]">verified</span>
-                            Where can I review your patent and credentials?
-                        </h4>
-                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                            You can view my official <strong>Govt. of India Design Patent (No. 470097-001)</strong> and professional credentials directly on my <a href="certifications.html" class="text-primary hover:underline font-bold">Certifications Page</a> or inspect my code on <a href="projects.html" class="text-primary hover:underline font-bold">Projects</a>.
-                        </p>
+                    <div class="chub-glass chub-faq-item chub-scroll-reveal rounded-2xl p-5">
+                        <button type="button" class="chub-faq-trigger w-full flex items-center justify-between gap-3 text-left cursor-pointer" aria-expanded="false">
+                            <span class="font-bold text-sm sm:text-base text-slate-900 dark:text-white flex items-center gap-2">
+                                <span class="material-symbols-outlined text-amber-500 text-[18px]">verified</span>
+                                Where can I review your patent and credentials?
+                            </span>
+                            <span class="material-symbols-outlined chub-faq-chevron text-slate-400">expand_more</span>
+                        </button>
+                        <div class="chub-faq-body">
+                            <div class="chub-faq-inner">
+                                <p class="pt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                    You can view my official <strong>Govt. of India Design Patent (No. 470097-001)</strong> and professional credentials directly on my <a href="certifications.html" class="text-primary hover:underline font-bold">Certifications Page</a> or inspect my code on <a href="projects.html" class="text-primary hover:underline font-bold">Projects</a>.
+                                </p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -719,6 +766,7 @@
     </footer>
     <script src="js/premium-animations.js" defer></script>
     <script src="js/contact.js" defer></script>
+    <script src="js/contact-hub.js" defer></script>
     <script src="js/interactions.js" defer></script>
     <script src="js/palette.js" defer></script>
     <script src="js/lazy-loader.js" defer></script>
