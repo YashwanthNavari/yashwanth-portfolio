@@ -59,38 +59,40 @@
             <div class="mx-auto w-full max-w-7xl flex flex-col gap-12 lg:gap-16">
 
                 <!-- 01. EDITORIAL HERO -->
-                <header class="flex flex-col gap-5 pb-8 border-b border-[#D7D0C3] dark:border-slate-800">
-                    <div class="flex flex-wrap items-center justify-between gap-3">
-                        <span class="text-[11px] font-black uppercase tracking-[0.22em] text-[#803F46] dark:text-cyan-400">
+                <header class="flex flex-col gap-6 pb-8 border-b border-blue-200/60 dark:border-slate-800">
+                    <div class="flex flex-wrap items-center justify-between gap-3 journal-fade-up" style="--fade-delay: 40ms;">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-blue-200/80 dark:border-blue-800/60 text-blue-700 dark:text-cyan-400 text-[11px] font-bold uppercase tracking-[0.18em] shadow-xs">
+                            <span class="size-1.5 rounded-full bg-cyan-500 journal-pulse-dot"></span>
                             Independent Engineering Publication
-                        </span>
-                        <span class="px-3 py-1 rounded-full bg-white/80 dark:bg-slate-900 border border-[#D7D0C3] dark:border-slate-700 text-[11px] font-mono font-bold text-[#25231F] dark:text-slate-300">
-                            VOL. 01 / ENGINEERING NOTES
+                        </div>
+                        <span class="px-3.5 py-1.5 rounded-full bg-white/70 dark:bg-slate-900/80 backdrop-blur-md border border-blue-200/70 dark:border-slate-700 text-[11px] font-mono font-bold text-slate-800 dark:text-slate-200 shadow-xs">
+                            SIGNATURE EDITION · VOL. 01
                         </span>
                     </div>
 
-                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-[#25231F] dark:text-white leading-[1.02]">
-                        THE ENGINEERING <span class="text-[#803F46] dark:text-blue-400">JOURNAL</span>
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.03]">
+                        <span class="journal-word-wrap"><span class="journal-word-inner" style="--word-delay: 40ms;">THE</span></span>
+                        <span class="journal-word-wrap"><span class="journal-word-inner" style="--word-delay: 110ms;">ENGINEERING</span></span>
+                        <span class="journal-word-wrap"><span class="journal-word-inner journal-gradient-text" style="--word-delay: 180ms;">JOURNAL</span></span>
                     </h1>
 
-                    <p class="text-lg sm:text-xl font-bold text-[#25231F] dark:text-slate-200">
-                        Beyond the code. Behind the engineering.
-                    </p>
+                    <div class="flex items-center gap-3 journal-fade-up" style="--fade-delay: 220ms;">
+                        <span class="w-8 h-[2px] bg-gradient-to-r from-blue-600 to-cyan-500 rounded-full shrink-0"></span>
+                        <p class="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100">
+                            Beyond the code. Behind the engineering.
+                        </p>
+                    </div>
 
-                    <p class="text-sm sm:text-base text-[#77736B] dark:text-slate-400 max-w-3xl leading-relaxed">
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed journal-fade-up" style="--fade-delay: 280ms;">
                         A personal engineering publication documenting technical discoveries, architectural decisions, experiments, research, and the process of building real-world software systems.
                     </p>
 
-                    <div class="flex flex-wrap items-center gap-2 pt-1 text-[10.5px] font-mono font-bold uppercase tracking-widest text-[#77736B] dark:text-slate-400">
-                        <span>Software Engineering</span>
-                        <span>·</span>
-                        <span>System Architecture</span>
-                        <span>·</span>
-                        <span>Intelligent Systems</span>
-                        <span>·</span>
-                        <span>Hardware &amp; IoT</span>
-                        <span>·</span>
-                        <span>Research &amp; Innovation</span>
+                    <div class="flex flex-wrap items-center gap-2 pt-1 journal-fade-up" style="--fade-delay: 340ms;">
+                        <span class="px-3 py-1 rounded-full bg-white/65 dark:bg-slate-900/70 border border-blue-200/60 dark:border-slate-700 text-[10.5px] font-mono font-bold uppercase tracking-widest text-slate-600 dark:text-slate-300">Software Engineering</span>
+                        <span class="px-3 py-1 rounded-full bg-white/65 dark:bg-slate-900/70 border border-blue-200/60 dark:border-slate-700 text-[10.5px] font-mono font-bold uppercase tracking-widest text-slate-600 dark:text-slate-300">System Architecture</span>
+                        <span class="px-3 py-1 rounded-full bg-white/65 dark:bg-slate-900/70 border border-blue-200/60 dark:border-slate-700 text-[10.5px] font-mono font-bold uppercase tracking-widest text-slate-600 dark:text-slate-300">Intelligent Systems</span>
+                        <span class="px-3 py-1 rounded-full bg-white/65 dark:bg-slate-900/70 border border-blue-200/60 dark:border-slate-700 text-[10.5px] font-mono font-bold uppercase tracking-widest text-slate-600 dark:text-slate-300">Hardware &amp; IoT</span>
+                        <span class="px-3 py-1 rounded-full bg-white/65 dark:bg-slate-900/70 border border-blue-200/60 dark:border-slate-700 text-[10.5px] font-mono font-bold uppercase tracking-widest text-slate-600 dark:text-slate-300">Research &amp; Innovation</span>
                     </div>
                 </header>
 
@@ -99,14 +101,14 @@
 
                 <!-- 03. EDITORIAL DISCOVERY SYSTEM -->
                 <section class="flex flex-col gap-6" aria-label="Editorial Discovery">
-                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#D7D0C3] dark:border-slate-800">
-                        <div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar" role="group" aria-label="Filter stories by category">
-                            <button type="button" data-journal-cat="all" class="journal-filter-pill is-active">All Stories</button>
-                            <button type="button" data-journal-cat="Software Engineering" class="journal-filter-pill">Software Engineering</button>
-                            <button type="button" data-journal-cat="AI &amp; Intelligent Systems" class="journal-filter-pill">AI &amp; Systems</button>
-                            <button type="button" data-journal-cat="Hardware &amp; IoT" class="journal-filter-pill">Hardware &amp; IoT</button>
-                            <button type="button" data-journal-cat="Research &amp; Architecture" class="journal-filter-pill">Research &amp; Architecture</button>
-                            <button type="button" data-journal-cat="Career &amp; Fieldnotes" class="journal-filter-pill">Career &amp; Fieldnotes</button>
+                    <div class="journal-control-glass rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="flex gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" role="group" aria-label="Filter stories by category">
+                            <button type="button" data-journal-cat="all" class="journal-filter-btn is-active px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer">All Stories</button>
+                            <button type="button" data-journal-cat="Software Engineering" class="journal-filter-btn px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer">Software Engineering</button>
+                            <button type="button" data-journal-cat="AI &amp; Intelligent Systems" class="journal-filter-btn px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer">AI &amp; Intelligent Systems</button>
+                            <button type="button" data-journal-cat="Hardware &amp; IoT" class="journal-filter-btn px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer">Hardware &amp; IoT</button>
+                            <button type="button" data-journal-cat="Research &amp; Architecture" class="journal-filter-btn px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer">Research &amp; Architecture</button>
+                            <button type="button" data-journal-cat="Career &amp; Fieldnotes" class="journal-filter-btn px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer">Career &amp; Fieldnotes</button>
                         </div>
 
                         <div class="flex flex-wrap sm:flex-nowrap items-center gap-3">
@@ -114,10 +116,10 @@
                                 <label for="journal-search-input" class="sr-only">Search articles</label>
                                 <input id="journal-search-input" type="search" autocomplete="off"
                                     placeholder="Search topics, projects, tags..."
-                                    class="w-full pl-9 pr-3 py-2 rounded-xl bg-white/85 dark:bg-slate-900 border border-[#D7D0C3] dark:border-slate-700 text-xs font-medium text-[#25231F] dark:text-white focus:outline-none focus:border-[#803F46]" />
-                                <svg class="size-4 text-[#77736B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                    class="w-full pl-9 pr-3 py-2 rounded-xl bg-white/80 dark:bg-slate-900/90 border border-blue-200/70 dark:border-slate-700 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-500/20 transition-all" />
+                                <svg class="size-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                             </div>
-                            <select id="journal-sort-select" aria-label="Sort articles" class="px-3 py-2 rounded-xl bg-white/85 dark:bg-slate-900 border border-[#D7D0C3] dark:border-slate-700 text-xs font-bold text-[#25231F] dark:text-white">
+                            <select id="journal-sort-select" aria-label="Sort articles" class="px-3 py-2 rounded-xl bg-white/80 dark:bg-slate-900/90 border border-blue-200/70 dark:border-slate-700 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-blue-600">
                                 <option value="featured">Featured Order</option>
                                 <option value="latest">Latest First</option>
                                 <option value="quick">Quick Reads</option>
@@ -125,9 +127,9 @@
                         </div>
                     </div>
 
-                    <div class="flex items-center justify-between text-xs font-mono text-[#77736B] dark:text-slate-400">
+                    <div class="flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400 px-1">
                         <span id="journal-result-count">Loading entries...</span>
-                        <span>Stories · Case Studies · Technical Notes</span>
+                        <span>Featured Stories · Case Studies · Technical Notes</span>
                     </div>
 
                     <div id="journal-articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
@@ -135,12 +137,15 @@
 
                 <!-- 04. ENGINEERING FIELDNOTES -->
                 <section class="flex flex-col gap-6 pt-4" aria-label="Engineering Fieldnotes">
-                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-[#D7D0C3] dark:border-slate-800">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-blue-200/60 dark:border-slate-800">
                         <div>
-                            <span class="text-[11px] font-black uppercase tracking-[0.2em] text-[#803F46] dark:text-cyan-400 block mb-1">Technical Notebook</span>
-                            <h2 class="text-2xl sm:text-3xl font-black text-[#25231F] dark:text-white tracking-tight">Engineering Fieldnotes</h2>
+                            <span class="inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] text-blue-600 dark:text-cyan-400 mb-1">
+                                <span class="size-1.5 rounded-full bg-cyan-500 journal-pulse-dot"></span>
+                                Technical Notebook
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">Engineering Fieldnotes</h2>
                         </div>
-                        <p class="text-xs sm:text-sm text-[#77736B] dark:text-slate-400">
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
                             Concise observations from debugging, model reliability, and system architecture.
                         </p>
                     </div>
@@ -150,6 +155,12 @@
 
             </div>
         </main>
+
+        <!-- Floating Back to Top -->
+        <button id="journal-back-to-top" type="button" aria-label="Back to top"
+            class="fixed bottom-6 right-6 z-40 size-11 rounded-full journal-glass-surface flex items-center justify-center text-blue-600 dark:text-cyan-400 hover:text-blue-700 cursor-pointer">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+        </button>
 
     <!-- Executive Master Footer -->
     <footer class="w-full mt-16 bg-[#030712] text-slate-300 border-t border-slate-800/80 no-print relative overflow-hidden">

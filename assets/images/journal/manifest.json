@@ -1,0 +1,98 @@
+{
+  "version": "1.0.0",
+  "generatedAt": "2026-12-24",
+  "palette": ["#F5F9FF", "#EEF5FF", "#2563EB", "#06B6D4", "#08111F"],
+  "assets": {
+    "iot-design-patent": {
+      "primary": "images/certs/patent.webp",
+      "conceptual": "assets/images/journal/01-iot-connectivity.webp",
+      "type": "verified-certificate",
+      "width": 1280,
+      "height": 720
+    },
+    "neurovision-architecture": {
+      "primary": "assets/images/journal/02-surface-ai-cv.webp",
+      "type": "conceptual-illustration",
+      "width": 1280,
+      "height": 720
+    },
+    "age-gender-cv": {
+      "primary": "assets/images/journal/03-clipforge-ai-video.webp",
+      "type": "conceptual-illustration",
+      "width": 1280,
+      "height": 720
+    },
+    "heart-disease-ai": {
+      "primary": "assets/images/journal/05-predictive-analytics.webp",
+      "type": "conceptual-illustration",
+      "width": 1280,
+      "height": 720
+    },
+    "netflix-clustering": {
+      "primary": "assets/images/journal/05-predictive-analytics.webp",
+      "type": "conceptual-illustration",
+      "width": 1280,
+      "height": 720
+    },
+    "agrisathi-smart-farming": {
+      "primary": "assets/images/journal/06-smart-farming-iot.webp",
+      "type": "conceptual-illustration",
+      "width": 1280,
+      "height": 720
+    },
+    "m2m-iot-communication": {
+      "primary": "assets/images/journal/07-m2m-networking.webp",
+      "type": "conceptual-illustration",
+      "width": 1280,
+      "height": 720
+    },
+    "developerzip-packaging": {
+      "primary": "assets/images/journal/04-cloud-deployment.webp",
+      "type": "conceptual-illustration",
+      "width": 1280,
+      "height": 720
+    },
+    "nayepankh-system": {
+      "primary": "assets/images/journal/08-software-architecture.webp",
+      "type": "conceptual-illustration",
+      "width": 1280,
+      "height": 720
+    },
+    "smartpark-algorithms": {
+      "primary": "assets/images/journal/09-intelligent-navigation.webp",
+      "type": "conceptual-illustration",
+      "width": 1280,
+      "height": 720
+    },
+    "btech-production-engineering": {
+      "primary": "images/avatar_square.webp",
+      "type": "verified-portrait",
+      "width": 800,
+      "height": 800
+    },
+    "open-source-journey": {
+      "primary": "images/software.webp",
+      "type": "verified-asset",
+      "width": 1000,
+      "height": 667
+    },
+    "edge-neural-networks": {
+      "primary": "assets/images/journal/10-edge-neural-networks.webp",
+      "type": "conceptual-illustration",
+      "width": 1280,
+      "height": 720
+    },
+    "wasm-data-science": {
+      "primary": "assets/images/journal/08-software-architecture.webp",
+      "type": "conceptual-illustration",
+      "width": 1280,
+      "height": 720
+    },
+    "python-etl-pipelines": {
+      "primary": "assets/images/journal/04-cloud-deployment.webp",
+      "type": "conceptual-illustration",
+      "width": 1280,
+      "height": 720
+    }
+  }
+}
