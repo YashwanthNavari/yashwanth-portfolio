@@ -1,0 +1,264 @@
+/* ==========================================================================
+   PREMIUM ENGINEERING CAREER TIMELINE
+   Dark Navy + Icy-Blue/Cyan Glassmorphism (#050B1B / #101B32)
+   ========================================================================== */
+
+.career-timeline-section {
+    background:
+        radial-gradient(ellipse at 14% 16%, rgba(59, 130, 246, 0.14), transparent 44%),
+        radial-gradient(ellipse at 86% 42%, rgba(6, 182, 212, 0.11), transparent 42%),
+        radial-gradient(ellipse at 25% 88%, rgba(16, 185, 129, 0.08), transparent 44%),
+        #050B1B;
+}
+
+/* Heading Reveal */
+.career-heading-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+                transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.career-heading-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Vertical Animated Timeline Track */
+.career-track-wrap {
+    position: relative;
+}
+
+.career-track-line {
+    position: absolute;
+    left: 11px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background: rgba(148, 163, 184, 0.16);
+    border-radius: 9999px;
+    overflow: hidden;
+}
+
+.career-track-progress {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #10B981 0%, #3B82F6 52%, #06B6D4 100%);
+    box-shadow: 0 0 16px rgba(59, 130, 246, 0.55);
+    transform-origin: top center;
+    transform: scaleY(0.15);
+    transition: transform 180ms ease-out;
+}
+
+@media (min-width: 768px) {
+    .career-track-line {
+        left: 15px;
+    }
+}
+
+/* Milestone Nodes */
+.career-milestone-node {
+    position: absolute;
+    left: 3px;
+    top: 26px;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: #050B1B;
+    border: 3px solid #3B82F6;
+    box-shadow: 0 0 18px rgba(59, 130, 246, 0.65);
+    z-index: 10;
+    transition: transform 260ms ease, box-shadow 260ms ease;
+}
+
+.career-milestone-node.is-featured {
+    border-color: #10B981;
+    background: #10B981;
+    box-shadow: 0 0 22px rgba(16, 185, 129, 0.85);
+}
+
+.career-milestone-node.is-research {
+    border-color: #06B6D4;
+    box-shadow: 0 0 18px rgba(6, 182, 212, 0.7);
+}
+
+@media (min-width: 768px) {
+    .career-milestone-node {
+        left: 7px;
+    }
+}
+
+/* Glassmorphic Experience Cards */
+.career-glass-card {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.055);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+        0 18px 48px rgba(2, 6, 23, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+        opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 260ms ease,
+        box-shadow 300ms ease,
+        background-color 260ms ease;
+}
+
+.career-glass-card.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.career-glass-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.09) 0%,
+        rgba(59, 130, 246, 0.03) 36%,
+        transparent 62%
+    );
+    pointer-events: none;
+    z-index: 1;
+}
+
+.career-glass-card > * {
+    position: relative;
+    z-index: 2;
+}
+
+.career-glass-card.is-featured {
+    background: linear-gradient(145deg, rgba(16, 27, 50, 0.86) 0%, rgba(10, 20, 40, 0.92) 100%);
+    border-color: rgba(16, 185, 129, 0.36);
+    box-shadow:
+        0 24px 60px rgba(2, 6, 23, 0.65),
+        0 0 36px rgba(16, 185, 129, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.career-glass-card.is-research {
+    background: linear-gradient(145deg, rgba(14, 24, 48, 0.78) 0%, rgba(10, 18, 36, 0.86) 100%);
+    border-color: rgba(6, 182, 212, 0.24);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .career-glass-card.is-visible:hover {
+        transform: translateY(-4px);
+        border-color: rgba(59, 130, 246, 0.45);
+        box-shadow:
+            0 26px 64px rgba(2, 6, 23, 0.72),
+            0 0 32px rgba(59, 130, 246, 0.14),
+            inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .career-glass-card.is-featured.is-visible:hover {
+        border-color: rgba(16, 185, 129, 0.6);
+    }
+
+    .career-glass-card.is-research.is-visible:hover {
+        border-color: rgba(6, 182, 212, 0.5);
+    }
+
+    .career-glass-card:hover .career-org-logo {
+        transform: scale(1.05);
+    }
+
+    .career-doc-btn:hover .career-doc-arrow {
+        transform: translateX(3px);
+    }
+}
+
+/* Organization Logo Container */
+.career-logo-frame {
+    width: 60px;
+    height: 60px;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    padding: 0.45rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    shrink: 0;
+    box-shadow: 0 8px 24px rgba(2, 6, 23, 0.35);
+    overflow: hidden;
+}
+
+.career-logo-frame.is-monogram {
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.18), rgba(59, 130, 246, 0.22));
+    border-color: rgba(6, 182, 212, 0.42);
+}
+
+.career-org-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Technology Pills & Document Buttons */
+.career-tech-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.78rem;
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    color: #E2E8F0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+
+.career-tech-pill:hover {
+    background: rgba(59, 130, 246, 0.14);
+    border-color: rgba(59, 130, 246, 0.38);
+    transform: translateY(-1px);
+}
+
+.career-doc-btn {
+    transition: all 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.career-doc-arrow {
+    transition: transform 200ms ease;
+}
+
+/* Experience Details Modal */
+.career-modal-backdrop {
+    background: rgba(5, 11, 27, 0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.career-modal-panel {
+    background: linear-gradient(145deg, #0D182F 0%, #071022 100%);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    box-shadow: 0 32px 80px rgba(2, 6, 23, 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .career-heading-reveal,
+    .career-glass-card {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .career-track-progress,
+    .career-milestone-node,
+    .career-org-logo,
+    .career-tech-pill,
+    .career-doc-btn,
+    .career-doc-arrow {
+        transition: none !important;
+    }
+}
