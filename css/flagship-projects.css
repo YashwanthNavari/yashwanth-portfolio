@@ -1,0 +1,249 @@
+/* ==========================================================================
+   THE FLAGSHIP COLLECTION — FEATURED PROJECTS SHOWCASE
+   Icy-White, Electric Blue & Cyan Aurora Glass + Deep Navy Artwork
+   ========================================================================== */
+
+.flagship-aurora-section {
+    background:
+        radial-gradient(ellipse at 12% 14%, rgba(37, 99, 235, 0.13), transparent 44%),
+        radial-gradient(ellipse at 88% 20%, rgba(6, 182, 212, 0.13), transparent 42%),
+        radial-gradient(ellipse at 50% 85%, rgba(59, 130, 246, 0.08), transparent 46%),
+        linear-gradient(180deg, #F5F9FF 0%, #EEF5FF 100%);
+}
+
+.dark .flagship-aurora-section {
+    background:
+        radial-gradient(ellipse at 12% 14%, rgba(37, 99, 235, 0.16), transparent 44%),
+        radial-gradient(ellipse at 88% 20%, rgba(6, 182, 212, 0.12), transparent 42%),
+        #08111F;
+}
+
+/* Heading Word Reveal & Gradient */
+.flagship-gradient-text {
+    background: linear-gradient(115deg, #08111F 0%, #1E3A8A 30%, #2563EB 60%, #06B6D4 88%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.dark .flagship-gradient-text {
+    background: linear-gradient(115deg, #F8FAFC 0%, #93C5FD 35%, #38BDF8 65%, #22D3EE 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.flagship-word-wrap {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: 0.06em;
+    margin-bottom: -0.06em;
+}
+
+.flagship-word-inner {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+        opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--fw-delay, 0ms);
+}
+
+.is-flagship-visible .flagship-word-inner {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Engineering Signal Strip */
+.flagship-signal-strip {
+    background: rgba(255, 255, 255, 0.62);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    box-shadow: 0 8px 28px rgba(37, 99, 235, 0.06);
+}
+
+.dark .flagship-signal-strip {
+    background: rgba(15, 23, 42, 0.72);
+    border-color: rgba(148, 163, 184, 0.2);
+}
+
+/* Flagship Glass Card */
+.flagship-glass-card {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.68);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.90);
+    box-shadow:
+        0 14px 42px rgba(37, 99, 235, 0.08),
+        0 4px 12px rgba(15, 23, 42, 0.03),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+        opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 260ms ease,
+        box-shadow 300ms ease;
+}
+
+.flagship-glass-card.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.flagship-glass-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.12) 32%, transparent 60%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.flagship-glass-card > * {
+    position: relative;
+    z-index: 2;
+}
+
+.dark .flagship-glass-card {
+    background: rgba(15, 23, 42, 0.76);
+    border-color: rgba(148, 163, 184, 0.2);
+    box-shadow: 0 16px 46px rgba(2, 6, 23, 0.5);
+}
+
+.flagship-artwork-img {
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+.flagship-arrow-shift {
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .flagship-glass-card.is-visible:hover {
+        transform: translateY(-5px);
+        border-color: rgba(37, 99, 235, 0.42);
+        box-shadow:
+            0 22px 54px rgba(37, 99, 235, 0.14),
+            0 6px 18px rgba(6, 182, 212, 0.10),
+            inset 0 1px 0 rgba(255, 255, 255, 0.98);
+    }
+
+    .flagship-glass-card:hover .flagship-artwork-img {
+        transform: scale(1.045);
+    }
+
+    .flagship-glass-card:hover .flagship-arrow-shift {
+        transform: translateX(4px);
+    }
+}
+
+/* Signature Hover Overlays (1 per flagship project) */
+.flagship-sig-overlay {
+    position: absolute;
+    inset: auto 0.75rem 0.75rem 0.75rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 0.85rem;
+    background: rgba(8, 17, 31, 0.84);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 260ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    z-index: 10;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .flagship-glass-card:hover .flagship-sig-overlay {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.flagship-timeline-bar {
+    height: 4px;
+    border-radius: 9999px;
+    background: rgba(148, 163, 184, 0.25);
+    overflow: hidden;
+    position: relative;
+}
+
+.flagship-timeline-highlight {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #2563EB, #06B6D4);
+}
+
+/* Tech Badges */
+.flagship-tech-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem 0.65rem;
+    border-radius: 9999px;
+    background: rgba(239, 246, 255, 0.85);
+    border: 1px solid rgba(191, 219, 254, 0.85);
+    color: #1E3A8A;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.flagship-tech-badge:hover {
+    background: #FFFFFF;
+    border-color: #2563EB;
+    transform: translateY(-1px);
+}
+
+.dark .flagship-tech-badge {
+    background: rgba(30, 41, 59, 0.85);
+    border-color: rgba(71, 85, 105, 0.7);
+    color: #93C5FD;
+}
+
+/* Modal */
+.flagship-modal-backdrop {
+    background: rgba(8, 17, 31, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.flagship-modal-panel {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(26px);
+    -webkit-backdrop-filter: blur(26px);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 32px 80px rgba(8, 17, 31, 0.35);
+}
+
+.dark .flagship-modal-panel {
+    background: rgba(15, 23, 42, 0.95);
+    border-color: rgba(56, 189, 248, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flagship-word-inner,
+    .flagship-glass-card {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .flagship-artwork-img,
+    .flagship-arrow-shift,
+    .flagship-sig-overlay,
+    .flagship-tech-badge {
+        transition: none !important;
+    }
+}

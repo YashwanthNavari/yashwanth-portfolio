@@ -85,6 +85,7 @@
     <link rel="stylesheet" href="css/assistant.css">
     <link rel="stylesheet" href="css/engineering-mindset.css">
     <link rel="stylesheet" href="css/career-timeline.css">
+    <link rel="stylesheet" href="css/flagship-projects.css">
     <script src="js/theme.js"></script>
     <style>
         :root {
@@ -1874,94 +1875,251 @@
 
 
             </div>
-        <!-- Featured Projects Section -->
-        <section class="w-full px-4 sm:px-10 py-16 bg-white dark:bg-[#0f172a]">
-            <div class="mx-auto max-w-7xl">
-                <div class="flex justify-between items-end mb-12">
-                    <div class="reveal">
-                        <h2 class="text-3xl font-bold text-[#172554] dark:text-white">Featured Projects</h2>
-                        <p class="mt-2 text-[#64748b] dark:text-[#94a3b8]">A selection of my recent work.</p>
+        <!-- THE FLAGSHIP COLLECTION: Featured Projects Showcase -->
+        <section id="flagship-projects" class="flagship-aurora-section w-full px-4 sm:px-8 lg:px-10 py-20 border-t border-blue-200/60 dark:border-slate-800 relative overflow-hidden">
+            <div class="mx-auto max-w-7xl relative z-10 flex flex-col gap-10">
+
+                <!-- Editorial Header -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                    <div class="space-y-4 max-w-3xl">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/75 dark:bg-slate-900/75 backdrop-blur-md border border-blue-200/80 dark:border-blue-800/60 text-blue-700 dark:text-cyan-400 text-[11px] font-black uppercase tracking-[0.2em]">
+                                <span class="size-1.5 rounded-full bg-cyan-500"></span>
+                                Flagship Projects
+                            </span>
+                            <span class="text-[11px] font-mono font-bold text-slate-500 dark:text-slate-400">
+                                THE FLAGSHIP COLLECTION / 001–003
+                            </span>
+                        </div>
+
+                        <h2 data-flagship-heading class="text-4xl sm:text-5xl font-black text-slate-900 dark:text-white font-display tracking-tight leading-[1.06]">
+                            <span class="flagship-word-wrap"><span class="flagship-word-inner" style="--fw-delay: 40ms;">Engineering</span></span>
+                            <span class="flagship-word-wrap"><span class="flagship-word-inner flagship-gradient-text" style="--fw-delay: 110ms;">Beyond</span></span>
+                            <span class="flagship-word-wrap"><span class="flagship-word-inner" style="--fw-delay: 180ms;">the</span></span>
+                            <span class="flagship-word-wrap"><span class="flagship-word-inner flagship-gradient-text" style="--fw-delay: 250ms;">Ordinary.</span></span>
+                        </h2>
+
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                            A collection of intelligent products, production-oriented systems, and engineering experiments built to solve meaningful problems.
+                        </p>
                     </div>
+
                     <a href="projects.html"
-                        class="hidden sm:flex items-center gap-1 text-primary font-bold hover:underline reveal">
-                        View All Projects <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                        class="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-blue-200/80 dark:border-slate-700 text-xs font-bold text-blue-700 dark:text-cyan-400 hover:border-blue-500 shadow-sm transition-all w-max shrink-0">
+                        <span>View All Projects</span>
+                        <svg class="size-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </a>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-
-                    <!-- Project 1: StrokeGuard.ai -->
-                    <a href="projects.html"
-                        class="reveal shimmer-border zoom-container group relative flex flex-col bg-white dark:bg-[#1c2333] rounded-xl border border-gray-200 dark:border-[#283045] overflow-hidden shadow-sm hover:shadow-xl hover:border-primary/50 transition-all duration-300 transform hover:-translate-y-2 h-full">
-                        <div class="w-full h-48 bg-gradient-to-br from-red-900 to-red-700 relative overflow-hidden shrink-0 flex items-center justify-center">
-                            <span class="material-symbols-outlined text-white/20 text-[120px]">monitor_heart</span>
-                            <div class="absolute bottom-4 left-4">
-                                <span class="px-2 py-1 bg-black/50 backdrop-blur text-xs font-bold text-white rounded border border-white/20">Machine Learning</span>
-                            </div>
-                        </div>
-                        <div class="p-6 flex flex-col gap-3">
-                            <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">StrokeGuard.ai</h3>
-                            <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">ML-based stroke risk prediction system that analyzes patient health data to classify stroke probability using ensemble models.</p>
-                            <div class="mt-auto flex flex-wrap gap-2 pt-4 border-t border-slate-100 dark:border-slate-800">
-                                <span class="inline-flex items-center rounded-full bg-violet-50 dark:bg-violet-900/20 px-2.5 py-0.5 text-xs font-semibold text-violet-700 dark:text-violet-300">Python</span>
-                                <span class="inline-flex items-center rounded-full bg-violet-50 dark:bg-violet-900/20 px-2.5 py-0.5 text-xs font-semibold text-violet-700 dark:text-violet-300">Scikit-learn</span>
-                                <span class="inline-flex items-center rounded-full bg-violet-50 dark:bg-violet-900/20 px-2.5 py-0.5 text-xs font-semibold text-violet-700 dark:text-violet-300">Random Forest</span>
-                            </div>
-                        </div>
-                    </a>
-
-                    <!-- Project 2: AgriSathi -->
-                    <a href="projects.html"
-                        class="reveal shimmer-border zoom-container group relative flex flex-col bg-white dark:bg-[#1c2333] rounded-xl border border-gray-200 dark:border-[#283045] overflow-hidden shadow-sm hover:shadow-xl hover:border-primary/50 transition-all duration-300 transform hover:-translate-y-2 h-full"
-                        style="transition-delay: 100ms;">
-                        <div class="w-full h-48 bg-gradient-to-br from-green-900 to-emerald-700 relative overflow-hidden shrink-0 flex items-center justify-center">
-                            <span class="material-symbols-outlined text-white/20 text-[120px]">eco</span>
-                            <div class="absolute bottom-4 left-4">
-                                <span class="px-2 py-1 bg-black/50 backdrop-blur text-xs font-bold text-white rounded border border-white/20">Machine Learning</span>
-                            </div>
-                        </div>
-                        <div class="p-6 flex flex-col gap-3">
-                            <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">AgriSathi – Smart Farmer Assistant</h3>
-                            <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">Intelligent recommendation system suggesting crops, fertilizers, and weather-based farming strategies using ML models.</p>
-                            <div class="mt-auto flex flex-wrap gap-2 pt-4 border-t border-slate-100 dark:border-slate-800">
-                                <span class="inline-flex items-center rounded-full bg-green-50 dark:bg-green-900/20 px-2.5 py-0.5 text-xs font-semibold text-green-700 dark:text-green-300">Python</span>
-                                <span class="inline-flex items-center rounded-full bg-green-50 dark:bg-green-900/20 px-2.5 py-0.5 text-xs font-semibold text-green-700 dark:text-green-300">Flask</span>
-                                <span class="inline-flex items-center rounded-full bg-green-50 dark:bg-green-900/20 px-2.5 py-0.5 text-xs font-semibold text-green-700 dark:text-green-300">Pandas</span>
-                            </div>
-                        </div>
-                    </a>
-
-                    <!-- Project 3: Hospital Management -->
-                    <a href="projects.html"
-                        class="reveal shimmer-border zoom-container group relative flex flex-col bg-white dark:bg-[#1c2333] rounded-xl border border-gray-200 dark:border-[#283045] overflow-hidden shadow-sm hover:shadow-xl hover:border-primary/50 transition-all duration-300 transform hover:-translate-y-2 h-full"
-                        style="transition-delay: 200ms;">
-                        <div class="w-full h-48 bg-gradient-to-br from-fuchsia-900 to-purple-700 relative overflow-hidden shrink-0 flex items-center justify-center">
-                            <span class="material-symbols-outlined text-white/20 text-[120px]">local_hospital</span>
-                            <div class="absolute bottom-4 left-4">
-                                <span class="px-2 py-1 bg-black/50 backdrop-blur text-xs font-bold text-white rounded border border-white/20">Web App</span>
-                            </div>
-                        </div>
-                        <div class="p-6 flex flex-col gap-3">
-                            <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Hospital Management System</h3>
-                            <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">End-to-end hospital platform managing patient records, doctor schedules, billing, and bed availability in real time.</p>
-                            <div class="mt-auto flex flex-wrap gap-2 pt-4 border-t border-slate-100 dark:border-slate-800">
-                                <span class="inline-flex items-center rounded-full bg-pink-50 dark:bg-pink-900/20 px-2.5 py-0.5 text-xs font-semibold text-pink-700 dark:text-pink-300">PHP</span>
-                                <span class="inline-flex items-center rounded-full bg-pink-50 dark:bg-pink-900/20 px-2.5 py-0.5 text-xs font-semibold text-pink-700 dark:text-pink-300">MySQL</span>
-                                <span class="inline-flex items-center rounded-full bg-pink-50 dark:bg-pink-900/20 px-2.5 py-0.5 text-xs font-semibold text-pink-700 dark:text-pink-300">JavaScript</span>
-                            </div>
-                        </div>
-                    </a>
-
+                <!-- Engineering Signal Strip -->
+                <div class="flagship-signal-strip rounded-2xl px-5 py-3 flex flex-wrap items-center justify-between gap-3 text-[10.5px] font-mono font-bold uppercase tracking-[0.16em] text-slate-600 dark:text-slate-300">
+                    <span>Product Engineering</span>
+                    <span class="text-blue-400 hidden sm:inline">·</span>
+                    <span>System Architecture</span>
+                    <span class="text-blue-400 hidden sm:inline">·</span>
+                    <span>AI Integration</span>
+                    <span class="text-blue-400 hidden sm:inline">·</span>
+                    <span>Automation</span>
+                    <span class="text-blue-400 hidden sm:inline">·</span>
+                    <span>Deployment Intelligence</span>
                 </div>
 
-                <div class="mt-8 text-center sm:hidden">
-                    <a href="projects.html"
-                        class="inline-flex items-center gap-1 text-primary font-bold hover:underline">
-                        View All Projects <span class="material-symbols-outlined text-lg">arrow_forward</span>
-                    </a>
+                <!-- Three Flagship Project Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 items-stretch">
+
+                    <!-- 01 / CLIPFORGE AI -->
+                    <article class="flagship-glass-card rounded-3xl flex flex-col justify-between overflow-hidden">
+                        <div class="relative aspect-video bg-[#08111F] overflow-hidden">
+                            <img src="assets/images/flagship/01-clipforge-ai.webp"
+                                 alt="Conceptual 3D illustration of ClipForge AI video timeline and audio waveform processing"
+                                 width="1280" height="720" loading="lazy" decoding="async"
+                                 class="flagship-artwork-img w-full h-full object-cover" />
+                            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-cyan-300">
+                                    01 / CLIPFORGE
+                                </span>
+                                <span class="px-2.5 py-1 rounded-full bg-blue-600/90 text-white text-[10px] font-black uppercase tracking-wider">
+                                    Feature-Complete MVP
+                                </span>
+                            </div>
+                            <!-- Signature Hover: Video Timeline & Highlight Segments -->
+                            <div class="flagship-sig-overlay space-y-1.5">
+                                <div class="flex items-center justify-between text-[10px] font-mono text-cyan-300">
+                                    <span>HIGHLIGHT TIMELINE</span>
+                                    <span>VAD + WHISPER</span>
+                                </div>
+                                <div class="flagship-timeline-bar">
+                                    <div class="flagship-timeline-highlight" style="left: 12%; width: 22%;"></div>
+                                    <div class="flagship-timeline-highlight" style="left: 48%; width: 18%;"></div>
+                                    <div class="flagship-timeline-highlight" style="left: 74%; width: 16%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-5">
+                            <div class="space-y-3">
+                                <span class="text-[10.5px] font-black uppercase tracking-[0.16em] text-blue-600 dark:text-cyan-400 block">
+                                    AI Video Intelligence
+                                </span>
+                                <h3 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">ClipForge AI</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    Transforming long-form video content into short-form clips using faster-whisper speech transcription, Silero VAD, and FFmpeg segmentation.
+                                </p>
+                                <div class="flex flex-wrap gap-1.5 pt-1">
+                                    <span class="flagship-tech-badge">Python</span>
+                                    <span class="flagship-tech-badge">FastAPI</span>
+                                    <span class="flagship-tech-badge">Next.js 15</span>
+                                    <span class="flagship-tech-badge">faster-whisper</span>
+                                    <span class="flagship-tech-badge">FFmpeg</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-blue-200/60 dark:border-slate-800 flex items-center justify-between gap-3">
+                                <button type="button" data-flagship-open="clipforge"
+                                    class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 dark:text-cyan-400 hover:text-blue-700 cursor-pointer">
+                                    <span>Explore Project</span>
+                                    <svg class="size-3.5 flagship-arrow-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                </button>
+                                <a href="https://github.com/YashwanthNavari/ClipForge-AI" target="_blank" rel="noopener noreferrer"
+                                   class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-[11px] font-bold transition-colors">
+                                    GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 02 / SUPPORTSPHERE AI -->
+                    <article class="flagship-glass-card rounded-3xl flex flex-col justify-between overflow-hidden">
+                        <div class="relative aspect-video bg-[#08111F] overflow-hidden">
+                            <img src="assets/images/flagship/02-supportsphere-ai.webp"
+                                 alt="Conceptual 3D illustration of SupportSphere AI conversational multi-agent and knowledge graph system"
+                                 width="1280" height="720" loading="lazy" decoding="async"
+                                 class="flagship-artwork-img w-full h-full object-cover" />
+                            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-cyan-300">
+                                    02 / SUPPORTSPHERE
+                                </span>
+                                <span class="px-2.5 py-1 rounded-full bg-emerald-600/90 text-white text-[10px] font-black uppercase tracking-wider">
+                                    Deployed
+                                </span>
+                            </div>
+                            <!-- Signature Hover: Connected AI-Agent & Knowledge Nodes -->
+                            <div class="flagship-sig-overlay flex items-center justify-between text-[10px] font-mono text-cyan-300">
+                                <span class="flex items-center gap-1.5"><span class="size-2 rounded-full bg-cyan-400"></span>TRIAGE AGENT</span>
+                                <span class="text-blue-400">──</span>
+                                <span class="flex items-center gap-1.5"><span class="size-2 rounded-full bg-blue-400"></span>KB GRAPH</span>
+                                <span class="text-blue-400">──</span>
+                                <span class="flex items-center gap-1.5"><span class="size-2 rounded-full bg-emerald-400"></span>STREAM</span>
+                            </div>
+                        </div>
+
+                        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-5">
+                            <div class="space-y-3">
+                                <span class="text-[10.5px] font-black uppercase tracking-[0.16em] text-blue-600 dark:text-cyan-400 block">
+                                    Intelligent Customer Support
+                                </span>
+                                <h3 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">SupportSphere AI</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    Intelligent customer-support platform combining conversational AI, multi-agent workflows, automated inquiry classification, and analytics.
+                                </p>
+                                <div class="flex flex-wrap gap-1.5 pt-1">
+                                    <span class="flagship-tech-badge">TypeScript</span>
+                                    <span class="flagship-tech-badge">React</span>
+                                    <span class="flagship-tech-badge">Python</span>
+                                    <span class="flagship-tech-badge">REST APIs</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-blue-200/60 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                                <button type="button" data-flagship-open="supportsphere"
+                                    class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 dark:text-cyan-400 hover:text-blue-700 cursor-pointer">
+                                    <span>Explore Project</span>
+                                    <svg class="size-3.5 flagship-arrow-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                </button>
+                                <div class="flex items-center gap-2">
+                                    <a href="https://support-sphere-ai-flax.vercel.app" target="_blank" rel="noopener noreferrer"
+                                       class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 text-white text-[11px] font-bold hover:opacity-95 transition-opacity">
+                                        Live Demo
+                                    </a>
+                                    <a href="https://github.com/YashwanthNavari/SupportSphere-AI" target="_blank" rel="noopener noreferrer"
+                                       class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-[11px] font-bold transition-colors">
+                                        GitHub
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 03 / DEPLOYPULSE -->
+                    <article class="flagship-glass-card md:col-span-2 lg:col-span-1 rounded-3xl flex flex-col justify-between overflow-hidden">
+                        <div class="relative aspect-video bg-[#08111F] overflow-hidden">
+                            <img src="assets/images/flagship/03-deploypulse.webp"
+                                 alt="Conceptual 3D illustration of DeployPulse CI/CD deployment pipeline and failure diagnostics"
+                                 width="1280" height="720" loading="lazy" decoding="async"
+                                 class="flagship-artwork-img w-full h-full object-cover" />
+                            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-cyan-300">
+                                    03 / DEPLOYPULSE
+                                </span>
+                                <span class="px-2.5 py-1 rounded-full bg-blue-600/90 text-white text-[10px] font-black uppercase tracking-wider">
+                                    Feature-Complete MVP
+                                </span>
+                            </div>
+                            <!-- Signature Hover: Deployment Pipeline Diagnostic Stages -->
+                            <div class="flagship-sig-overlay flex items-center justify-between text-[10px] font-mono text-slate-200">
+                                <span class="text-emerald-400">BUILD ✓</span>
+                                <span class="text-slate-500">→</span>
+                                <span class="text-cyan-300">RULES ✓</span>
+                                <span class="text-slate-500">→</span>
+                                <span class="text-blue-400">LOCAL AI DIAG</span>
+                            </div>
+                        </div>
+
+                        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-5">
+                            <div class="space-y-3">
+                                <span class="text-[10.5px] font-black uppercase tracking-[0.16em] text-blue-600 dark:text-cyan-400 block">
+                                    DevOps &amp; Engineering Intelligence
+                                </span>
+                                <h3 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">DeployPulse</h3>
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                    Intelligent DevOps platform analyzing CI/CD deployment failures using deterministic rule-based diagnostics and locally hosted AI.
+                                </p>
+                                <div class="flex flex-wrap gap-1.5 pt-1">
+                                    <span class="flagship-tech-badge">TypeScript</span>
+                                    <span class="flagship-tech-badge">CI/CD</span>
+                                    <span class="flagship-tech-badge">Local AI</span>
+                                    <span class="flagship-tech-badge">DevOps</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-blue-200/60 dark:border-slate-800 flex items-center justify-between gap-3">
+                                <button type="button" data-flagship-open="deploypulse"
+                                    class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 dark:text-cyan-400 hover:text-blue-700 cursor-pointer">
+                                    <span>Explore Project</span>
+                                    <svg class="size-3.5 flagship-arrow-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                </button>
+                                <a href="https://github.com/YashwanthNavari/deploypulse-devops" target="_blank" rel="noopener noreferrer"
+                                   class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-[11px] font-bold transition-colors">
+                                    GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
                 </div>
             </div>
         </section>
+
+        <!-- Flagship Project Detail Modal -->
+        <div id="flagship-detail-modal" class="flagship-modal-backdrop fixed inset-0 z-[120] hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Flagship Project Details">
+            <div class="flagship-modal-panel relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl p-6 sm:p-8">
+                <button id="flagship-modal-close" type="button" aria-label="Close project details"
+                    class="sticky top-0 float-right z-20 size-9 rounded-full bg-slate-900/10 dark:bg-white/10 hover:bg-slate-900/20 dark:hover:bg-white/20 flex items-center justify-center text-slate-700 dark:text-slate-200 cursor-pointer transition-colors">
+                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+                <div id="flagship-modal-body"></div>
+            </div>
+        </div>
 
         <!-- Open to Opportunities CTA -->
         <section id="contact" class="w-full px-4 sm:px-10 py-24 bg-gradient-to-br from-blue-900 via-indigo-900 to-slate-900 border-t border-slate-800 text-center relative overflow-hidden">
@@ -2495,6 +2653,7 @@
     </script>
     <script src="js/engineering-mindset.js" defer></script>
     <script src="js/career-timeline.js" defer></script>
+    <script src="js/flagship-projects.js" defer></script>
 </body>
 
 </html>
