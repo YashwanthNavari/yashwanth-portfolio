@@ -86,6 +86,7 @@
             nodes.set(d.id, {
                 id: d.id,
                 kind: 'domain',
+                domIdx: idx,
                 label: d.short,
                 fullLabel: d.label,
                 desc: d.description,
@@ -296,21 +297,26 @@
 
             // Edges layer
             const edgeLayer = el('g', { id: 'tree-edges-layer' });
-            edges.forEach((e) => {
+            edges.forEach((e, idx) => {
                 const n1 = nodes.get(e.from);
                 const n2 = nodes.get(e.to);
                 if (!n1 || !n2) return;
+                const dStr = curvedPath(n1.x, n1.y, n2.x, n2.y);
                 const pathEl = el('path', {
-                    d: curvedPath(n1.x, n1.y, n2.x, n2.y),
+                    id: `tree-edge-${idx}`,
+                    d: dStr,
                     class: 'tree-edge',
                     'data-from': e.from,
                     'data-to': e.to,
                     'data-color': e.color || '#C89B54'
                 });
                 edgeLayer.appendChild(pathEl);
-                edgeEls.push({ el: pathEl, from: e.from, to: e.to, color: e.color || '#C89B54' });
+                edgeEls.push({ id: `tree-edge-${idx}`, d: dStr, el: pathEl, from: e.from, to: e.to, color: e.color || '#C89B54' });
             });
             svgEl.appendChild(edgeLayer);
+
+            // Travelling energy pulses layer (reusable, populated only for active lit paths)
+            svgEl.appendChild(el('g', { id: 'tree-energy-layer', 'pointer-events': 'none' }));
 
             // Nodes layer
             const nodeLayer = el('g', { id: 'tree-nodes-layer' });
@@ -325,10 +331,26 @@
 
                 if (n.kind === 'identity') {
                     g.appendChild(el('circle', {
-                        cx: n.x, cy: n.y, r: n.r + 7,
-                        fill: 'none', stroke: '#C89B54', 'stroke-width': 1.5, 'stroke-dasharray': '5 4',
-                        class: 'tree-node-shape'
+                        cx: n.x, cy: n.y, r: n.r + 16,
+                        fill: 'rgba(200, 155, 84, 0.12)',
+                        class: 'tree-center-halo'
                     }));
+                    g.appendChild(el('circle', {
+                        cx: n.x, cy: n.y, r: n.r + 9,
+                        fill: 'none', stroke: '#C89B54', 'stroke-width': 1.5, 'stroke-dasharray': '6 5',
+                        class: 'tree-center-orbit-ring'
+                    }));
+                    // Orbiting particles around central identity
+                    const orbitGroup = el('g', { class: 'tree-center-orbit-dots' });
+                    [0, (Math.PI * 2) / 3, (Math.PI * 4) / 3].forEach((oa) => {
+                        orbitGroup.appendChild(el('circle', {
+                            cx: (n.x + (n.r + 9) * Math.cos(oa)).toFixed(1),
+                            cy: (n.y + (n.r + 9) * Math.sin(oa)).toFixed(1),
+                            r: 2.6,
+                            fill: '#FDE68A'
+                        }));
+                    });
+                    g.appendChild(orbitGroup);
                     g.appendChild(el('circle', {
                         cx: n.x, cy: n.y, r: n.r,
                         fill: '#14161D', stroke: '#C89B54', 'stroke-width': 2.5,
@@ -341,13 +363,13 @@
                         preserveAspectRatio: 'xMidYMid slice'
                     }));
                     const titleTxt = el('text', {
-                        x: n.x, y: n.y + n.r + 20,
+                        x: n.x, y: n.y + n.r + 22,
                         'text-anchor': 'middle', fill: '#F5F1E9',
                         'font-family': 'Outfit, sans-serif', 'font-size': '13', 'font-weight': '800', 'letter-spacing': '1.2'
                     });
                     titleTxt.textContent = n.label;
                     const subTxt = el('text', {
-                        x: n.x, y: n.y + n.r + 35,
+                        x: n.x, y: n.y + n.r + 37,
                         'text-anchor': 'middle', fill: '#C89B54',
                         'font-family': 'Inter, sans-serif', 'font-size': '10', 'font-weight': '700', 'letter-spacing': '2'
                     });
@@ -355,12 +377,18 @@
                     g.appendChild(titleTxt);
                     g.appendChild(subTxt);
                 } else if (n.kind === 'domain') {
+                    g.style.setProperty('--dom-idx', String(n.domIdx || 0));
+                    g.appendChild(el('circle', {
+                        cx: n.x, cy: n.y, r: n.r + 8,
+                        fill: n.color, opacity: '0.2',
+                        class: 'tree-node-halo'
+                    }));
                     g.appendChild(el('polygon', {
                         points: hexPoints(n.x, n.y, n.r),
-                        fill: '#14161D',
+                        fill: 'rgba(20, 22, 29, 0.88)',
                         stroke: n.color,
                         'stroke-width': 2.4,
-                        class: 'tree-node-shape'
+                        class: 'tree-node-shape tree-domain-breathe'
                     }));
                     const codeTxt = el('text', {
                         x: n.x, y: n.y + 4,
@@ -377,9 +405,14 @@
                     g.appendChild(codeTxt);
                     g.appendChild(lbl);
                 } else if (n.kind === 'project') {
+                    g.appendChild(el('circle', {
+                        cx: n.x, cy: n.y, r: n.r + 6,
+                        fill: '#C89B54', opacity: '0.22',
+                        class: 'tree-node-halo'
+                    }));
                     g.appendChild(el('polygon', {
                         points: diamondPoints(n.x, n.y, n.r),
-                        fill: '#231D16',
+                        fill: 'rgba(35, 29, 22, 0.92)',
                         stroke: '#C89B54',
                         'stroke-width': 2,
                         class: 'tree-node-shape'
@@ -394,8 +427,13 @@
                 } else {
                     const strokeCol = n.status === 'MASTERED' ? '#34D399' : n.status === 'EXPLORING' ? '#7DD3FC' : n.color;
                     g.appendChild(el('circle', {
+                        cx: n.x, cy: n.y, r: n.r + 6,
+                        fill: strokeCol, opacity: '0.22',
+                        class: 'tree-node-halo'
+                    }));
+                    g.appendChild(el('circle', {
                         cx: n.x, cy: n.y, r: n.r,
-                        fill: '#151821',
+                        fill: 'rgba(21, 24, 33, 0.9)',
                         stroke: strokeCol,
                         'stroke-width': 2,
                         'stroke-dasharray': n.status === 'EXPLORING' ? '3 2' : null,
@@ -436,17 +474,45 @@
 
         function refreshHighlights() {
             const hi = getHighlightedSet();
+            const litEdges = [];
             edgeEls.forEach((edge) => {
                 const lit = !hi || (hi.has(edge.from) && hi.has(edge.to));
                 edge.el.classList.toggle('is-lit', Boolean(hi && lit));
                 edge.el.classList.toggle('is-dimmed', Boolean(hi && !lit));
                 edge.el.style.stroke = (hi && lit) ? edge.color : '';
+                if (hi && lit) litEdges.push(edge);
             });
             nodeEls.forEach((g, id) => {
                 const lit = !hi || hi.has(id);
                 g.classList.toggle('is-selected', id === selectedId);
                 g.classList.toggle('is-dimmed', Boolean(hi && !lit));
             });
+
+            // Render reusable SVG <animateMotion> energy pulses along lit paths
+            const energyLayer = svgEl ? svgEl.querySelector('#tree-energy-layer') : null;
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (energyLayer) {
+                energyLayer.innerHTML = '';
+                if (!reducedMotion && litEdges.length) {
+                    litEdges.slice(0, 14).forEach((edge, idx) => {
+                        const dur = (2.1 + (idx % 4) * 0.45).toFixed(2) + 's';
+                        const begin = ((idx % 5) * 0.28).toFixed(2) + 's';
+                        const pulse = el('circle', {
+                            r: idx % 2 === 0 ? '3.4' : '2.6',
+                            fill: '#FDE68A',
+                            opacity: '0.92'
+                        });
+                        const motion = el('animateMotion', {
+                            dur,
+                            begin,
+                            repeatCount: 'indefinite',
+                            path: edge.d
+                        });
+                        pulse.appendChild(motion);
+                        energyLayer.appendChild(pulse);
+                    });
+                }
+            }
         }
 
         // SVG Pan & Zoom
@@ -923,6 +989,19 @@
 
         buildSvgTree();
         selectNode('tech-python');
+
+        // Pause SVG animateMotion pulses when Skill Tree is outside the viewport
+        if (svgEl && 'IntersectionObserver' in window && typeof svgEl.pauseAnimations === 'function') {
+            const io = new IntersectionObserver((entries) => {
+                if (!entries[0]) return;
+                if (entries[0].isIntersecting) {
+                    if (typeof svgEl.unpauseAnimations === 'function') svgEl.unpauseAnimations();
+                } else {
+                    svgEl.pauseAnimations();
+                }
+            }, { threshold: 0.05 });
+            io.observe(svgEl);
+        }
     }
 
     if (document.readyState === 'loading') {

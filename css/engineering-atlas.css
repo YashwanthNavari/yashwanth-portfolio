@@ -1,12 +1,43 @@
-/* THE ENGINEERING SKILL TREE — Dark Cinematic Bronze & Ivory Environment */
+/* THE ENGINEERING SKILL TREE — Premium Frosted Glass & Living Nodes */
 .skill-tree-shell {
-    background: radial-gradient(circle at 50% 42%, #191B23 0%, #0E1016 65%, #08090D 100%);
-    border: 1px solid rgba(200, 155, 84, 0.28);
+    position: relative;
+    overflow: hidden;
+    background: rgba(16, 18, 24, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 28px;
     color: #F5F1E9;
     box-shadow:
-        0 28px 70px rgba(10, 12, 18, 0.34),
-        inset 0 1px 0 rgba(245, 241, 233, 0.1);
+        0 28px 75px rgba(8, 10, 16, 0.42),
+        0 8px 24px rgba(200, 155, 84, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+@supports (backdrop-filter: blur(24px)) or (-webkit-backdrop-filter: blur(24px)) {
+    .skill-tree-shell {
+        background: rgba(16, 18, 24, 0.82);
+        backdrop-filter: blur(24px) saturate(145%);
+        -webkit-backdrop-filter: blur(24px) saturate(145%);
+    }
+}
+
+.skill-tree-shell::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.09) 0%,
+        rgba(255, 255, 255, 0.02) 26%,
+        transparent 55%
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+.skill-tree-shell > * {
+    position: relative;
+    z-index: 1;
 }
 
 .tree-mode-btn {
@@ -18,19 +49,20 @@
     text-transform: uppercase;
     color: #A8A29E;
     border: 1px solid transparent;
-    transition: all 200ms ease;
+    transition: all 220ms cubic-bezier(0.22, 1, 0.36, 1);
     cursor: pointer;
 }
 
 .tree-mode-btn:hover {
     color: #F5F1E9;
-    background: rgba(245, 241, 233, 0.08);
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.12);
 }
 
 .tree-mode-btn.is-active {
     background: linear-gradient(135deg, #C89B54 0%, #9E7436 100%);
     color: #0D0E12;
-    box-shadow: 0 6px 20px rgba(200, 155, 84, 0.28);
+    box-shadow: 0 6px 20px rgba(200, 155, 84, 0.3);
 }
 
 .tree-pathway-pill {
@@ -38,23 +70,27 @@
     border-radius: 9999px;
     font-size: 0.72rem;
     font-weight: 700;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(200, 155, 84, 0.24);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     color: #D6D3D1;
-    transition: all 200ms ease;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: all 220ms cubic-bezier(0.22, 1, 0.36, 1);
     cursor: pointer;
     white-space: nowrap;
 }
 
 .tree-pathway-pill:hover {
-    border-color: rgba(200, 155, 84, 0.65);
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(200, 155, 84, 0.6);
     color: #F5F1E9;
 }
 
 .tree-pathway-pill.is-active {
-    background: rgba(200, 155, 84, 0.2);
+    background: rgba(200, 155, 84, 0.22);
     border-color: #C89B54;
     color: #FDE68A;
+    box-shadow: 0 4px 16px rgba(200, 155, 84, 0.18);
 }
 
 .tree-svg-stage {
@@ -62,12 +98,13 @@
     height: 660px;
     border-radius: 22px;
     background:
-        radial-gradient(circle at 50% 50%, rgba(200, 155, 84, 0.09) 0%, transparent 52%),
+        radial-gradient(circle at 50% 50%, rgba(200, 155, 84, 0.10) 0%, rgba(37, 99, 235, 0.04) 36%, transparent 62%),
         linear-gradient(to right, rgba(245, 241, 233, 0.025) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(245, 241, 233, 0.025) 1px, transparent 1px),
-        #0A0B0F;
+        rgba(9, 10, 14, 0.88);
     background-size: 100% 100%, 48px 48px, 48px 48px, 100% 100%;
-    border: 1px solid rgba(200, 155, 84, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
     overflow: hidden;
     touch-action: none;
 }
@@ -94,58 +131,138 @@
     fill: none;
     stroke: rgba(200, 155, 84, 0.22);
     stroke-width: 1.5;
-    transition: opacity 280ms ease, stroke 280ms ease, stroke-width 280ms ease;
+    transition: opacity 300ms ease, stroke 300ms ease, stroke-width 300ms ease;
 }
 
 .tree-edge.is-dimmed {
-    opacity: 0.12;
+    opacity: 0.11;
 }
 
 .tree-edge.is-lit {
-    stroke-width: 2.6;
-    opacity: 1;
-    stroke-dasharray: 7 5;
-    animation: treeFlow 1.8s linear infinite;
+    stroke-width: 2.5;
+    opacity: 0.95;
+    stroke-dasharray: 8 5;
+    animation: treeFlow 2.1s linear infinite;
 }
 
 @keyframes treeFlow {
     to {
-        stroke-dashoffset: -24;
+        stroke-dashoffset: -26;
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .tree-edge.is-lit {
-        animation: none;
-        stroke-dasharray: none;
+/* Central Identity Living Animations */
+.tree-center-orbit-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: treeOrbitSpin 40s linear infinite;
+}
+
+.tree-center-orbit-dots {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: treeOrbitSpin 18s linear infinite reverse;
+}
+
+.tree-center-halo {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: treeCenterBreath 5.5s ease-in-out infinite;
+}
+
+@keyframes treeOrbitSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes treeCenterBreath {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.65;
+    }
+    50% {
+        transform: scale(1.09);
+        opacity: 1;
+    }
+}
+
+/* Domain Staggered Breathing Animation */
+.tree-domain-breathe {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: treeDomainBreath 6s ease-in-out infinite;
+    animation-delay: calc(var(--dom-idx, 0) * -0.85s);
+}
+
+@keyframes treeDomainBreath {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.92;
+    }
+    50% {
+        transform: scale(1.045);
+        opacity: 1;
     }
 }
 
 .tree-node {
     cursor: pointer;
-    transition: opacity 260ms ease;
+    transition: opacity 280ms ease;
 }
 
 .tree-node.is-dimmed {
-    opacity: 0.22;
+    opacity: 0.2;
 }
 
 .tree-node-shape {
-    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), stroke-width 220ms ease;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), stroke-width 240ms ease, filter 240ms ease;
     transform-box: fill-box;
     transform-origin: center;
 }
 
+.tree-node-halo {
+    opacity: 0;
+    transition: opacity 240ms ease, transform 240ms ease;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.tree-node:hover .tree-node-halo,
+.tree-node.is-selected .tree-node-halo {
+    opacity: 0.55;
+    transform: scale(1.18);
+}
+
 .tree-node:hover .tree-node-shape,
 .tree-node.is-selected .tree-node-shape {
-    transform: scale(1.12);
+    transform: scale(1.14);
 }
 
 .tree-inspector {
-    background: rgba(18, 20, 27, 0.92);
-    border: 1px solid rgba(200, 155, 84, 0.26);
+    position: relative;
+    overflow: hidden;
+    background: rgba(20, 23, 31, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 22px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: opacity 220ms ease, border-color 240ms ease;
+}
+
+@supports (backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px)) {
+    .tree-inspector {
+        backdrop-filter: blur(20px) saturate(140%);
+        -webkit-backdrop-filter: blur(20px) saturate(140%);
+    }
+}
+
+.tree-inspector::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.07) 0%, transparent 45%);
+    pointer-events: none;
 }
 
 .tree-status-badge {
@@ -184,11 +301,11 @@
 }
 
 .tree-prog-card {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(200, 155, 84, 0.22);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 16px;
     padding: 0.9rem 1.05rem;
-    transition: transform 200ms ease, border-color 200ms ease, background-color 200ms ease;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, background-color 220ms ease;
     cursor: pointer;
     text-align: left;
 }
@@ -196,8 +313,8 @@
 .tree-prog-card:hover,
 .tree-prog-card.is-selected {
     transform: translateY(-2px);
-    border-color: #C89B54;
-    background: rgba(200, 155, 84, 0.1);
+    border-color: rgba(200, 155, 84, 0.75);
+    background: rgba(200, 155, 84, 0.12);
 }
 
 .tree-search-dropdown {
@@ -209,7 +326,20 @@
     max-height: 280px;
     overflow-y: auto;
     border-radius: 16px;
-    background: #14161D;
+    background: rgba(20, 22, 29, 0.95);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     border: 1px solid rgba(200, 155, 84, 0.35);
     box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tree-edge.is-lit,
+    .tree-center-orbit-ring,
+    .tree-center-orbit-dots,
+    .tree-center-halo,
+    .tree-domain-breathe {
+        animation: none !important;
+        stroke-dasharray: none;
+    }
 }
