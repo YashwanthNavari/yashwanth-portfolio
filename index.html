@@ -87,6 +87,7 @@
     <link rel="stylesheet" href="css/career-timeline.css">
     <link rel="stylesheet" href="css/flagship-projects.css">
     <link rel="stylesheet" href="css/contact-glass.css">
+    <link rel="stylesheet" href="css/featured-insights.css">
     <script src="js/theme.js"></script>
     <style>
         :root {
@@ -2280,67 +2281,148 @@
         </div>
     </dialog>
 
-        <!-- Featured Insights (Blog Teaser) -->
-        <section id="featured-insights" class="w-full relative py-24 px-6 sm:px-10 bg-slate-50 dark:bg-[#020617] overflow-hidden">
-            <div class="max-w-7xl mx-auto relative z-10">
-                <div class="flex justify-between items-end mb-12 reveal">
-                    <div>
-                        <span class="mb-2 text-sm font-black uppercase tracking-widest text-primary flex items-center gap-2">
-                            <span class="material-symbols-outlined text-[18px]">article</span> Intellectual Property
-                        </span>
-                        <h2 class="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white font-display">
-                            Featured <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-emerald-500">Insights</span>
+        <!-- Featured Insights: Premium Engineering Editorial Showcase -->
+        <section id="featured-insights" class="insights-aurora-section w-full relative py-24 px-4 sm:px-8 lg:px-10 border-t border-blue-200/60 dark:border-slate-800 overflow-hidden">
+            <div class="max-w-7xl mx-auto relative z-10 flex flex-col gap-12">
+
+                <!-- Editorial Header -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                    <div class="space-y-3.5 max-w-3xl">
+                        <div class="insights-fade-up inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/75 dark:bg-slate-900/75 backdrop-blur-md border border-blue-200/80 dark:border-blue-800/60 text-blue-700 dark:text-cyan-400 text-[11px] font-black uppercase tracking-[0.2em]" style="--if-delay: 40ms;">
+                            <span class="size-1.5 rounded-full bg-cyan-500"></span>
+                            Engineering Knowledge / Field Notes
+                        </div>
+
+                        <h2 class="text-4xl sm:text-5xl font-black text-[#101827] dark:text-white font-display tracking-tight leading-[1.06]">
+                            <span class="insights-word-wrap"><span class="insights-word-inner" style="--iw-delay: 60ms;">Featured</span></span>
+                            <span class="insights-word-wrap"><span class="insights-word-inner text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#06B6D4]" style="--iw-delay: 140ms;">Insights</span></span>
                         </h2>
+
+                        <p class="insights-fade-up text-sm sm:text-base text-[#64748B] dark:text-slate-400 leading-relaxed" style="--if-delay: 180ms;">
+                            Technical discoveries, engineering decisions, and architectural explorations from projects built through experimentation and execution.
+                        </p>
                     </div>
-                    <a href="blog.html" class="hidden sm:flex items-center gap-2 text-slate-500 hover:text-primary transition-colors font-bold group">
-                        Read All Articles <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+
+                    <a href="blog.html"
+                        class="insights-fade-up group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-blue-200/80 dark:border-slate-700 text-xs font-bold text-[#2563EB] dark:text-cyan-400 hover:border-[#2563EB] shadow-sm transition-all w-max shrink-0" style="--if-delay: 220ms;">
+                        <span>Explore Engineering Journal</span>
+                        <svg class="size-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </a>
                 </div>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 card-stagger-group">
-                    <!-- Article 1 -->
-                    <a href="blog.html" class="group stagger-card relative rounded-3xl overflow-hidden bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-2xl transition-all duration-500 flex flex-col h-full">
-                        <div class="h-60 w-full overflow-hidden relative">
-                            <div class="absolute inset-0 bg-gradient-to-t from-[#0f172a]/90 to-transparent z-10"></div>
-                            <img src="images/certs/patent.webp" onerror="this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop'" alt="IoT Patent" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" loading="lazy" decoding="async">
-                            <div class="absolute bottom-4 left-6 z-20">
-                                <span class="px-3 py-1 text-[10px] font-black uppercase tracking-widest bg-amber-500 text-white rounded-full shadow-lg">Hardware & IoT</span>
+
+                <!-- Asymmetric Two-Column Editorial Composition -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+
+                    <!-- LEFT (7 cols): Flagship Patent Case Study -->
+                    <a href="article.html?slug=iot-design-patent" data-insights-card
+                       class="lg:col-span-7 insights-glass-card rounded-3xl flex flex-col justify-between overflow-hidden group">
+                        <div class="relative bg-gradient-to-br from-[#08111F] via-[#0F1E36] to-[#13294B] p-6 sm:p-7">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full bg-blue-600/90 text-white text-[10px] font-black uppercase tracking-widest">
+                                    Hardware &amp; IoT
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-cyan-300 text-[10px] font-mono font-bold">
+                                    <svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                    Govt. of India · Design No. 470097-001
+                                </span>
+                            </div>
+                            <div class="rounded-2xl overflow-hidden bg-white/5 border border-white/15 p-2.5 shadow-2xl">
+                                <img src="images/certs/patent.webp"
+                                     alt="Government of India Design Patent Certificate No. 470097-001 for IoT Connectivity Device"
+                                     width="1200" height="850" loading="lazy" decoding="async"
+                                     class="insights-card-img w-full h-60 sm:h-72 object-contain rounded-xl" />
                             </div>
                         </div>
-                        <div class="p-8 flex flex-col flex-grow">
-                            <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-primary transition-colors font-display leading-snug">The Journey to a Design Patent: Building an IoT Connectivity Device</h3>
-                            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6 flex-grow">An inside look at the problem-solving, architectural design, and ultimate recognition by the Government of India for hardware innovation.</p>
-                            <div class="flex items-center text-sm font-bold text-primary mt-auto">
-                                Read Case Study <span class="material-symbols-outlined ml-1 text-lg group-hover:translate-x-1 transition-transform">arrow_right_alt</span>
+
+                        <div class="p-7 sm:p-8 flex-1 flex flex-col justify-between gap-5">
+                            <div class="space-y-3">
+                                <div class="flex flex-wrap items-center gap-2 text-[10.5px] font-mono font-bold uppercase tracking-wider text-[#64748B] dark:text-slate-400">
+                                    <span class="text-[#2563EB] dark:text-cyan-400">Engineering Case Study</span>
+                                    <span>·</span>
+                                    <span>Design Patent</span>
+                                    <span>·</span>
+                                    <span>Aug 19, 2025</span>
+                                </div>
+                                <h3 class="text-2xl sm:text-3xl font-black text-[#101827] dark:text-white font-display leading-snug group-hover:text-[#2563EB] dark:group-hover:text-cyan-400 transition-colors">
+                                    The Journey to a Design Patent: Building an IoT Connectivity Device
+                                </h3>
+                                <p class="text-sm text-[#64748B] dark:text-slate-300 leading-relaxed">
+                                    An inside look at the problem-solving, architectural design, and ultimate recognition by the Government of India for hardware innovation.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-blue-200/60 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-[#2563EB] dark:text-cyan-400">
+                                <span>Read Case Study</span>
+                                <svg class="size-4 insights-arrow-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                             </div>
                         </div>
                     </a>
 
-                    <!-- Article 2 -->
-                    <a href="blog.html" class="group stagger-card relative rounded-3xl overflow-hidden bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 shadow-md hover:shadow-2xl transition-all duration-500 flex flex-col h-full">
-                        <div class="h-60 w-full overflow-hidden relative bg-slate-100 dark:bg-[#1e293b]">
-                            <div class="absolute inset-0 bg-gradient-to-t from-[#0f172a]/90 to-transparent z-10"></div>
-                            <div class="w-full h-full bg-gradient-to-br from-indigo-900 to-primary flex items-center justify-center transform group-hover:scale-105 transition-transform duration-700">
-                                <span class="material-symbols-outlined text-white/20 text-[100px]">hub</span>
-                            </div>
-                            <div class="absolute bottom-4 left-6 z-20">
-                                <span class="px-3 py-1 text-[10px] font-black uppercase tracking-widest bg-emerald-500 text-white rounded-full shadow-lg">AI & Machine Learning</span>
+                    <!-- RIGHT (5 cols): NeuroVision Technical Deep Dive -->
+                    <a href="article.html?slug=neurovision-architecture" data-insights-card
+                       class="lg:col-span-5 insights-glass-card rounded-3xl flex flex-col justify-between overflow-hidden group" style="transition-delay: 90ms;">
+                        <div class="relative aspect-video bg-[#08111F] overflow-hidden">
+                            <img src="assets/images/journal/02-surface-ai-cv.webp"
+                                 alt="Conceptual 3D illustration of NeuroVision computer vision architecture and model inference pipelines"
+                                 width="1280" height="720" loading="lazy" decoding="async"
+                                 class="insights-card-img w-full h-full object-cover" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#08111F]/80 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-3 left-4">
+                                <span class="px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-cyan-400/30 text-cyan-300 text-[10px] font-black uppercase tracking-widest">
+                                    AI &amp; Machine Learning
+                                </span>
                             </div>
                         </div>
-                        <div class="p-8 flex flex-col flex-grow">
-                            <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-3 group-hover:text-primary transition-colors font-display leading-snug">Behind the Architecture of NeuroVision</h3>
-                            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6 flex-grow">Breaking down the deep learning models, data pipeline strategies, and low-latency optimizations used to build my computer vision platform.</p>
-                            <div class="flex items-center text-sm font-bold text-primary mt-auto">
-                                Read Technical Deep Dive <span class="material-symbols-outlined ml-1 text-lg group-hover:translate-x-1 transition-transform">arrow_right_alt</span>
+
+                        <div class="p-7 sm:p-8 flex-1 flex flex-col justify-between gap-5">
+                            <div class="space-y-3">
+                                <div class="flex flex-wrap items-center gap-2 text-[10.5px] font-mono font-bold uppercase tracking-wider text-[#64748B] dark:text-slate-400">
+                                    <span class="text-[#2563EB] dark:text-cyan-400">Technical Deep Dive</span>
+                                    <span>·</span>
+                                    <span>Computer Vision</span>
+                                    <span>·</span>
+                                    <span>System Architecture</span>
+                                </div>
+                                <h3 class="text-2xl font-black text-[#101827] dark:text-white font-display leading-snug group-hover:text-[#2563EB] dark:group-hover:text-cyan-400 transition-colors">
+                                    Behind the Architecture of NeuroVision
+                                </h3>
+                                <p class="text-sm text-[#64748B] dark:text-slate-300 leading-relaxed">
+                                    Breaking down the deep learning models, data pipeline strategies, and low-latency optimizations used to build my computer vision platform.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-blue-200/60 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-[#2563EB] dark:text-cyan-400">
+                                <span>Read Technical Deep Dive</span>
+                                <svg class="size-4 insights-arrow-shift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                             </div>
                         </div>
                     </a>
+
                 </div>
-                <div class="mt-8 text-center sm:hidden">
-                    <a href="blog.html" class="inline-flex items-center gap-2 text-primary font-bold">
-                        View All Articles <span class="material-symbols-outlined">arrow_forward</span>
+
+                <!-- Engineering Journal Index -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <a href="blog.html" class="insights-index-card rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3 group">
+                        <div>
+                            <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-[#2563EB] dark:text-cyan-400 block">01 · Architecture &amp; Engineering</span>
+                            <span class="text-sm font-black text-[#101827] dark:text-white mt-0.5 block">5 Published Articles</span>
+                        </div>
+                        <svg class="size-4 text-[#64748B] group-hover:text-[#2563EB] group-hover:translate-x-1 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </a>
+                    <a href="blog.html" class="insights-index-card rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3 group">
+                        <div>
+                            <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-[#2563EB] dark:text-cyan-400 block">02 · AI &amp; Machine Learning</span>
+                            <span class="text-sm font-black text-[#101827] dark:text-white mt-0.5 block">5 Published Articles</span>
+                        </div>
+                        <svg class="size-4 text-[#64748B] group-hover:text-[#2563EB] group-hover:translate-x-1 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </a>
+                    <a href="blog.html" class="insights-index-card rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3 group">
+                        <div>
+                            <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-[#2563EB] dark:text-cyan-400 block">03 · Hardware &amp; Innovation</span>
+                            <span class="text-sm font-black text-[#101827] dark:text-white mt-0.5 block">3 Published Articles</span>
+                        </div>
+                        <svg class="size-4 text-[#64748B] group-hover:text-[#2563EB] group-hover:translate-x-1 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </a>
                 </div>
+
             </div>
         </section>
 
@@ -2693,6 +2775,7 @@
     <script src="js/career-timeline.js" defer></script>
     <script src="js/flagship-projects.js" defer></script>
     <script src="js/contact-glass.js" defer></script>
+    <script src="js/featured-insights.js" defer></script>
 </body>
 
 </html>

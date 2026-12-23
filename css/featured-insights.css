@@ -1,0 +1,186 @@
+/* ==========================================================================
+   FEATURED INSIGHTS — PREMIUM ENGINEERING EDITORIAL SHOWCASE
+   Icy-White (#F5F9FF/#EEF5FF) + Electric Blue (#2563EB) + Cyan (#06B6D4)
+   ========================================================================== */
+
+.insights-aurora-section {
+    background:
+        radial-gradient(ellipse at 14% 18%, rgba(37, 99, 235, 0.12), transparent 44%),
+        radial-gradient(ellipse at 88% 22%, rgba(6, 182, 212, 0.12), transparent 42%),
+        linear-gradient(180deg, #F5F9FF 0%, #EEF5FF 100%);
+}
+
+.dark .insights-aurora-section {
+    background:
+        radial-gradient(ellipse at 14% 18%, rgba(37, 99, 235, 0.16), transparent 44%),
+        radial-gradient(ellipse at 88% 22%, rgba(6, 182, 212, 0.12), transparent 42%),
+        #050B1B;
+}
+
+/* Word-by-Word Heading Reveal */
+.insights-word-wrap {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: 0.06em;
+    margin-bottom: -0.06em;
+}
+
+.insights-word-inner {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+        opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--iw-delay, 0ms);
+}
+
+.insights-aurora-section.is-insights-visible .insights-word-inner {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.insights-fade-up {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+        opacity 520ms ease var(--if-delay, 120ms),
+        transform 520ms cubic-bezier(0.22, 1, 0.36, 1) var(--if-delay, 120ms);
+}
+
+.insights-aurora-section.is-insights-visible .insights-fade-up {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Editorial Glass Card */
+.insights-glass-card {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.68);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+        0 16px 45px rgba(30, 64, 175, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+        opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 260ms ease,
+        box-shadow 300ms ease;
+}
+
+.insights-aurora-section.is-insights-visible .insights-glass-card {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Specular Reflection + Cursor-Responsive Glow */
+.insights-glass-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.1) 34%, transparent 60%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.insights-glass-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 30%),
+        rgba(37, 99, 235, 0.09),
+        transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 260ms ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.insights-glass-card > * {
+    position: relative;
+    z-index: 2;
+}
+
+.dark .insights-glass-card {
+    background: rgba(15, 23, 42, 0.76);
+    border-color: rgba(148, 163, 184, 0.2);
+    box-shadow: 0 18px 50px rgba(2, 6, 23, 0.5);
+}
+
+.insights-card-img {
+    transition: transform 440ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+.insights-arrow-shift {
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .insights-aurora-section.is-insights-visible .insights-glass-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(37, 99, 235, 0.42);
+        box-shadow:
+            0 22px 56px rgba(30, 64, 175, 0.14),
+            0 6px 18px rgba(6, 182, 212, 0.10),
+            inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    }
+
+    .insights-glass-card:hover::after {
+        opacity: 1;
+    }
+
+    .insights-glass-card:hover .insights-card-img {
+        transform: scale(1.045);
+    }
+
+    .insights-glass-card:hover .insights-arrow-shift {
+        transform: translateX(4px);
+    }
+}
+
+/* Index Pills */
+.insights-index-card {
+    background: rgba(255, 255, 255, 0.58);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.insights-index-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(37, 99, 235, 0.38);
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.09);
+}
+
+.dark .insights-index-card {
+    background: rgba(15, 23, 42, 0.72);
+    border-color: rgba(148, 163, 184, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .insights-word-inner,
+    .insights-fade-up,
+    .insights-glass-card {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .insights-card-img,
+    .insights-arrow-shift,
+    .insights-index-card {
+        transition: none !important;
+    }
+}
