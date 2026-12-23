@@ -1,0 +1,234 @@
+/* ==========================================================================
+   INTELLECTUAL PROPERTY SHOWCASE — DESIGN REGISTRATION 470097-001
+   Icy-Blue & White Glassmorphism + Certificate Spotlight + Lightbox
+   ========================================================================== */
+
+.ip-glass-showcase {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    box-shadow:
+        0 20px 60px rgba(37, 99, 235, 0.08),
+        0 4px 16px rgba(15, 23, 42, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+@supports (backdrop-filter: blur(26px)) or (-webkit-backdrop-filter: blur(26px)) {
+    .ip-glass-showcase {
+        background: rgba(255, 255, 255, 0.68);
+        backdrop-filter: blur(26px) saturate(165%);
+        -webkit-backdrop-filter: blur(26px) saturate(165%);
+    }
+}
+
+.ip-glass-showcase::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.64) 0%, rgba(239, 246, 255, 0.14) 36%, transparent 62%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.ip-glass-showcase > * {
+    position: relative;
+    z-index: 2;
+}
+
+.dark .ip-glass-showcase {
+    background: rgba(15, 23, 42, 0.78);
+    border-color: rgba(148, 163, 184, 0.22);
+    box-shadow: 0 24px 64px rgba(2, 6, 23, 0.55);
+}
+
+/* Word-by-Word Reveal */
+.ip-word-wrap {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+}
+
+.ip-word-inner {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+        opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--ipw-delay, 0ms);
+}
+
+.is-ip-visible .ip-word-inner {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.ip-fade-up {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+        opacity 520ms ease var(--ipf-delay, 120ms),
+        transform 520ms cubic-bezier(0.22, 1, 0.36, 1) var(--ipf-delay, 120ms);
+}
+
+.is-ip-visible .ip-fade-up {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Certificate Glass Frame + 3D Tilt + Spotlight */
+.ip-cert-stage {
+    perspective: 1100px;
+}
+
+.ip-cert-frame {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow:
+        0 18px 48px rgba(37, 99, 235, 0.14),
+        0 4px 12px rgba(15, 23, 42, 0.06),
+        inset 0 1px 0 #FFFFFF;
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+    transition:
+        opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 240ms ease,
+        box-shadow 280ms ease;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.is-ip-visible .ip-cert-frame {
+    opacity: 1;
+    transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(0) scale(1);
+}
+
+.dark .ip-cert-frame {
+    background: rgba(15, 23, 42, 0.9);
+    border-color: rgba(56, 189, 248, 0.28);
+}
+
+.ip-cert-reflection {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        260px circle at var(--refl-x, 50%) var(--refl-y, 20%),
+        rgba(255, 255, 255, 0.35),
+        transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 220ms ease;
+    pointer-events: none;
+    z-index: 10;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .ip-cert-frame:hover {
+        border-color: rgba(37, 99, 235, 0.52);
+        box-shadow:
+            0 24px 60px rgba(37, 99, 235, 0.22),
+            0 0 28px rgba(6, 182, 212, 0.16),
+            inset 0 1px 0 #FFFFFF;
+    }
+
+    .ip-cert-frame:hover .ip-cert-reflection {
+        opacity: 1;
+    }
+
+    .ip-cert-frame:hover .ip-spotlight-pill {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ip-spotlight-pill {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 240ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Verification Tooltip */
+.ip-verify-wrap {
+    position: relative;
+}
+
+.ip-verify-tooltip {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    width: max-content;
+    max-width: 260px;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.75rem;
+    background: rgba(8, 17, 31, 0.92);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: #F8FAFC;
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease, transform 200ms ease;
+    z-index: 30;
+}
+
+.ip-verify-wrap:hover .ip-verify-tooltip,
+.ip-verify-wrap:focus-within .ip-verify-tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Metadata Glass Panel */
+.ip-meta-panel {
+    background: rgba(255, 255, 255, 0.76);
+    border: 1px solid rgba(203, 213, 225, 0.65);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.dark .ip-meta-panel {
+    background: rgba(15, 23, 42, 0.72);
+    border-color: rgba(148, 163, 184, 0.2);
+}
+
+/* Restrained Gold & Blue Achievement Strip */
+.ip-achievement-strip {
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.08) 0%, rgba(37, 99, 235, 0.08) 50%, rgba(6, 182, 212, 0.08) 100%);
+    border: 1px solid rgba(217, 119, 6, 0.28);
+}
+
+.dark .ip-achievement-strip {
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.12) 0%, rgba(37, 99, 235, 0.12) 100%);
+    border-color: rgba(245, 158, 11, 0.35);
+}
+
+/* Fullscreen Lightbox */
+.ip-lightbox-backdrop {
+    background: rgba(5, 11, 27, 0.86);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ip-word-inner,
+    .ip-fade-up,
+    .ip-cert-frame {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .ip-cert-reflection,
+    .ip-spotlight-pill,
+    .ip-verify-tooltip {
+        transition: none !important;
+    }
+}
