@@ -1,0 +1,202 @@
+/* ==========================================================================
+   ENGINEERING IMPACT — SIGNATURE METRICS EXPERIENCE
+   4 Individual Aurora Glass Modules + Progress Rings + Animated Counters
+   ========================================================================== */
+
+/* Word-by-Word Heading Reveal (Progressive Enhancement) */
+.impact-word-wrap {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+}
+
+.impact-word-inner {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+        opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--imw-delay, 0ms);
+}
+
+.is-impact-visible .impact-word-inner {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Individual Floating Glass Module */
+.impact-glass-module {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+        0 14px 40px rgba(37, 99, 235, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+        opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 260ms ease,
+        box-shadow 300ms ease;
+}
+
+@supports (backdrop-filter: blur(24px)) or (-webkit-backdrop-filter: blur(24px)) {
+    .impact-glass-module {
+        background: rgba(255, 255, 255, 0.62);
+        backdrop-filter: blur(24px) saturate(170%);
+        -webkit-backdrop-filter: blur(24px) saturate(170%);
+    }
+}
+
+.is-impact-visible .impact-glass-module {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.impact-glass-module::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.12) 34%, transparent 60%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.impact-glass-module::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+        260px circle at var(--ix, 50%) var(--iy, 25%),
+        var(--impact-glow, rgba(37, 99, 235, 0.10)),
+        transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 240ms ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.impact-glass-module > * {
+    position: relative;
+    z-index: 2;
+}
+
+.dark .impact-glass-module {
+    background: rgba(15, 23, 42, 0.74);
+    border-color: rgba(148, 163, 184, 0.22);
+    box-shadow: 0 16px 44px rgba(2, 6, 23, 0.45);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .is-impact-visible .impact-glass-module:hover {
+        transform: translateY(-5px);
+        border-color: var(--impact-border, rgba(37, 99, 235, 0.45));
+        box-shadow:
+            0 20px 50px var(--impact-glow, rgba(37, 99, 235, 0.14)),
+            inset 0 1px 0 rgba(255, 255, 255, 0.98);
+    }
+
+    .impact-glass-module:hover::after {
+        opacity: 1;
+    }
+
+    .impact-glass-module:hover .impact-icon-core {
+        transform: scale(1.08) rotate(3deg);
+    }
+}
+
+.impact-glass-module:focus-visible {
+    outline: 2px solid #2563EB;
+    outline-offset: 3px;
+}
+
+/* Top Accent Bar per Module */
+.impact-top-accent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+    z-index: 3;
+}
+
+.is-impact-visible .impact-top-accent {
+    transform: scaleX(1);
+}
+
+/* Animated Progress Ring Around Each Icon */
+.impact-ring-wrap {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.impact-ring-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.impact-ring-track {
+    fill: none;
+    stroke: rgba(148, 163, 184, 0.22);
+    stroke-width: 2.5;
+}
+
+.impact-ring-progress {
+    fill: none;
+    stroke-width: 2.75;
+    stroke-linecap: round;
+    stroke-dasharray: 163.36;
+    stroke-dashoffset: 163.36;
+    transition: stroke-dashoffset 1150ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+}
+
+.is-impact-visible .impact-ring-progress {
+    stroke-dashoffset: var(--ring-target, 28);
+}
+
+.impact-icon-core {
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .impact-word-inner,
+    .impact-glass-module {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .impact-top-accent {
+        transform: scaleX(1) !important;
+        transition: none !important;
+    }
+
+    .impact-ring-progress {
+        stroke-dashoffset: var(--ring-target, 28) !important;
+        transition: none !important;
+    }
+}
