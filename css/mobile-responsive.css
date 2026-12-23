@@ -1,0 +1,164 @@
+/* ==========================================================================
+   MOBILE RESPONSIVENESS & USABILITY OPTIMIZATIONS (<= 900px ONLY)
+   Desktop & laptop (>= 901px) remain 100% visually unchanged.
+   ========================================================================== */
+
+@media (max-width: 900px) {
+    html,
+    body {
+        max-width: 100%;
+        overflow-x: clip;
+    }
+
+    main,
+    section,
+    article,
+    header,
+    footer {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* Prevent 100vw wrappers from triggering horizontal scrollbars */
+    .skills-ribbon-wrap {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    /* Ensure images and SVGs never overflow containers */
+    img,
+    svg,
+    video,
+    canvas {
+        max-width: 100%;
+    }
+
+    /* Code blocks scroll internally instead of expanding viewport */
+    pre,
+    code {
+        max-width: 100%;
+    }
+
+    /* Engineering Neural Atlas (skills.html) tablet/mobile fit */
+    .skill-tree-shell {
+        border-radius: 20px;
+    }
+
+    .tree-mode-btn,
+    .tree-pathway-pill {
+        min-height: 40px;
+    }
+}
+
+@media (max-width: 639px) {
+    /* 1. Compact Mobile Navigation Pill */
+    #main-nav-header.liquid-glass-nav {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+        padding-top: 0.45rem;
+        padding-bottom: 0.45rem;
+        max-width: calc(100vw - 20px);
+    }
+
+    #main-nav-header .sound-toggle,
+    #main-nav-header #mobile-menu-btn {
+        min-width: 36px;
+        min-height: 36px;
+    }
+
+    .mobile-nav-link {
+        min-height: 44px;
+    }
+
+    /* 2. Hero Mobile Scaling & Orbit Containment */
+    #hero-section h1.hero-name-font {
+        font-size: clamp(1.7rem, 7.2vw, 2.35rem);
+        line-height: 1.14;
+    }
+
+    #hero-section .hero-portrait-float {
+        width: min(272px, 74vw);
+        height: min(272px, 74vw);
+    }
+
+    #hero-section .hero-orbit-badge {
+        padding: 0.5rem;
+        border-radius: 0.85rem;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+
+    #hero-section .hero-orbit-badge svg {
+        width: 1.35rem;
+        height: 1.35rem;
+    }
+
+    /* Keep floating orbit badges inside viewport on 320px–430px */
+    #hero-section [title="PyTorch"] {
+        right: 2% !important;
+    }
+
+    #hero-section [title="Python"] {
+        left: 2% !important;
+    }
+
+    /* 3. Engineering Mindset Folder Float */
+    .folder-float-stage {
+        overflow: hidden;
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+
+    .folder-float-trigger {
+        width: min(228px, 80vw);
+        height: 138px;
+    }
+
+    .folder-front {
+        height: 112px;
+        padding: 0.85rem 1rem;
+    }
+
+    /* 4. Career Timeline Mobile Compacting */
+    .career-track-wrap {
+        padding-left: 1.85rem;
+    }
+
+    .career-logo-frame {
+        width: 48px;
+        height: 48px;
+        border-radius: 0.85rem;
+    }
+
+    /* 5. Contact & Featured Insights Mobile Touch Targets */
+    .contact-glass-panel {
+        padding: 2rem 1.25rem;
+    }
+
+    .contact-action-btn {
+        width: 100%;
+        min-height: 46px;
+    }
+
+    /* 6. Mobile Glass & Animation Performance */
+    .journal-glass-surface,
+    .mindset-glass-card,
+    .flagship-glass-card,
+    .impact-glass-module,
+    .ip-glass-showcase,
+    .career-glass-card {
+        backdrop-filter: blur(12px) saturate(135%);
+        -webkit-backdrop-filter: blur(12px) saturate(135%);
+    }
+
+    /* 7. Small Phone (320px–374px) Extra Guard */
+    @media (max-width: 374px) {
+        .hero-social-pill {
+            padding-left: 0.65rem;
+            padding-right: 0.65rem;
+            font-size: 0.7rem;
+        }
+    }
+}

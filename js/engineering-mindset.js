@@ -218,9 +218,11 @@
 
                 noteItems.forEach((item) => {
                     if (!item.body) return;
+                    const halfW = (item.el.offsetWidth || 120) / 2 + 8;
+                    const halfH = (item.el.offsetHeight || 30) / 2 + 6;
                     if (isOpen) {
-                        const tx = Math.max(70, Math.min(curW - 70, item.spec.xPct * curW));
-                        const ty = Math.max(22, Math.min(curH - 96, item.spec.yPct * curH));
+                        const tx = Math.max(halfW, Math.min(curW - halfW, item.spec.xPct * curW));
+                        const ty = Math.max(halfH, Math.min(curH - 96, item.spec.yPct * curH));
                         item.constraint.pointA.x = tx;
                         item.constraint.pointA.y = ty;
                     } else {

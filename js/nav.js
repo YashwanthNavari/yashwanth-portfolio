@@ -3,12 +3,18 @@
  * Implements Reference Image 1 (Let's Connect Curved CTA) and Reference Image 2 (Pink-to-Lavender Glass Pill).
  */
 document.addEventListener("DOMContentLoaded", () => {
-    // 0. Ensure Liquid Glass Navigation CSS is loaded on every page
+    // 0. Ensure Liquid Glass Navigation CSS & Mobile Responsive CSS are loaded on every page
     if (!document.querySelector('link[href*="liquid-glass-nav.css"]')) {
         const link = document.createElement("link");
         link.rel = "stylesheet";
         link.href = "css/liquid-glass-nav.css";
         document.head.appendChild(link);
+    }
+    if (!document.querySelector('link[href*="mobile-responsive.css"]')) {
+        const mLink = document.createElement("link");
+        mLink.rel = "stylesheet";
+        mLink.href = "css/mobile-responsive.css";
+        document.head.appendChild(mLink);
     }
 
     // 1. Determine the current active page
@@ -43,16 +49,16 @@ document.addEventListener("DOMContentLoaded", () => {
             <header id="main-nav-header" class="liquid-glass-nav pointer-events-auto flex items-center justify-between rounded-full px-3.5 sm:px-6 py-2 sm:py-2.5 w-full max-w-[76rem] select-none">
                 
                 <!-- Brand / Logo Section: Navari Yashwanth Reddy / SOFTWARE ENGINEER -->
-                <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group shrink-0 pl-0.5 select-none" aria-label="Navari Yashwanth Reddy - Software Engineer">
+                <a href="index.html" class="flex items-center gap-2 sm:gap-3 group min-w-0 shrink sm:shrink-0 pl-0.5 select-none" aria-label="Navari Yashwanth Reddy - Software Engineer">
                     <div class="relative shrink-0">
                         <img src="images/avatar_circle.webp" onerror="this.src='https://github.com/YashwanthNavari.png'" alt="Navari Yashwanth Reddy - Software Engineer" class="liquid-avatar-ring size-8 sm:size-9 rounded-full object-cover group-hover:scale-105">
                         <span class="absolute -bottom-0.5 -right-0.5 size-2 sm:size-2.5 bg-emerald-500 ring-2 ring-white dark:ring-slate-900 rounded-full animate-pulse" title="Available for Roles"></span>
                     </div>
-                    <div class="flex flex-col justify-center shrink-0">
-                        <span class="font-bold text-xs sm:text-[13.5px] tracking-tight text-[#08111F] dark:text-white font-sans group-hover:text-blue-700 dark:group-hover:text-cyan-400 transition-colors leading-tight">
+                    <div class="flex flex-col justify-center min-w-0">
+                        <span class="font-bold text-[12px] sm:text-[13.5px] tracking-tight text-[#08111F] dark:text-white font-sans group-hover:text-blue-700 dark:group-hover:text-cyan-400 transition-colors leading-tight truncate">
                             Navari Yashwanth Reddy
                         </span>
-                        <span class="text-[8.5px] sm:text-[9px] font-semibold text-[#5A6E85] dark:text-slate-400 uppercase tracking-wider font-sans leading-none pt-0.5">
+                        <span class="text-[8px] sm:text-[9px] font-semibold text-[#5A6E85] dark:text-slate-400 uppercase tracking-wider font-sans leading-none pt-0.5 truncate">
                             SOFTWARE ENGINEER
                         </span>
                     </div>
@@ -74,9 +80,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 </nav>
 
                 <!-- Right Action Section (Let's Connect Curved CTA) -->
-                <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-                    <!-- Let's Connect Button with Curved Divider & Upward-Right Arrow -->
-                    <a href="contact.html" class="lets-connect-btn liquid-connect-btn group relative inline-flex items-center rounded-full overflow-hidden hover:scale-[1.02] active:scale-[0.98] select-none text-decoration-none shrink-0" style="height: 38px; max-height: 38px; min-height: 38px; box-sizing: border-box;">
+                <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                    <!-- Let's Connect Button with Curved Divider & Upward-Right Arrow (hidden on <640px; accessible inside mobile drawer) -->
+                    <a href="contact.html" class="lets-connect-btn liquid-connect-btn group relative hidden sm:inline-flex items-center rounded-full overflow-hidden hover:scale-[1.02] active:scale-[0.98] select-none text-decoration-none shrink-0" style="height: 38px; max-height: 38px; min-height: 38px; box-sizing: border-box;">
                         <!-- Main Label Area -->
                         <span class="relative z-10 pl-4 sm:pl-5 pr-2.5 sm:pr-3 text-white font-medium text-xs sm:text-[13px] tracking-wide whitespace-nowrap shrink-0 flex items-center h-full">
                             Let's Connect
@@ -104,7 +110,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     </button>
 
                     <!-- Mobile/Tablet Menu Hamburger Button -->
-                    <button id="mobile-menu-btn" type="button" class="lg:hidden liquid-icon-btn size-8.5 sm:size-9 rounded-full flex items-center justify-center text-[#0A192F] active:scale-95" aria-label="Toggle navigation menu" title="Open Navigation Menu">
+                    <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden liquid-icon-btn size-9 rounded-full flex items-center justify-center text-[#0A192F] active:scale-95" aria-label="Toggle navigation menu" title="Open Navigation Menu">
                         <span class="material-symbols-outlined text-[20px]" id="mobile-menu-btn-icon">menu</span>
                     </button>
                 </div>
@@ -117,7 +123,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <div id="mobile-menu-backdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-md transition-opacity duration-300 opacity-0 cursor-pointer"></div>
 
             <!-- Slide-in Navigation Panel -->
-            <div id="mobile-menu-panel" class="liquid-mobile-panel relative z-10 w-full max-w-[340px] sm:max-w-[380px] h-full shadow-2xl flex flex-col justify-between p-5 sm:p-6 translate-x-full transition-transform duration-300 ease-out overflow-y-auto">
+            <div id="mobile-menu-panel" class="liquid-mobile-panel relative z-10 w-[88vw] max-w-[340px] sm:max-w-[380px] h-full shadow-2xl flex flex-col justify-between p-5 sm:p-6 translate-x-full transition-transform duration-300 ease-out overflow-y-auto rounded-l-3xl">
                 
                 <!-- Drawer Top Bar -->
                 <div>
@@ -337,6 +343,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (mobileBtnIcon) {
             mobileBtnIcon.textContent = 'close';
         }
+        if (mobileBtn) {
+            mobileBtn.setAttribute('aria-expanded', 'true');
+        }
+        if (closeBtn) {
+            setTimeout(() => closeBtn.focus(), 60);
+        }
 
         document.body.style.overflow = 'hidden';
     }
@@ -362,6 +374,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (mobileBtnIcon) {
             mobileBtnIcon.textContent = 'menu';
+        }
+        if (mobileBtn) {
+            mobileBtn.setAttribute('aria-expanded', 'false');
+            mobileBtn.focus();
         }
 
         document.body.style.overflow = '';
