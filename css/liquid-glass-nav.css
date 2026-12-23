@@ -1,0 +1,250 @@
+/* ==========================================================================
+   PREMIUM LIQUID GLASS NAVIGATION
+   Translucent icy-white glass pill, subtle blue refraction & layered depth
+   ========================================================================== */
+
+/* 1. Main Floating Glass Container */
+#main-nav-header.liquid-glass-nav {
+    position: relative;
+    background: rgba(242, 248, 255, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    box-shadow:
+        0 8px 35px rgba(37, 99, 235, 0.09),
+        0 2px 10px rgba(15, 23, 42, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96),
+        inset 0 -1px 0 rgba(191, 219, 254, 0.35);
+    transition:
+        background-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 320ms ease,
+        box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+        backdrop-filter 320ms ease;
+}
+
+@supports (backdrop-filter: blur(28px)) or (-webkit-backdrop-filter: blur(28px)) {
+    #main-nav-header.liquid-glass-nav {
+        background: rgba(242, 248, 255, 0.62);
+        backdrop-filter: blur(28px) saturate(180%);
+        -webkit-backdrop-filter: blur(28px) saturate(180%);
+    }
+
+    #main-nav-header.liquid-glass-nav.scrolled {
+        background: rgba(246, 250, 255, 0.82);
+        backdrop-filter: blur(34px) saturate(195%);
+        -webkit-backdrop-filter: blur(34px) saturate(195%);
+        border-color: rgba(255, 255, 255, 0.95);
+        box-shadow:
+            0 14px 44px rgba(37, 99, 235, 0.13),
+            0 4px 14px rgba(15, 23, 42, 0.05),
+            inset 0 1px 0 rgba(255, 255, 255, 0.98),
+            inset 0 -1px 0 rgba(147, 197, 253, 0.35);
+    }
+}
+
+/* Fallback when backdrop-filter is unsupported */
+@supports not ((backdrop-filter: blur(28px)) or (-webkit-backdrop-filter: blur(28px))) {
+    #main-nav-header.liquid-glass-nav.scrolled {
+        background: rgba(245, 249, 255, 0.94);
+    }
+}
+
+/* Subtle static upper-edge white highlight & faint blue internal refraction */
+#main-nav-header.liquid-glass-nav::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.62) 0%,
+        rgba(239, 246, 255, 0.14) 48%,
+        rgba(219, 234, 254, 0.12) 100%
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+#main-nav-header.liquid-glass-nav > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* Dark Mode Liquid Glass */
+.dark #main-nav-header.liquid-glass-nav {
+    background: rgba(15, 23, 42, 0.68);
+    border-color: rgba(148, 163, 184, 0.24);
+    box-shadow:
+        0 10px 36px rgba(2, 6, 23, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.dark #main-nav-header.liquid-glass-nav.scrolled {
+    background: rgba(10, 17, 32, 0.86);
+    border-color: rgba(56, 189, 248, 0.28);
+}
+
+.dark #main-nav-header.liquid-glass-nav::before {
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.08) 0%,
+        transparent 55%
+    );
+}
+
+/* 2. Profile Identity Avatar & Halo */
+.liquid-avatar-ring {
+    box-shadow:
+        0 0 0 2px rgba(255, 255, 255, 0.92),
+        0 0 14px rgba(37, 99, 235, 0.18);
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 240ms ease;
+}
+
+.group:hover .liquid-avatar-ring {
+    box-shadow:
+        0 0 0 2px rgba(255, 255, 255, 0.98),
+        0 0 18px rgba(37, 99, 235, 0.30);
+}
+
+/* 3. Desktop Navigation Links & Sliding Luminous Indicator */
+.liquid-nav-links {
+    position: relative;
+}
+
+.liquid-nav-link {
+    position: relative;
+    padding: 0.32rem 0.52rem;
+    border-radius: 9999px;
+    transition: color 220ms ease, background-color 220ms ease, text-shadow 220ms ease;
+}
+
+.liquid-nav-link:hover {
+    color: #1D4ED8;
+    background-color: rgba(255, 255, 255, 0.45);
+}
+
+.liquid-nav-link.active {
+    color: #08111F;
+    font-weight: 700;
+}
+
+.dark .liquid-nav-link {
+    color: #CBD5E1;
+}
+
+.dark .liquid-nav-link:hover {
+    color: #38BDF8;
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+.dark .liquid-nav-link.active {
+    color: #FFFFFF;
+}
+
+.liquid-nav-indicator {
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    height: 2.5px;
+    width: 0;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #2563EB 0%, #06B6D4 100%);
+    box-shadow: 0 0 10px rgba(37, 99, 235, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+        transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 200ms ease;
+}
+
+/* 4. Let's Connect Dark Navy Glass Finish */
+.liquid-connect-btn {
+    position: relative;
+    background: linear-gradient(135deg, #041645 0%, #08205E 100%);
+    border: 1px solid rgba(175, 186, 229, 0.55);
+    box-shadow:
+        0 6px 18px rgba(4, 22, 69, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    transition:
+        transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 240ms ease,
+        box-shadow 260ms ease;
+}
+
+.liquid-connect-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.16) 0%,
+        transparent 52%
+    );
+    pointer-events: none;
+    z-index: 15;
+}
+
+.liquid-connect-btn:hover {
+    border-color: rgba(147, 197, 253, 0.9);
+    box-shadow:
+        0 10px 26px rgba(37, 99, 235, 0.28),
+        0 0 18px rgba(56, 189, 248, 0.20),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* 5. Sound Control & Mobile Trigger Glass Buttons */
+.liquid-icon-btn {
+    background: rgba(255, 255, 255, 0.52);
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.06);
+    transition:
+        background-color 200ms ease,
+        border-color 200ms ease,
+        color 200ms ease,
+        transform 180ms ease;
+}
+
+.liquid-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.88);
+    border-color: rgba(37, 99, 235, 0.32);
+    color: #1D4ED8;
+}
+
+.liquid-icon-btn:focus-visible,
+.liquid-nav-link:focus-visible,
+.liquid-connect-btn:focus-visible {
+    outline: 2px solid #2563EB;
+    outline-offset: 2px;
+}
+
+.dark .liquid-icon-btn {
+    background: rgba(30, 41, 59, 0.65);
+    border-color: rgba(148, 163, 184, 0.24);
+    color: #E2E8F0;
+}
+
+/* 6. Mobile Drawer Liquid Glass Panel */
+#mobile-menu-panel.liquid-mobile-panel {
+    background: rgba(245, 249, 255, 0.90);
+    backdrop-filter: blur(26px) saturate(175%);
+    -webkit-backdrop-filter: blur(26px) saturate(175%);
+    border-left: 1px solid rgba(255, 255, 255, 0.88);
+}
+
+.dark #mobile-menu-panel.liquid-mobile-panel {
+    background: rgba(8, 17, 31, 0.90);
+    border-left-color: rgba(56, 189, 248, 0.2);
+}
+
+/* 7. Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    #main-nav-header.liquid-glass-nav,
+    .liquid-avatar-ring,
+    .liquid-nav-link,
+    .liquid-nav-indicator,
+    .liquid-connect-btn,
+    .liquid-icon-btn {
+        transition: none !important;
+    }
+}

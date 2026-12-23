@@ -3,23 +3,29 @@
  * Implements Reference Image 1 (Let's Connect Curved CTA) and Reference Image 2 (Pink-to-Lavender Glass Pill).
  */
 document.addEventListener("DOMContentLoaded", () => {
+    // 0. Ensure Liquid Glass Navigation CSS is loaded on every page
+    if (!document.querySelector('link[href*="liquid-glass-nav.css"]')) {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "css/liquid-glass-nav.css";
+        document.head.appendChild(link);
+    }
+
     // 1. Determine the current active page
     const currentPath = window.location.pathname;
-    const pageName = currentPath.split("/").pop() || "index.html";
+    let pageName = currentPath.split("/").pop() || "index.html";
+    if (pageName === "article.html") pageName = "blog.html";
 
     // 2. Helper function to return active or inactive classes for desktop links
     const getNavClass = (targetPage) => {
         const isActive = pageName === targetPage || (pageName === "" && targetPage === "index.html");
         if (isActive) {
-            return "text-xs sm:text-[13px] font-bold text-[#0A192F] hover:text-[#0A192F] transition-all py-1 px-1 relative shrink-0 tracking-tight active";
+            return "liquid-nav-link text-xs sm:text-[13px] font-bold text-[#08111F] shrink-0 tracking-tight active";
         }
-        return "text-xs sm:text-[13px] font-medium text-[#4A5D78] hover:text-[#0A192F] transition-all py-1 px-1 relative shrink-0 tracking-tight";
+        return "liquid-nav-link text-xs sm:text-[13px] font-medium text-[#475569] shrink-0 tracking-tight";
     };
 
-    const getActiveDot = (targetPage) => {
-        const isActive = pageName === targetPage || (pageName === "" && targetPage === "index.html");
-        return isActive ? `<span class="size-1 rounded-full bg-[#0A192F] absolute -bottom-0.5 left-1/2 -translate-x-1/2"></span>` : '';
-    };
+    const getActiveDot = () => "";
 
     // Mobile link styling helper
     const getMobileLinkClass = (targetPage) => {
@@ -32,28 +38,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 3. Define the HTML for the navigation bar (Ref 2) and Let's Connect CTA (Ref 1)
     const navHTML = `
-        <!-- Floating Navigation Bar Container (Reference Image 2) -->
+        <!-- Floating Navigation Bar Container -->
         <div class="fixed top-2.5 sm:top-4 md:top-5 left-0 right-0 z-[100] flex justify-center px-3 sm:px-6 w-full pointer-events-none transition-all duration-300" id="main-nav-container">
-            <header id="main-nav-header" class="pointer-events-auto flex items-center justify-between rounded-full px-3.5 sm:px-6 py-2 sm:py-2.5 w-full max-w-[76rem] transition-all duration-300 select-none shadow-[0_10px_30px_-4px_rgba(180,205,245,0.25),0_4px_12px_rgba(0,0,0,0.03)]" style="background: linear-gradient(100deg, #F0F6FF 0%, #E8F0FF 50%, #E1EAFE 100%); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.85);">
+            <header id="main-nav-header" class="liquid-glass-nav pointer-events-auto flex items-center justify-between rounded-full px-3.5 sm:px-6 py-2 sm:py-2.5 w-full max-w-[76rem] select-none">
                 
                 <!-- Brand / Logo Section: Navari Yashwanth Reddy / SOFTWARE ENGINEER -->
                 <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group shrink-0 pl-0.5 select-none" aria-label="Navari Yashwanth Reddy - Software Engineer">
                     <div class="relative shrink-0">
-                        <img src="images/avatar_circle.webp" onerror="this.src='https://github.com/YashwanthNavari.png'" alt="Navari Yashwanth Reddy - Software Engineer" class="size-8 sm:size-9 rounded-full object-cover ring-2 ring-white/90 shadow-sm group-hover:scale-105 transition-transform duration-200">
-                        <span class="absolute -bottom-0.5 -right-0.5 size-2 sm:size-2.5 bg-emerald-500 ring-2 ring-white rounded-full animate-pulse" title="Available for Roles"></span>
+                        <img src="images/avatar_circle.webp" onerror="this.src='https://github.com/YashwanthNavari.png'" alt="Navari Yashwanth Reddy - Software Engineer" class="liquid-avatar-ring size-8 sm:size-9 rounded-full object-cover group-hover:scale-105">
+                        <span class="absolute -bottom-0.5 -right-0.5 size-2 sm:size-2.5 bg-emerald-500 ring-2 ring-white dark:ring-slate-900 rounded-full animate-pulse" title="Available for Roles"></span>
                     </div>
                     <div class="flex flex-col justify-center shrink-0">
-                        <span class="font-bold text-xs sm:text-[13.5px] tracking-tight text-[#0A192F] font-sans group-hover:text-blue-700 transition-colors leading-tight">
+                        <span class="font-bold text-xs sm:text-[13.5px] tracking-tight text-[#08111F] dark:text-white font-sans group-hover:text-blue-700 dark:group-hover:text-cyan-400 transition-colors leading-tight">
                             Navari Yashwanth Reddy
                         </span>
-                        <span class="text-[8.5px] sm:text-[9px] font-semibold text-[#5A6E85] uppercase tracking-wider font-sans leading-none pt-0.5">
+                        <span class="text-[8.5px] sm:text-[9px] font-semibold text-[#5A6E85] dark:text-slate-400 uppercase tracking-wider font-sans leading-none pt-0.5">
                             SOFTWARE ENGINEER
                         </span>
                     </div>
                 </a>
 
-                <!-- Centered Desktop Navigation Links (Generous Spacing, Dark Charcoal Typography) -->
-                <nav class="hidden lg:flex items-center gap-5 xl:gap-8 mx-auto">
+                <span class="hidden lg:block w-px h-6 bg-blue-200/70 dark:bg-slate-700/70 mx-2 shrink-0" aria-hidden="true"></span>
+
+                <!-- Centered Desktop Navigation Links -->
+                <nav id="desktop-nav-links" class="liquid-nav-links hidden lg:flex items-center gap-3 xl:gap-5 mx-auto">
                     <a href="index.html" class="${getNavClass("index.html")}">Home${getActiveDot("index.html")}</a>
                     <a href="about.html" class="${getNavClass("about.html")}">About${getActiveDot("about.html")}</a>
                     <a href="projects.html" class="${getNavClass("projects.html")}">Projects${getActiveDot("projects.html")}</a>
@@ -62,12 +70,13 @@ document.addEventListener("DOMContentLoaded", () => {
                     <a href="certifications.html" class="${getNavClass("certifications.html")}">Certifications${getActiveDot("certifications.html")}</a>
                     <a href="resume.html" class="${getNavClass("resume.html")}">Resume${getActiveDot("resume.html")}</a>
                     <a href="blog.html" class="${getNavClass("blog.html")}">Blog${getActiveDot("blog.html")}</a>
+                    <span id="liquid-nav-indicator" class="liquid-nav-indicator" aria-hidden="true"></span>
                 </nav>
 
-                <!-- Right Action Section (Reference Image 1: Let's Connect Curved CTA) -->
-                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <!-- Right Action Section (Let's Connect Curved CTA) -->
+                <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
                     <!-- Let's Connect Button with Curved Divider & Upward-Right Arrow -->
-                    <a href="contact.html" class="lets-connect-btn group relative inline-flex items-center rounded-full overflow-hidden border border-[#AFBAE5]/50 hover:border-[#AFBAE5]/90 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] select-none text-decoration-none shadow-sm shrink-0" style="background: linear-gradient(135deg, #021448 0%, #031650 100%); height: 38px; max-height: 38px; min-height: 38px; box-sizing: border-box;">
+                    <a href="contact.html" class="lets-connect-btn liquid-connect-btn group relative inline-flex items-center rounded-full overflow-hidden hover:scale-[1.02] active:scale-[0.98] select-none text-decoration-none shrink-0" style="height: 38px; max-height: 38px; min-height: 38px; box-sizing: border-box;">
                         <!-- Main Label Area -->
                         <span class="relative z-10 pl-4 sm:pl-5 pr-2.5 sm:pr-3 text-white font-medium text-xs sm:text-[13px] tracking-wide whitespace-nowrap shrink-0 flex items-center h-full">
                             Let's Connect
@@ -90,12 +99,12 @@ document.addEventListener("DOMContentLoaded", () => {
                     </a>
                     
                     <!-- Sound Toggle Button -->
-                    <button onclick="window.toggleAudioUI()" class="sound-toggle size-8 sm:size-8.5 rounded-full flex items-center justify-center hover:bg-white/60 transition-colors text-[#0A192F]/75 hover:text-[#0A192F]" aria-label="Toggle Sound FX" title="Enable Sound FX">
+                    <button onclick="window.toggleAudioUI()" class="sound-toggle liquid-icon-btn size-8 sm:size-8.5 rounded-full flex items-center justify-center text-[#0A192F]/80" aria-label="Toggle Sound FX" title="Enable Sound FX">
                         <span class="material-symbols-outlined text-[18px]">volume_off</span>
                     </button>
 
                     <!-- Mobile/Tablet Menu Hamburger Button -->
-                    <button id="mobile-menu-btn" type="button" class="lg:hidden size-8.5 sm:size-9 rounded-full flex items-center justify-center text-[#0A192F] bg-white/70 hover:bg-white border border-white/80 transition-all active:scale-95 shadow-sm" aria-label="Toggle navigation menu" title="Open Navigation Menu">
+                    <button id="mobile-menu-btn" type="button" class="lg:hidden liquid-icon-btn size-8.5 sm:size-9 rounded-full flex items-center justify-center text-[#0A192F] active:scale-95" aria-label="Toggle navigation menu" title="Open Navigation Menu">
                         <span class="material-symbols-outlined text-[20px]" id="mobile-menu-btn-icon">menu</span>
                     </button>
                 </div>
@@ -108,7 +117,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <div id="mobile-menu-backdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-md transition-opacity duration-300 opacity-0 cursor-pointer"></div>
 
             <!-- Slide-in Navigation Panel -->
-            <div id="mobile-menu-panel" class="relative z-10 w-full max-w-[340px] sm:max-w-[380px] bg-white dark:bg-[#070b14] h-full shadow-2xl border-l border-slate-200 dark:border-slate-800/90 flex flex-col justify-between p-5 sm:p-6 translate-x-full transition-transform duration-300 ease-out overflow-y-auto">
+            <div id="mobile-menu-panel" class="liquid-mobile-panel relative z-10 w-full max-w-[340px] sm:max-w-[380px] h-full shadow-2xl flex flex-col justify-between p-5 sm:p-6 translate-x-full transition-transform duration-300 ease-out overflow-y-auto">
                 
                 <!-- Drawer Top Bar -->
                 <div>
@@ -261,20 +270,42 @@ document.addEventListener("DOMContentLoaded", () => {
     // Add padding to body to account for fixed header
     document.body.classList.add("pt-16", "sm:pt-20", "md:pt-24");
 
-    // 6. Scroll reactive compacting
+    // 6. Scroll-state glass refinement (without changing navbar dimensions)
     const headerEl = document.getElementById('main-nav-header');
-    window.addEventListener('scroll', () => {
+    const updateNavScroll = () => {
+        if (!headerEl) return;
         const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
-        if (headerEl) {
-            if (currentScroll > 40) {
-                headerEl.classList.add('scrolled', 'py-1.5');
-                headerEl.classList.remove('py-2', 'sm:py-2.5');
-            } else {
-                headerEl.classList.remove('scrolled', 'py-1.5');
-                headerEl.classList.add('py-2', 'sm:py-2.5');
-            }
-        }
-    }, { passive: true });
+        headerEl.classList.toggle('scrolled', currentScroll > 32);
+    };
+    window.addEventListener('scroll', updateNavScroll, { passive: true });
+    updateNavScroll();
+
+    // 6b. Sliding luminous active-page indicator for desktop nav
+    const desktopNav = document.getElementById('desktop-nav-links');
+    const navIndicator = document.getElementById('liquid-nav-indicator');
+    if (desktopNav && navIndicator) {
+        const links = Array.from(desktopNav.querySelectorAll('.liquid-nav-link'));
+        const activeLink = desktopNav.querySelector('.liquid-nav-link.active') || links[0];
+
+        const moveIndicator = (targetEl) => {
+            if (!targetEl) return;
+            const navRect = desktopNav.getBoundingClientRect();
+            const linkRect = targetEl.getBoundingClientRect();
+            if (linkRect.width <= 0) return;
+            const width = Math.max(16, linkRect.width - 14);
+            const left = linkRect.left - navRect.left + (linkRect.width - width) / 2;
+            navIndicator.style.width = `${width}px`;
+            navIndicator.style.transform = `translateX(${left}px)`;
+            navIndicator.style.opacity = '1';
+        };
+
+        requestAnimationFrame(() => moveIndicator(activeLink));
+        links.forEach((lnk) => {
+            lnk.addEventListener('mouseenter', () => moveIndicator(lnk));
+        });
+        desktopNav.addEventListener('mouseleave', () => moveIndicator(activeLink));
+        window.addEventListener('resize', () => moveIndicator(activeLink), { passive: true });
+    }
 
     // 7. Robust Mobile Drawer Controller
     const mobileMenu = document.getElementById('mobile-menu');
