@@ -12,7 +12,29 @@
     <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192x192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
     <link rel="manifest" href="site.webmanifest" />
-    <title>Blog | Navari Yashwanth Reddy — Software Engineer</title>
+    <title>The Engineering Journal | Navari Yashwanth Reddy — Software Engineer</title>
+    <meta name="description" content="Beyond the code. Behind the engineering. A personal engineering publication documenting technical discoveries, architectural decisions, experiments, and real-world software systems by Navari Yashwanth Reddy." />
+    <link rel="canonical" href="https://navariyashwanthreddy.vercel.app/blog.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://navariyashwanthreddy.vercel.app/blog.html" />
+    <meta property="og:title" content="The Engineering Journal | Navari Yashwanth Reddy — Software Engineer" />
+    <meta property="og:description" content="Beyond the code. Behind the engineering. Technical articles, case studies, and engineering fieldnotes by Navari Yashwanth Reddy." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      "name": "The Engineering Journal",
+      "description": "Beyond the code. Behind the engineering. A personal engineering publication by Navari Yashwanth Reddy.",
+      "url": "https://navariyashwanthreddy.vercel.app/blog.html",
+      "author": {
+        "@type": "Person",
+        "name": "Navari Yashwanth Reddy",
+        "jobTitle": "Software Engineer",
+        "url": "https://navariyashwanthreddy.vercel.app/"
+      }
+    }
+    </script>
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
     <link
@@ -25,283 +47,107 @@
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/tailwind.prod.css" />
+    <link rel="stylesheet" href="css/journal.css" />
     <script src="js/theme.js"></script>
     <script src="js/nav.js"></script>
 </head>
 
-<body
-    class="bg-background-light dark:bg-background-dark text-[#172554] dark:text-[#f1f5f9] font-display overflow-x-hidden transition-colors duration-300">
+<body class="journal-page-bg font-display overflow-x-hidden transition-colors duration-300">
     <div class="relative flex min-h-screen flex-col">
 
+        <main class="flex-1 flex flex-col px-4 sm:px-8 lg:px-10 py-10 lg:py-16 relative z-10">
+            <div class="mx-auto w-full max-w-7xl flex flex-col gap-12 lg:gap-16">
 
-        <main class="flex-1 flex flex-col px-4 sm:px-10 py-10 lg:py-20 relative overflow-hidden z-10">
-            <!-- Ambient Glowing Backgrounds -->
-            <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] pointer-events-none -z-10"></div>
-            <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-emerald-500/10 rounded-full blur-[150px] pointer-events-none -z-10"></div>
-
-            <div class="mx-auto w-full max-w-7xl flex flex-col gap-16 lg:gap-24">
-                <!-- Header Section -->
-                <div class="flex flex-col gap-6 max-w-3xl text-center mx-auto mt-6">
-                    <div class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 w-fit mx-auto shadow-sm">
-                        <span class="material-symbols-outlined text-primary text-sm">edit_document</span>
-                        <span class="text-xs font-black text-slate-800 dark:text-slate-200 tracking-widest uppercase">The Developer Log</span>
+                <!-- 01. EDITORIAL HERO -->
+                <header class="flex flex-col gap-5 pb-8 border-b border-[#D7D0C3] dark:border-slate-800">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <span class="text-[11px] font-black uppercase tracking-[0.22em] text-[#803F46] dark:text-cyan-400">
+                            Independent Engineering Publication
+                        </span>
+                        <span class="px-3 py-1 rounded-full bg-white/80 dark:bg-slate-900 border border-[#D7D0C3] dark:border-slate-700 text-[11px] font-mono font-bold text-[#25231F] dark:text-slate-300">
+                            VOL. 01 / ENGINEERING NOTES
+                        </span>
                     </div>
-                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-slate-900 to-slate-500 dark:from-white dark:to-slate-400 tracking-tighter pb-2">
-                        Thoughts &amp; Insights
+
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-[#25231F] dark:text-white leading-[1.02]">
+                        THE ENGINEERING <span class="text-[#803F46] dark:text-blue-400">JOURNAL</span>
                     </h1>
-                    <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-400 leading-relaxed font-medium">
-                        A curated collection of my technical discoveries, architectural breakdowns, and real-world experiences across AI, IoT, and Full-Stack Engineering.
+
+                    <p class="text-lg sm:text-xl font-bold text-[#25231F] dark:text-slate-200">
+                        Beyond the code. Behind the engineering.
                     </p>
-                </div>
 
-                <!-- Featured Article (Patent / Hardware) -->
-                <div class="w-full relative group cursor-pointer" onclick="window.location.href='#'">
-                    <div class="absolute inset-0 bg-gradient-to-r from-amber-500 to-orange-500 rounded-3xl blur-xl opacity-20 group-hover:opacity-40 transition-opacity duration-700 -z-10"></div>
-                    <div class="relative flex flex-col md:flex-row items-stretch bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-amber-500/30 rounded-3xl overflow-hidden shadow-2xl">
-                        <!-- Image side -->
-                        <div class="w-full md:w-5/12 bg-slate-950 relative overflow-hidden flex items-center justify-center min-h-[300px] border-b md:border-b-0 md:border-r border-amber-500/20">
-                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.2)_0%,transparent_100%)]"></div>
-                            <span class="material-symbols-outlined text-8xl text-amber-500 drop-shadow-[0_0_40px_rgba(245,158,11,0.6)] z-10 group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-700">precision_manufacturing</span>
-                        </div>
-                        <!-- Content side -->
-                        <div class="w-full md:w-7/12 p-8 md:p-12 lg:p-16 flex flex-col justify-center relative">
-                            <div class="flex items-center gap-3 text-xs font-black text-amber-600 dark:text-amber-400 mb-6 tracking-widest uppercase">
-                                <span class="material-symbols-outlined text-[18px]">workspace_premium</span>
-                                Hardware & IoT Innovation
-                            </div>
-                            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white leading-[1.1] mb-6 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
-                                The Journey to a Design Patent: Building an IoT Connectivity Device
-                            </h2>
-                            <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg mb-10 leading-relaxed font-medium">
-                                Explaining the real-world problem I set out to solve, the rigorous design process, and what it felt like to have my machine-to-machine hardware architecture officially recognized by the Government of India.
-                            </p>
-                            <div class="mt-auto flex items-center justify-between border-t border-slate-200 dark:border-slate-800 pt-6">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 overflow-hidden shadow-inner">
-                                        <img src="https://github.com/YashwanthNavari.png" alt="Author" class="w-full h-full object-cover" loading="lazy" decoding="async">
-                                    </div>
-                                    <span class="text-sm font-black text-slate-800 dark:text-slate-200 tracking-wide uppercase">Yashwanth Navari</span>
-                                </div>
-                                <span class="text-sm font-black text-slate-900 dark:text-white flex items-center gap-2 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors uppercase tracking-widest">
-                                    Read Story <span class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform">arrow_forward</span>
-                                </span>
-                            </div>
-                        </div>
+                    <p class="text-sm sm:text-base text-[#77736B] dark:text-slate-400 max-w-3xl leading-relaxed">
+                        A personal engineering publication documenting technical discoveries, architectural decisions, experiments, research, and the process of building real-world software systems.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-2 pt-1 text-[10.5px] font-mono font-bold uppercase tracking-widest text-[#77736B] dark:text-slate-400">
+                        <span>Software Engineering</span>
+                        <span>·</span>
+                        <span>System Architecture</span>
+                        <span>·</span>
+                        <span>Intelligent Systems</span>
+                        <span>·</span>
+                        <span>Hardware &amp; IoT</span>
+                        <span>·</span>
+                        <span>Research &amp; Innovation</span>
                     </div>
-                </div>
+                </header>
 
-                <!-- Categorized Blog Layout -->
-                <div class="flex flex-col gap-20">
-                    
-                    <!-- 1. AI & Machine Learning -->
-                    <div class="flex flex-col gap-8">
-                        <div class="flex items-center gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
-                            <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-600 dark:text-blue-400 shadow-sm">
-                                <span class="material-symbols-outlined">neurology</span>
-                            </div>
-                            <h3 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">AI & Machine Learning Deep Dives</h3>
+                <!-- 02. FEATURED COVER STORY -->
+                <section id="journal-cover-story" aria-label="Featured Cover Story"></section>
+
+                <!-- 03. EDITORIAL DISCOVERY SYSTEM -->
+                <section class="flex flex-col gap-6" aria-label="Editorial Discovery">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#D7D0C3] dark:border-slate-800">
+                        <div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar" role="group" aria-label="Filter stories by category">
+                            <button type="button" data-journal-cat="all" class="journal-filter-pill is-active">All Stories</button>
+                            <button type="button" data-journal-cat="Software Engineering" class="journal-filter-pill">Software Engineering</button>
+                            <button type="button" data-journal-cat="AI &amp; Intelligent Systems" class="journal-filter-pill">AI &amp; Systems</button>
+                            <button type="button" data-journal-cat="Hardware &amp; IoT" class="journal-filter-pill">Hardware &amp; IoT</button>
+                            <button type="button" data-journal-cat="Research &amp; Architecture" class="journal-filter-pill">Research &amp; Architecture</button>
+                            <button type="button" data-journal-cat="Career &amp; Fieldnotes" class="journal-filter-pill">Career &amp; Fieldnotes</button>
                         </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
-                            <!-- Card -->
-                            <article class="flex flex-col group cursor-pointer bg-white/60 dark:bg-slate-900/60 backdrop-blur-lg rounded-[2rem] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)] hover:-translate-y-1 transition-all duration-300">
-                                <div class="p-8 sm:p-10 flex-1 flex flex-col">
-                                    <div class="flex items-center justify-between mb-6">
-                                        <span class="px-3 py-1.5 bg-blue-500/10 border border-blue-500/20 text-blue-700 dark:text-blue-400 text-xs font-black rounded-lg uppercase tracking-widest">Architecture</span>
-                                        <span class="text-xs text-slate-500 font-bold uppercase tracking-wider">12 min read</span>
-                                    </div>
-                                    <h4 class="text-2xl font-black text-slate-900 dark:text-white mb-4 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug">Behind the Architecture of NeuroVision</h4>
-                                    <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-8 font-medium">A technical breakdown of how I built my ML platform. Discussing the models utilized, data pipeline strategies, and the engineering challenges overcome.</p>
-                                    <div class="mt-auto pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                                        <span class="text-sm font-black text-slate-900 dark:text-white uppercase tracking-widest">Read Article</span>
-                                        <span class="material-symbols-outlined text-slate-400 group-hover:text-blue-500 transition-colors group-hover:translate-x-1">arrow_right_alt</span>
-                                    </div>
-                                </div>
-                            </article>
-                            <!-- Card -->
-                            <article class="flex flex-col group cursor-pointer bg-white/60 dark:bg-slate-900/60 backdrop-blur-lg rounded-[2rem] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)] hover:-translate-y-1 transition-all duration-300">
-                                <div class="p-8 sm:p-10 flex-1 flex flex-col">
-                                    <div class="flex items-center justify-between mb-6">
-                                        <span class="px-3 py-1.5 bg-indigo-500/10 border border-indigo-500/20 text-indigo-700 dark:text-indigo-400 text-xs font-black rounded-lg uppercase tracking-widest">Computer Vision</span>
-                                        <span class="text-xs text-slate-500 font-bold uppercase tracking-wider">8 min read</span>
-                                    </div>
-                                    <h4 class="text-2xl font-black text-slate-900 dark:text-white mb-4 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug">Real-Time CV: Optimizing Age & Gender Detection</h4>
-                                    <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-8 font-medium">A technical tutorial on achieving ultra-low latency in object detection and facial analysis using modern computer vision frameworks.</p>
-                                    <div class="mt-auto pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                                        <span class="text-sm font-black text-slate-900 dark:text-white uppercase tracking-widest">Read Article</span>
-                                        <span class="material-symbols-outlined text-slate-400 group-hover:text-indigo-500 transition-colors group-hover:translate-x-1">arrow_right_alt</span>
-                                    </div>
-                                </div>
-                            </article>
-                            <!-- Card -->
-                            <article class="flex flex-col group cursor-pointer bg-white/60 dark:bg-slate-900/60 backdrop-blur-lg rounded-[2rem] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)] hover:-translate-y-1 transition-all duration-300">
-                                <div class="p-8 sm:p-10 flex-1 flex flex-col">
-                                    <div class="flex items-center justify-between mb-6">
-                                        <span class="px-3 py-1.5 bg-rose-500/10 border border-rose-500/20 text-rose-700 dark:text-rose-400 text-xs font-black rounded-lg uppercase tracking-widest">Healthcare</span>
-                                        <span class="text-xs text-slate-500 font-bold uppercase tracking-wider">10 min read</span>
-                                    </div>
-                                    <h4 class="text-2xl font-black text-slate-900 dark:text-white mb-4 group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors leading-snug">AI in Healthcare: Predicting Heart Disease Risk</h4>
-                                    <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-8 font-medium">Exploring the datasets used, data cleaning pipelines, and the algorithms that proved most accurate for critical medical predictions.</p>
-                                    <div class="mt-auto pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                                        <span class="text-sm font-black text-slate-900 dark:text-white uppercase tracking-widest">Read Article</span>
-                                        <span class="material-symbols-outlined text-slate-400 group-hover:text-rose-500 transition-colors group-hover:translate-x-1">arrow_right_alt</span>
-                                    </div>
-                                </div>
-                            </article>
-                            <!-- Card -->
-                            <article class="flex flex-col group cursor-pointer bg-white/60 dark:bg-slate-900/60 backdrop-blur-lg rounded-[2rem] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)] hover:-translate-y-1 transition-all duration-300">
-                                <div class="p-8 sm:p-10 flex-1 flex flex-col">
-                                    <div class="flex items-center justify-between mb-6">
-                                        <span class="px-3 py-1.5 bg-purple-500/10 border border-purple-500/20 text-purple-700 dark:text-purple-400 text-xs font-black rounded-lg uppercase tracking-widest">Data Science</span>
-                                        <span class="text-xs text-slate-500 font-bold uppercase tracking-wider">7 min read</span>
-                                    </div>
-                                    <h4 class="text-2xl font-black text-slate-900 dark:text-white mb-4 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors leading-snug">Clustering the Netflix Catalog</h4>
-                                    <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-8 font-medium">A fun, data-driven look at how unsupervised learning techniques like K-Means can effectively group similar movies and TV shows.</p>
-                                    <div class="mt-auto pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                                        <span class="text-sm font-black text-slate-900 dark:text-white uppercase tracking-widest">Read Article</span>
-                                        <span class="material-symbols-outlined text-slate-400 group-hover:text-purple-500 transition-colors group-hover:translate-x-1">arrow_right_alt</span>
-                                    </div>
-                                </div>
-                            </article>
+
+                        <div class="flex flex-wrap sm:flex-nowrap items-center gap-3">
+                            <div class="relative flex-1 sm:w-64">
+                                <label for="journal-search-input" class="sr-only">Search articles</label>
+                                <input id="journal-search-input" type="search" autocomplete="off"
+                                    placeholder="Search topics, projects, tags..."
+                                    class="w-full pl-9 pr-3 py-2 rounded-xl bg-white/85 dark:bg-slate-900 border border-[#D7D0C3] dark:border-slate-700 text-xs font-medium text-[#25231F] dark:text-white focus:outline-none focus:border-[#803F46]" />
+                                <svg class="size-4 text-[#77736B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            </div>
+                            <select id="journal-sort-select" aria-label="Sort articles" class="px-3 py-2 rounded-xl bg-white/85 dark:bg-slate-900 border border-[#D7D0C3] dark:border-slate-700 text-xs font-bold text-[#25231F] dark:text-white">
+                                <option value="featured">Featured Order</option>
+                                <option value="latest">Latest First</option>
+                                <option value="quick">Quick Reads</option>
+                            </select>
                         </div>
                     </div>
 
-                    <!-- 2. Hardware & IoT (Secondary posts) -->
-                    <div class="flex flex-col gap-8">
-                        <div class="flex items-center gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
-                            <div class="w-12 h-12 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-600 dark:text-orange-400 shadow-sm">
-                                <span class="material-symbols-outlined">memory</span>
-                            </div>
-                            <h3 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Hardware & IoT</h3>
-                        </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <!-- Card -->
-                            <article class="flex flex-col group cursor-pointer bg-white/60 dark:bg-slate-900/60 backdrop-blur-lg rounded-[2rem] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)] hover:-translate-y-1 transition-all duration-300">
-                                <div class="p-8 sm:p-10 flex-1 flex flex-col">
-                                    <div class="flex items-center justify-between mb-6">
-                                        <span class="px-3 py-1.5 bg-green-500/10 border border-green-500/20 text-green-700 dark:text-green-400 text-xs font-black rounded-lg uppercase tracking-widest">Smart Tech</span>
-                                        <span class="text-xs text-slate-500 font-bold uppercase tracking-wider">6 min read</span>
-                                    </div>
-                                    <h4 class="text-2xl font-black text-slate-900 dark:text-white mb-4 group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors leading-snug">AgriSathi: The Future of Smart Farming</h4>
-                                    <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-8 font-medium">Discussing how technology, IoT sensors, and AI can be seamlessly combined to create an intelligent assistant for modern farmers.</p>
-                                    <div class="mt-auto pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                                        <span class="text-sm font-black text-slate-900 dark:text-white uppercase tracking-widest">Read Article</span>
-                                        <span class="material-symbols-outlined text-slate-400 group-hover:text-green-500 transition-colors group-hover:translate-x-1">arrow_right_alt</span>
-                                    </div>
-                                </div>
-                            </article>
-                            <!-- Card -->
-                            <article class="flex flex-col group cursor-pointer bg-white/60 dark:bg-slate-900/60 backdrop-blur-lg rounded-[2rem] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)] hover:-translate-y-1 transition-all duration-300">
-                                <div class="p-8 sm:p-10 flex-1 flex flex-col">
-                                    <div class="flex items-center justify-between mb-6">
-                                        <span class="px-3 py-1.5 bg-orange-500/10 border border-orange-500/20 text-orange-700 dark:text-orange-400 text-xs font-black rounded-lg uppercase tracking-widest">Networking</span>
-                                        <span class="text-xs text-slate-500 font-bold uppercase tracking-wider">15 min read</span>
-                                    </div>
-                                    <h4 class="text-2xl font-black text-slate-900 dark:text-white mb-4 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors leading-snug">Machine-to-Machine (M2M) Communication Explained</h4>
-                                    <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-8 font-medium">A highly technical deep-dive breaking down the protocols, hardware layers, and security required for reliable IoT communication.</p>
-                                    <div class="mt-auto pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                                        <span class="text-sm font-black text-slate-900 dark:text-white uppercase tracking-widest">Read Article</span>
-                                        <span class="material-symbols-outlined text-slate-400 group-hover:text-orange-500 transition-colors group-hover:translate-x-1">arrow_right_alt</span>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
+                    <div class="flex items-center justify-between text-xs font-mono text-[#77736B] dark:text-slate-400">
+                        <span id="journal-result-count">Loading entries...</span>
+                        <span>Stories · Case Studies · Technical Notes</span>
                     </div>
 
-                    <!-- 3. Full-Stack & System Architecture -->
-                    <div class="flex flex-col gap-8">
-                        <div class="flex items-center gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
-                            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-600 dark:text-cyan-400 shadow-sm">
-                                <span class="material-symbols-outlined">dns</span>
-                            </div>
-                            <h3 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Full-Stack & System Architecture</h3>
+                    <div id="journal-articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </section>
+
+                <!-- 04. ENGINEERING FIELDNOTES -->
+                <section class="flex flex-col gap-6 pt-4" aria-label="Engineering Fieldnotes">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-[#D7D0C3] dark:border-slate-800">
+                        <div>
+                            <span class="text-[11px] font-black uppercase tracking-[0.2em] text-[#803F46] dark:text-cyan-400 block mb-1">Technical Notebook</span>
+                            <h2 class="text-2xl sm:text-3xl font-black text-[#25231F] dark:text-white tracking-tight">Engineering Fieldnotes</h2>
                         </div>
-                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                            <!-- Card -->
-                            <article class="flex flex-col group cursor-pointer bg-white/60 dark:bg-slate-900/60 backdrop-blur-lg rounded-[2rem] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)] hover:-translate-y-1 transition-all duration-300">
-                                <div class="p-8 flex-1 flex flex-col">
-                                    <div class="flex items-center justify-between mb-6">
-                                        <span class="px-3 py-1.5 bg-cyan-500/10 border border-cyan-500/20 text-cyan-700 dark:text-cyan-400 text-xs font-black rounded-lg uppercase tracking-widest">Desktop Dev</span>
-                                    </div>
-                                    <h4 class="text-xl font-black text-slate-900 dark:text-white mb-4 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors leading-snug">Architecting DeveloperZip: Intelligent Packaging</h4>
-                                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6 font-medium">Explaining the logic behind the intelligent packaging system and how I built the native application.</p>
-                                    <div class="mt-auto pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                                        <span class="text-sm font-black text-slate-900 dark:text-white uppercase tracking-widest">Read</span>
-                                        <span class="material-symbols-outlined text-slate-400 group-hover:text-cyan-500 transition-colors group-hover:translate-x-1">arrow_right_alt</span>
-                                    </div>
-                                </div>
-                            </article>
-                            <!-- Card -->
-                            <article class="flex flex-col group cursor-pointer bg-white/60 dark:bg-slate-900/60 backdrop-blur-lg rounded-[2rem] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)] hover:-translate-y-1 transition-all duration-300">
-                                <div class="p-8 flex-1 flex flex-col">
-                                    <div class="flex items-center justify-between mb-6">
-                                        <span class="px-3 py-1.5 bg-pink-500/10 border border-pink-500/20 text-pink-700 dark:text-pink-400 text-xs font-black rounded-lg uppercase tracking-widest">Backend Dev</span>
-                                    </div>
-                                    <h4 class="text-xl font-black text-slate-900 dark:text-white mb-4 group-hover:text-pink-600 dark:group-hover:text-pink-400 transition-colors leading-snug">Building for a Cause: The NayePankh System</h4>
-                                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6 font-medium">Discussing the database architecture and user-flow required to manage a large-scale volunteer system.</p>
-                                    <div class="mt-auto pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                                        <span class="text-sm font-black text-slate-900 dark:text-white uppercase tracking-widest">Read</span>
-                                        <span class="material-symbols-outlined text-slate-400 group-hover:text-pink-500 transition-colors group-hover:translate-x-1">arrow_right_alt</span>
-                                    </div>
-                                </div>
-                            </article>
-                            <!-- Card -->
-                            <article class="flex flex-col group cursor-pointer bg-white/60 dark:bg-slate-900/60 backdrop-blur-lg rounded-[2rem] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)] hover:-translate-y-1 transition-all duration-300">
-                                <div class="p-8 flex-1 flex flex-col">
-                                    <div class="flex items-center justify-between mb-6">
-                                        <span class="px-3 py-1.5 bg-teal-500/10 border border-teal-500/20 text-teal-700 dark:text-teal-400 text-xs font-black rounded-lg uppercase tracking-widest">Algorithms</span>
-                                    </div>
-                                    <h4 class="text-xl font-black text-slate-900 dark:text-white mb-4 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors leading-snug">SmartPark: Algorithms for Parking Management</h4>
-                                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6 font-medium">Writing about the logic and state management required to handle real-time parking spot allocations efficiently.</p>
-                                    <div class="mt-auto pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                                        <span class="text-sm font-black text-slate-900 dark:text-white uppercase tracking-widest">Read</span>
-                                        <span class="material-symbols-outlined text-slate-400 group-hover:text-teal-500 transition-colors group-hover:translate-x-1">arrow_right_alt</span>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
+                        <p class="text-xs sm:text-sm text-[#77736B] dark:text-slate-400">
+                            Concise observations from debugging, model reliability, and system architecture.
+                        </p>
                     </div>
 
-                    <!-- 4. Career & Open Source -->
-                    <div class="flex flex-col gap-8">
-                        <div class="flex items-center gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
-                            <div class="w-12 h-12 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-600 dark:text-violet-400 shadow-sm">
-                                <span class="material-symbols-outlined">school</span>
-                            </div>
-                            <h3 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Career, Student Life & Open Source</h3>
-                        </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <!-- Card -->
-                            <article class="flex flex-col group cursor-pointer bg-white/60 dark:bg-slate-900/60 backdrop-blur-lg rounded-[2rem] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)] hover:-translate-y-1 transition-all duration-300">
-                                <div class="p-8 sm:p-10 flex-1 flex flex-col">
-                                    <div class="flex items-center justify-between mb-6">
-                                        <span class="px-3 py-1.5 bg-violet-500/10 border border-violet-500/20 text-violet-700 dark:text-violet-400 text-xs font-black rounded-lg uppercase tracking-widest">Career Log</span>
-                                    </div>
-                                    <h4 class="text-2xl font-black text-slate-900 dark:text-white mb-4 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors leading-snug">Balancing B.Tech Data Science with Production-Ready Engineering</h4>
-                                    <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-8 font-medium">Sharing my personal advice on how I manage to architect and deploy complex applications while balancing rigorous university studies.</p>
-                                    <div class="mt-auto pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                                        <span class="text-sm font-black text-slate-900 dark:text-white uppercase tracking-widest">Read Article</span>
-                                        <span class="material-symbols-outlined text-slate-400 group-hover:text-violet-500 transition-colors group-hover:translate-x-1">arrow_right_alt</span>
-                                    </div>
-                                </div>
-                            </article>
-                            <!-- Card -->
-                            <article class="flex flex-col group cursor-pointer bg-white/60 dark:bg-slate-900/60 backdrop-blur-lg rounded-[2rem] border border-slate-200 dark:border-slate-800 overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)] hover:-translate-y-1 transition-all duration-300">
-                                <div class="p-8 sm:p-10 flex-1 flex flex-col">
-                                    <div class="flex items-center justify-between mb-6">
-                                        <span class="px-3 py-1.5 bg-amber-500/10 border border-amber-500/20 text-amber-700 dark:text-amber-400 text-xs font-black rounded-lg uppercase tracking-widest">Open Source</span>
-                                    </div>
-                                    <h4 class="text-2xl font-black text-slate-900 dark:text-white mb-4 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors leading-snug">The Value of Open Source Contributions in My Journey</h4>
-                                    <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-8 font-medium">Discussing my hands-on experiences in the open-source community and how contributing to global projects has made me a significantly better developer.</p>
-                                    <div class="mt-auto pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                                        <span class="text-sm font-black text-slate-900 dark:text-white uppercase tracking-widest">Read Article</span>
-                                        <span class="material-symbols-outlined text-slate-400 group-hover:text-amber-500 transition-colors group-hover:translate-x-1">arrow_right_alt</span>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-                    </div>
+                    <div id="journal-fieldnotes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+                </section>
 
-                </div>
             </div>
         </main>
 
@@ -464,28 +310,8 @@
         </div>
     </footer>
     </div>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const articles = document.querySelectorAll('article');
-            articles.forEach(article => {
-                const text = article.innerText;
-                const words = text.trim().split(/\s+/).length;
-                const readTime = Math.ceil(words / 200); // 200 words per minute
-
-                const metaContainer = article.querySelector('.flex.items-center.gap-3');
-                if (metaContainer) {
-                    const dot = document.createElement('span');
-                    dot.className = 'size-1 rounded-full bg-slate-300 dark:bg-slate-600';
-
-                    const timeSpan = document.createElement('span');
-                    timeSpan.textContent = `${readTime} min read`;
-
-                    metaContainer.appendChild(dot);
-                    metaContainer.appendChild(timeSpan);
-                }
-            });
-        });
-    </script>
+    <script src="js/journal-data.js" defer></script>
+    <script src="js/journal-app.js" defer></script>
     <script src="js/interactions.js" defer></script>
     <script src="js/palette.js" defer></script>
     <script src="js/lazy-loader.js" defer></script>

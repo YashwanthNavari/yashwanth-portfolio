@@ -7,7 +7,7 @@
         "category": "Machine Learning",
         "readTime": "5 min read",
         "image": "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&q=80&w=1000",
-        "link": "blog.html#post-1"
+        "link": "article.html?slug=edge-neural-networks"
     },
     {
         "id": 2,
@@ -17,7 +17,7 @@
         "category": "Web Development",
         "readTime": "8 min read",
         "image": "https://images.unsplash.com/photo-1550439062-609e1531270e?auto=format&fit=crop&q=80&w=1000",
-        "link": "blog.html#post-2"
+        "link": "article.html?slug=wasm-data-science"
     },
     {
         "id": 3,
@@ -27,6 +27,6 @@
         "category": "Data Engineering",
         "readTime": "6 min read",
         "image": "https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&q=80&w=1000",
-        "link": "blog.html#post-3"
+        "link": "article.html?slug=python-etl-pipelines"
     }
 ]

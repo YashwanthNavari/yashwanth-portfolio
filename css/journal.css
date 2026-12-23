@@ -1,0 +1,173 @@
+/* THE ENGINEERING JOURNAL — Warm-Neutral Editorial System */
+.journal-page-bg {
+    background:
+        radial-gradient(ellipse at 12% 8%, rgba(37, 99, 235, 0.06), transparent 36%),
+        radial-gradient(ellipse at 88% 14%, rgba(128, 63, 70, 0.06), transparent 38%),
+        #F5F1E9;
+    color: #25231F;
+}
+
+.dark .journal-page-bg {
+    background:
+        radial-gradient(ellipse at 12% 8%, rgba(37, 99, 235, 0.14), transparent 38%),
+        radial-gradient(ellipse at 88% 14%, rgba(16, 185, 129, 0.08), transparent 40%),
+        #0b1120;
+    color: #F1F5F9;
+}
+
+.journal-cover-card {
+    background: rgba(255, 255, 255, 0.84);
+    border: 1px solid #D7D0C3;
+    box-shadow: 0 22px 55px rgba(37, 35, 31, 0.08);
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), border-color 300ms ease, box-shadow 300ms ease;
+}
+
+.journal-cover-card:hover {
+    transform: translateY(-3px);
+    border-color: #803F46;
+    box-shadow: 0 26px 64px rgba(37, 35, 31, 0.12);
+}
+
+.dark .journal-cover-card {
+    background: rgba(15, 23, 42, 0.86);
+    border-color: rgba(148, 163, 184, 0.24);
+}
+
+.journal-filter-pill {
+    padding: 0.45rem 0.95rem;
+    border-radius: 9999px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid #D7D0C3;
+    color: #77736B;
+    transition: all 200ms ease;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.journal-filter-pill:hover {
+    color: #25231F;
+    border-color: #803F46;
+}
+
+.journal-filter-pill.is-active {
+    background: #25231F;
+    border-color: #25231F;
+    color: #F5F1E9;
+}
+
+.dark .journal-filter-pill {
+    background: rgba(30, 41, 59, 0.75);
+    border-color: rgba(71, 85, 105, 0.7);
+    color: #94a3b8;
+}
+
+.dark .journal-filter-pill.is-active {
+    background: #2563EB;
+    border-color: #3b82f6;
+    color: #ffffff;
+}
+
+/* Three Distinct Article Treatments */
+.journal-story-card,
+.journal-case-card,
+.journal-note-card,
+.journal-fieldnote-card {
+    background: rgba(255, 255, 255, 0.84);
+    border: 1px solid #D7D0C3;
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), border-color 260ms ease, box-shadow 260ms ease;
+}
+
+.journal-story-card:hover,
+.journal-case-card:hover,
+.journal-note-card:hover,
+.journal-fieldnote-card:hover {
+    transform: translateY(-3px);
+    border-color: #803F46;
+    box-shadow: 0 16px 38px rgba(37, 35, 31, 0.08);
+}
+
+.dark .journal-story-card,
+.dark .journal-case-card,
+.dark .journal-note-card,
+.dark .journal-fieldnote-card {
+    background: rgba(15, 23, 42, 0.82);
+    border-color: rgba(148, 163, 184, 0.22);
+}
+
+.journal-case-card {
+    border-left: 4px solid #803F46;
+}
+
+.dark .journal-case-card {
+    border-left-color: #38BDF8;
+}
+
+/* Reading Progress Bar (article.html) */
+#reading-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, #803F46 0%, #2563EB 60%, #0891B2 100%);
+    z-index: 9999;
+    transition: width 80ms linear;
+}
+
+.journal-prose h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-top: 2.25rem;
+    margin-bottom: 0.75rem;
+    color: #25231F;
+    letter-spacing: -0.02em;
+}
+
+.dark .journal-prose h2 {
+    color: #F8FAFC;
+}
+
+.journal-prose p {
+    font-size: 1.05rem;
+    line-height: 1.82;
+    margin-bottom: 1.25rem;
+    color: #3F3C36;
+}
+
+.dark .journal-prose p {
+    color: #CBD5E1;
+}
+
+.journal-prose pre {
+    background: #14161D;
+    color: #E2E8F0;
+    border: 1px solid rgba(200, 155, 84, 0.25);
+    border-radius: 14px;
+    padding: 1.15rem 1.25rem;
+    overflow-x: auto;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.84rem;
+    line-height: 1.6;
+    margin: 1.5rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .journal-cover-card,
+    .journal-story-card,
+    .journal-case-card,
+    .journal-note-card,
+    .journal-fieldnote-card {
+        transition: none;
+    }
+    .journal-cover-card:hover,
+    .journal-story-card:hover,
+    .journal-case-card:hover,
+    .journal-note-card:hover,
+    .journal-fieldnote-card:hover {
+        transform: none;
+    }
+}
