@@ -1,0 +1,184 @@
+/* ==========================================================================
+   ENGINEERING CAPABILITIES SHOWCASE — ASYMMETRIC EDITORIAL GLASS
+   ========================================================================== */
+
+.cap-showcase-section {
+    position: relative;
+    background:
+        radial-gradient(ellipse at 14% 18%, rgba(37, 99, 235, 0.10), transparent 46%),
+        radial-gradient(ellipse at 86% 24%, rgba(13, 148, 136, 0.09), transparent 44%),
+        radial-gradient(ellipse at 52% 84%, rgba(6, 182, 212, 0.08), transparent 46%);
+}
+
+/* Line-by-line Heading & Staggered Text Reveals */
+.cap-line-wrap {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+}
+
+.cap-line-inner {
+    display: block;
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+        opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--cl-delay, 0ms);
+}
+
+.is-cap-visible .cap-line-inner {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.cap-fade-up {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+        opacity 520ms ease var(--cf-delay, 120ms),
+        transform 520ms cubic-bezier(0.22, 1, 0.36, 1) var(--cf-delay, 120ms);
+}
+
+.is-cap-visible .cap-fade-up {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Glass Statistics Panel */
+.cap-stats-glass {
+    background: rgba(255, 255, 255, 0.66);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    box-shadow:
+        0 14px 36px rgba(30, 60, 100, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.94);
+}
+
+.dark .cap-stats-glass {
+    background: rgba(15, 23, 42, 0.74);
+    border-color: rgba(148, 163, 184, 0.22);
+}
+
+/* Five Differentiated Capability Glass Cards */
+.cap-glass-card {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+        0 20px 60px rgba(30, 60, 100, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+        opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 280ms ease,
+        box-shadow 340ms ease;
+}
+
+@supports (backdrop-filter: blur(22px)) or (-webkit-backdrop-filter: blur(22px)) {
+    .cap-glass-card {
+        background: rgba(255, 255, 255, 0.62);
+        backdrop-filter: blur(22px) saturate(150%);
+        -webkit-backdrop-filter: blur(22px) saturate(150%);
+    }
+}
+
+.cap-glass-card.is-card-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.cap-glass-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.62) 0%,
+        var(--cap-tint, rgba(37, 99, 235, 0.04)) 42%,
+        transparent 72%
+    );
+    opacity: 0.75;
+    transition: opacity 320ms ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.cap-glass-card > * {
+    position: relative;
+    z-index: 2;
+}
+
+.dark .cap-glass-card {
+    background: rgba(15, 23, 42, 0.76);
+    border-color: rgba(148, 163, 184, 0.2);
+    box-shadow: 0 20px 52px rgba(2, 6, 23, 0.48);
+}
+
+.cap-card-accent-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--cap-line, linear-gradient(90deg, #2563EB, #06B6D4));
+    opacity: 0.7;
+    transition: opacity 260ms ease;
+    z-index: 3;
+}
+
+.cap-icon-box {
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .cap-glass-card.is-card-visible:hover {
+        transform: translateY(-4px);
+        border-color: var(--cap-border, rgba(37, 99, 235, 0.45));
+        box-shadow:
+            0 24px 62px var(--cap-glow, rgba(37, 99, 235, 0.14)),
+            inset 0 1px 0 rgba(255, 255, 255, 0.98);
+    }
+
+    .cap-glass-card:hover::before {
+        opacity: 1;
+    }
+
+    .cap-glass-card:hover .cap-card-accent-line {
+        opacity: 1;
+    }
+
+    .cap-glass-card:hover .cap-icon-box {
+        transform: scale(1.07) rotate(-3deg);
+    }
+}
+
+.cap-tech-tag {
+    transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+
+.cap-tech-tag:hover {
+    transform: translateY(-1px);
+    border-color: var(--cap-border, rgba(37, 99, 235, 0.45));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cap-line-inner,
+    .cap-fade-up,
+    .cap-glass-card {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .cap-icon-box,
+    .cap-tech-tag {
+        transition: none !important;
+    }
+}
