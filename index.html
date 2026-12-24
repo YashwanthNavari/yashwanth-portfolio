@@ -979,11 +979,11 @@
                 </div>
             </div>
                     <!-- ENGINEERING CAPABILITIES SHOWCASE -->
-                    <section id="engineering-disciplines" class="cap-showcase-section w-full max-w-6xl mx-auto mt-24 sm:mt-28 px-2 sm:px-0 relative" aria-labelledby="cap-heading">
-                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                    <section id="engineering-disciplines" class="cap-showcase-section w-full max-w-[1220px] mx-auto mt-20 sm:mt-24 px-2 sm:px-0 relative" aria-labelledby="cap-heading">
+                        <div class="grid grid-cols-1 lg:grid-cols-[35fr_65fr] gap-6 lg:gap-8 items-start">
 
-                            <!-- LEFT (~35% / 4 cols): Editorial Introduction & Statistics Panel -->
-                            <div class="lg:col-span-4 flex flex-col gap-6">
+                            <!-- LEFT (~35%): Editorial Introduction, Statistics & Engineering Workflow -->
+                            <div class="flex flex-col gap-5 lg:sticky lg:top-24">
                                 <!-- Eyebrow -->
                                 <div class="cap-fade-up inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-blue-200/80 dark:border-blue-800/60 w-fit shadow-xs" style="--cf-delay: 40ms;">
                                     <span class="size-1.5 rounded-full bg-[#2563EB] dark:bg-cyan-400"></span>
@@ -991,34 +991,88 @@
                                 </div>
 
                                 <!-- Line-by-Line Main Heading -->
-                                <h2 id="cap-heading" class="hero-name-font text-3xl sm:text-4xl lg:text-[38px] font-normal text-[#101828] dark:text-white leading-[1.12] tracking-tight">
+                                <h2 id="cap-heading" class="hero-name-font text-3xl sm:text-4xl lg:text-[36px] font-normal text-[#101828] dark:text-white leading-[1.12] tracking-tight">
                                     <span class="cap-line-wrap"><span class="cap-line-inner" style="--cl-delay: 60ms;">I build AI.</span></span>
                                     <span class="cap-line-wrap"><span class="cap-line-inner" style="--cl-delay: 140ms;">I <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#0D9488]">engineer the systems</span> around it.</span></span>
                                 </h2>
 
                                 <!-- Preserved Description -->
-                                <p class="cap-fade-up text-[14px] sm:text-[14.5px] text-[#475467] dark:text-slate-300 leading-relaxed hero-body-font font-normal" style="--cf-delay: 200ms;">
+                                <p class="cap-fade-up text-[13.5px] sm:text-[14px] text-[#475467] dark:text-slate-300 leading-relaxed hero-body-font font-normal" style="--cf-delay: 200ms;">
                                     I'm a Data Science student at Woxsen University interested in the complete engineering journey—from understanding data and developing models to building applications that people can interact with. My projects span healthcare, agriculture, computer vision, IoT, and software systems, with a focus on turning technical concepts into working implementations.
                                 </p>
 
                                 <!-- Glass Statistics Strip -->
-                                <div class="cap-fade-up cap-stats-glass rounded-2xl p-5 grid grid-cols-2 divide-x divide-slate-200/80 dark:divide-slate-700/80" style="--cf-delay: 260ms;">
+                                <div class="cap-fade-up cap-stats-glass rounded-2xl p-4 sm:p-5 grid grid-cols-2 divide-x divide-slate-200/80 dark:divide-slate-700/80" style="--cf-delay: 240ms;">
                                     <div class="pr-4">
-                                        <span class="hero-name-font text-3xl sm:text-4xl text-[#101828] dark:text-white block leading-none" data-cap-stat="5" data-cap-prefix="0">05</span>
-                                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#2563EB] dark:text-cyan-400 mt-2 block hero-body-font">Engineering Disciplines</span>
+                                        <span class="hero-name-font text-3xl text-[#101828] dark:text-white block leading-none" data-cap-stat="5" data-cap-prefix="0">05</span>
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#2563EB] dark:text-cyan-400 mt-1.5 block hero-body-font">Engineering Disciplines</span>
                                     </div>
                                     <div class="pl-4">
-                                        <span class="hero-name-font text-3xl sm:text-4xl text-[#101828] dark:text-white block leading-none" data-cap-stat="29">29</span>
-                                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mt-2 block hero-body-font">Projects Across My Portfolio</span>
+                                        <span class="hero-name-font text-3xl text-[#101828] dark:text-white block leading-none" data-cap-stat="29">29</span>
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mt-1.5 block hero-body-font">Projects Across My Portfolio</span>
+                                    </div>
+                                </div>
+
+                                <!-- Engineering Workflow Glass Panel -->
+                                <div class="cap-fade-up cap-workflow-glass rounded-2xl p-5 sm:p-6 flex flex-col gap-4" style="--cf-delay: 280ms;">
+                                    <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-200/75 dark:border-slate-700/75">
+                                        <span class="text-[10.5px] font-black uppercase tracking-[0.16em] text-[#101828] dark:text-white hero-body-font">HOW I APPROACH ENGINEERING</span>
+                                        <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#0D9488] dark:text-teal-400">
+                                            <span class="size-1.5 rounded-full bg-gradient-to-r from-[#2563EB] to-[#0D9488]"></span>
+                                            3 Stages
+                                        </span>
+                                    </div>
+
+                                    <div class="cap-workflow-track flex flex-col gap-5 py-1">
+                                        <div class="cap-workflow-line" aria-hidden="true"></div>
+
+                                        <!-- Stage 01 -->
+                                        <div class="cap-workflow-stage relative flex items-start gap-3.5" style="--cw-delay: 300ms;">
+                                            <div class="cap-workflow-icon relative z-10 size-9 rounded-xl bg-blue-50 dark:bg-blue-950/70 border border-blue-200/80 dark:border-blue-800/70 text-[#2563EB] dark:text-blue-400 flex items-center justify-center shrink-0 shadow-xs">
+                                                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                                            </div>
+                                            <div class="min-w-0 pt-0.5">
+                                                <div class="text-[11px] font-black uppercase tracking-[0.14em] text-[#2563EB] dark:text-blue-400 hero-body-font">01 — UNDERSTAND</div>
+                                                <p class="text-[12.5px] text-[#475467] dark:text-slate-300 leading-relaxed mt-1 hero-body-font">
+                                                    Analyse the problem, requirements and technical foundations.
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <!-- Stage 02 -->
+                                        <div class="cap-workflow-stage relative flex items-start gap-3.5" style="--cw-delay: 400ms;">
+                                            <div class="cap-workflow-icon relative z-10 size-9 rounded-xl bg-cyan-50 dark:bg-cyan-950/70 border border-cyan-200/80 dark:border-cyan-800/70 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shrink-0 shadow-xs">
+                                                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+                                            </div>
+                                            <div class="min-w-0 pt-0.5">
+                                                <div class="text-[11px] font-black uppercase tracking-[0.14em] text-cyan-700 dark:text-cyan-400 hero-body-font">02 — ENGINEER</div>
+                                                <p class="text-[12.5px] text-[#475467] dark:text-slate-300 leading-relaxed mt-1 hero-body-font">
+                                                    Design the architecture, logic and components.
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <!-- Stage 03 -->
+                                        <div class="cap-workflow-stage relative flex items-start gap-3.5" style="--cw-delay: 500ms;">
+                                            <div class="cap-workflow-icon relative z-10 size-9 rounded-xl bg-teal-50 dark:bg-teal-950/70 border border-teal-200/80 dark:border-teal-800/70 text-[#0D9488] dark:text-teal-400 flex items-center justify-center shrink-0 shadow-xs">
+                                                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                                            </div>
+                                            <div class="min-w-0 pt-0.5">
+                                                <div class="text-[11px] font-black uppercase tracking-[0.14em] text-[#0D9488] dark:text-teal-400 hero-body-font">03 — IMPLEMENT</div>
+                                                <p class="text-[12.5px] text-[#475467] dark:text-slate-300 leading-relaxed mt-1 hero-body-font">
+                                                    Build, evaluate and continuously improve the solution.
+                                                </p>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- RIGHT (~65% / 8 cols): Asymmetric 5-Discipline Glass Grid -->
-                            <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <!-- RIGHT (~65%): Asymmetric 5-Discipline Glass Grid -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 items-stretch">
 
                                 <!-- CARD 01 (Lead Full-Width): Applied Machine Learning & Data Science (Blue) -->
-                                <article class="md:col-span-2 cap-glass-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-4"
+                                <article class="md:col-span-2 cap-glass-card rounded-3xl p-5 flex flex-col justify-between gap-3"
                                     style="--cap-tint: rgba(37, 99, 235, 0.05); --cap-line: linear-gradient(90deg, #2563EB, #60A5FA); --cap-border: rgba(37, 99, 235, 0.48); --cap-glow: rgba(37, 99, 235, 0.14);">
                                     <div class="cap-card-accent-line"></div>
                                     <div class="flex items-start justify-between gap-4">
@@ -1069,7 +1123,7 @@
                                 </article>
 
                                 <!-- CARD 02: Computer Vision & Intelligent Systems (Cyan) -->
-                                <article class="cap-glass-card rounded-3xl p-6 flex flex-col justify-between gap-4"
+                                <article class="cap-glass-card rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-3 h-full"
                                     style="--cap-tint: rgba(6, 182, 212, 0.05); --cap-line: linear-gradient(90deg, #06B6D4, #38BDF8); --cap-border: rgba(6, 182, 212, 0.5); --cap-glow: rgba(6, 182, 212, 0.14);">
                                     <div class="cap-card-accent-line"></div>
                                     <div class="flex items-start justify-between gap-3">
@@ -1084,16 +1138,16 @@
                                         <span class="hero-name-font text-3xl text-cyan-600/25 dark:text-cyan-400/25 leading-none shrink-0">02</span>
                                     </div>
 
-                                    <div class="space-y-2">
-                                        <h3 class="text-lg font-black text-[#101828] dark:text-white hero-body-font leading-snug">
+                                    <div class="space-y-1.5">
+                                        <h3 class="text-[16.5px] font-black text-[#101828] dark:text-white hero-body-font leading-snug">
                                             Helping software interpret visual information.
                                         </h3>
-                                        <p class="text-[13px] text-[#475467] dark:text-slate-300 leading-relaxed hero-body-font">
+                                        <p class="text-[12.5px] text-[#475467] dark:text-slate-300 leading-[1.55] hero-body-font">
                                             I explore computer vision applications involving image classification, visual inference, and explainability, with an interest in making model behaviour easier to inspect.
                                         </p>
                                     </div>
 
-                                    <div class="pt-3 border-t border-cyan-100/80 dark:border-slate-800 flex flex-wrap items-center gap-2">
+                                    <div class="pt-2.5 border-t border-cyan-100/80 dark:border-slate-800 flex flex-wrap items-center gap-1.5">
                                         <a href="https://github.com/YashwanthNavari/Surface-AI" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-50/90 dark:bg-cyan-950/50 border border-cyan-200/70 dark:border-cyan-800/50 text-cyan-700 dark:text-cyan-300 text-xs font-semibold hover:bg-cyan-100 transition-colors group/item">
                                             <span>Surface AI</span>
                                             <svg class="size-3 group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
@@ -1104,7 +1158,7 @@
                                         </a>
                                     </div>
 
-                                    <div class="pt-3 border-t border-cyan-100/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                                    <div class="pt-2.5 border-t border-cyan-100/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
                                         <div class="flex flex-wrap gap-1.5">
                                             <span class="cap-tech-tag px-2 py-0.5 rounded-md bg-white/80 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-[11px] font-semibold text-slate-600 dark:text-slate-300">PyTorch</span>
                                             <span class="cap-tech-tag px-2 py-0.5 rounded-md bg-white/80 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-[11px] font-semibold text-slate-600 dark:text-slate-300">OpenCV</span>
@@ -1119,7 +1173,7 @@
                                 </article>
 
                                 <!-- CARD 03: Generative AI & Intelligent Applications (Violet) -->
-                                <article class="cap-glass-card rounded-3xl p-6 flex flex-col justify-between gap-4"
+                                <article class="cap-glass-card rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-3 h-full"
                                     style="--cap-tint: rgba(139, 92, 246, 0.05); --cap-line: linear-gradient(90deg, #7C3AED, #A78BFA); --cap-border: rgba(139, 92, 246, 0.48); --cap-glow: rgba(139, 92, 246, 0.14);">
                                     <div class="cap-card-accent-line"></div>
                                     <div class="flex items-start justify-between gap-3">
@@ -1134,16 +1188,16 @@
                                         <span class="hero-name-font text-3xl text-violet-600/25 dark:text-violet-400/25 leading-none shrink-0">03</span>
                                     </div>
 
-                                    <div class="space-y-2">
-                                        <h3 class="text-lg font-black text-[#101828] dark:text-white hero-body-font leading-snug">
+                                    <div class="space-y-1.5">
+                                        <h3 class="text-[16.5px] font-black text-[#101828] dark:text-white hero-body-font leading-snug">
                                             Connecting AI capabilities with useful experiences.
                                         </h3>
-                                        <p class="text-[13px] text-[#475467] dark:text-slate-300 leading-relaxed hero-body-font">
+                                        <p class="text-[12.5px] text-[#475467] dark:text-slate-300 leading-[1.55] hero-body-font">
                                             I build applications that combine intelligent features with interfaces, data, and application logic to address domain-specific problems.
                                         </p>
                                     </div>
 
-                                    <div class="pt-3 border-t border-violet-100/80 dark:border-slate-800 flex flex-wrap items-center gap-2">
+                                    <div class="pt-2.5 border-t border-violet-100/80 dark:border-slate-800 flex flex-wrap items-center gap-1.5">
                                         <a href="https://github.com/YashwanthNavari/agrisathi--smart-farmer-assistant" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50/90 dark:bg-emerald-950/50 border border-emerald-200/70 dark:border-emerald-800/50 text-emerald-700 dark:text-emerald-300 text-xs font-semibold hover:bg-emerald-100 transition-colors group/item">
                                             <span>AgriSathi</span>
                                             <svg class="size-3 group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
@@ -1153,7 +1207,7 @@
                                         </button>
                                     </div>
 
-                                    <div class="pt-3 border-t border-violet-100/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                                    <div class="pt-2.5 border-t border-violet-100/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
                                         <div class="flex flex-wrap gap-1.5">
                                             <span class="cap-tech-tag px-2 py-0.5 rounded-md bg-white/80 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-[11px] font-semibold text-slate-600 dark:text-slate-300">Generative AI</span>
                                             <span class="cap-tech-tag px-2 py-0.5 rounded-md bg-white/80 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-[11px] font-semibold text-slate-600 dark:text-slate-300">React</span>
@@ -1168,7 +1222,7 @@
                                 </article>
 
                                 <!-- CARD 04: Full-Stack & Software Engineering (Teal) -->
-                                <article class="cap-glass-card rounded-3xl p-6 flex flex-col justify-between gap-4"
+                                <article class="cap-glass-card rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-3 h-full"
                                     style="--cap-tint: rgba(13, 148, 136, 0.05); --cap-line: linear-gradient(90deg, #0D9488, #2DD4BF); --cap-border: rgba(13, 148, 136, 0.48); --cap-glow: rgba(13, 148, 136, 0.14);">
                                     <div class="cap-card-accent-line"></div>
                                     <div class="flex items-start justify-between gap-3">
@@ -1183,16 +1237,16 @@
                                         <span class="hero-name-font text-3xl text-teal-600/25 dark:text-teal-400/25 leading-none shrink-0">04</span>
                                     </div>
 
-                                    <div class="space-y-2">
-                                        <h3 class="text-lg font-black text-[#101828] dark:text-white hero-body-font leading-snug">
+                                    <div class="space-y-1.5">
+                                        <h3 class="text-[16.5px] font-black text-[#101828] dark:text-white hero-body-font leading-snug">
                                             Engineering the application around the idea.
                                         </h3>
-                                        <p class="text-[13px] text-[#475467] dark:text-slate-300 leading-relaxed hero-body-font">
+                                        <p class="text-[12.5px] text-[#475467] dark:text-slate-300 leading-[1.55] hero-body-font">
                                             I develop application workflows that connect interfaces, APIs, databases, and business logic. My projects give me opportunities to explore how individual components fit into a complete software system.
                                         </p>
                                     </div>
 
-                                    <div class="pt-3 border-t border-teal-100/80 dark:border-slate-800 flex flex-wrap items-center gap-2">
+                                    <div class="pt-2.5 border-t border-teal-100/80 dark:border-slate-800 flex flex-wrap items-center gap-1.5">
                                         <a href="https://github.com/YashwanthNavari/Hospital-Management-System" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50/90 dark:bg-teal-950/50 border border-teal-200/70 dark:border-teal-800/50 text-[#0D9488] dark:text-teal-300 text-xs font-semibold hover:bg-teal-100 transition-colors group/item">
                                             <span>MedStack / Hospital Management</span>
                                             <svg class="size-3 group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
@@ -1203,7 +1257,7 @@
                                         </a>
                                     </div>
 
-                                    <div class="pt-3 border-t border-teal-100/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                                    <div class="pt-2.5 border-t border-teal-100/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
                                         <div class="flex flex-wrap gap-1.5">
                                             <span class="cap-tech-tag px-2 py-0.5 rounded-md bg-white/80 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-[11px] font-semibold text-slate-600 dark:text-slate-300">React</span>
                                             <span class="cap-tech-tag px-2 py-0.5 rounded-md bg-white/80 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-[11px] font-semibold text-slate-600 dark:text-slate-300">TypeScript</span>
@@ -1219,7 +1273,7 @@
                                 </article>
 
                                 <!-- CARD 05: IoT, Embedded Systems & Network Intelligence (Amber) -->
-                                <article class="cap-glass-card rounded-3xl p-6 flex flex-col justify-between gap-4"
+                                <article class="cap-glass-card rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-3 h-full"
                                     style="--cap-tint: rgba(217, 119, 6, 0.05); --cap-line: linear-gradient(90deg, #D97706, #FBBF24); --cap-border: rgba(217, 119, 6, 0.48); --cap-glow: rgba(217, 119, 6, 0.14);">
                                     <div class="cap-card-accent-line"></div>
                                     <div class="flex items-start justify-between gap-3">
@@ -1234,16 +1288,16 @@
                                         <span class="hero-name-font text-3xl text-amber-600/25 dark:text-amber-400/25 leading-none shrink-0">05</span>
                                     </div>
 
-                                    <div class="space-y-2">
-                                        <h3 class="text-lg font-black text-[#101828] dark:text-white hero-body-font leading-snug">
+                                    <div class="space-y-1.5">
+                                        <h3 class="text-[16.5px] font-black text-[#101828] dark:text-white hero-body-font leading-snug">
                                             Connecting devices, software, and infrastructure.
                                         </h3>
-                                        <p class="text-[13px] text-[#475467] dark:text-slate-300 leading-relaxed hero-body-font">
+                                        <p class="text-[12.5px] text-[#475467] dark:text-slate-300 leading-[1.55] hero-body-font">
                                             My interests also extend beyond conventional web and AI applications into connected systems, embedded hardware, and network-oriented engineering.
                                         </p>
                                     </div>
 
-                                    <div class="pt-3 border-t border-amber-100/80 dark:border-slate-800 flex flex-wrap items-center gap-2">
+                                    <div class="pt-2.5 border-t border-amber-100/80 dark:border-slate-800 flex flex-wrap items-center gap-1.5">
                                         <a href="#ip-showcase-title" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50/90 dark:bg-amber-950/50 border border-amber-200/70 dark:border-amber-800/50 text-amber-800 dark:text-amber-300 text-xs font-semibold hover:bg-amber-100 transition-colors group/item">
                                             <span>IoT Connectivity Device</span>
                                             <svg class="size-3 group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
@@ -1254,7 +1308,7 @@
                                         </a>
                                     </div>
 
-                                    <div class="pt-3 border-t border-amber-100/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                                    <div class="pt-2.5 border-t border-amber-100/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
                                         <div class="flex flex-wrap gap-1.5">
                                             <span class="cap-tech-tag px-2 py-0.5 rounded-md bg-white/80 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-[11px] font-semibold text-slate-600 dark:text-slate-300">IoT</span>
                                             <span class="cap-tech-tag px-2 py-0.5 rounded-md bg-white/80 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-[11px] font-semibold text-slate-600 dark:text-slate-300">Embedded Systems</span>
