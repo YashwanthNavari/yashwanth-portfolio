@@ -19,6 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/tailwind.prod.css" />
     <link rel="stylesheet" href="css/glass-system.css">
+    <link rel="stylesheet" href="css/about-signature.css">
     <link rel="stylesheet" href="css/premium-effects.css">
     <link rel="stylesheet" href="css/animations.css">
     <link rel="stylesheet" href="css/lanyard.css">
@@ -42,109 +43,141 @@
 </head>
 
 <body
-    class="bg-background-light dark:bg-background-dark text-[#111418] dark:text-gray-100 font-display min-h-screen flex flex-col overflow-x-hidden">
-    <main class="flex-grow w-full max-w-[1200px] mx-auto px-6 md:px-10 py-10 md:py-16 flex flex-col gap-16">
-        <section class="relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center py-10 overflow-hidden">
-            <!-- BACKGROUND SIGNATURE -->
-            <div class="absolute -top-10 -left-10 text-[120px] md:text-[200px] font-black text-slate-200/40 dark:text-slate-800/20 select-none pointer-events-none z-0 tracking-tighter">
+    class="about-page-bg text-[#17243A] dark:text-gray-100 font-display min-h-screen flex flex-col overflow-x-hidden">
+    <main class="flex-grow w-full max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-10 py-8 md:py-12 flex flex-col gap-16 md:gap-20">
+        <!-- ABOUT HERO — IDENTITY EXPERIENCE -->
+        <section class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center py-6 md:py-10">
+            <div class="absolute -top-8 -left-6 text-[100px] md:text-[180px] font-black text-blue-900/[0.04] dark:text-slate-800/20 select-none pointer-events-none z-0 tracking-tighter">
                 ENGINEER
             </div>
 
-            <div class="lg:col-span-4 flex justify-center lg:justify-start relative z-10 w-full">
-                <div id="about-lanyard" class="w-full" aria-label="Interactive 3D ID Card for Navari Yashwanth Reddy"></div>
+            <div class="lg:col-span-4 flex flex-col items-center lg:items-start gap-3 relative z-10 w-full">
+                <div class="w-full rounded-3xl p-2 glass-l2 relative overflow-hidden">
+                    <div id="about-lanyard" class="w-full rounded-2xl overflow-hidden" aria-label="Interactive 3D ID Card for Navari Yashwanth Reddy"></div>
+                </div>
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-l1 text-[11px] font-bold text-[#102B46] dark:text-cyan-300">
+                    <span class="size-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Available for Software Engineering Roles</span>
+                </div>
             </div>
 
-            <div class="lg:col-span-8 flex flex-col justify-center gap-8 relative z-10">
-                <div class="flex flex-col gap-4">
+            <div class="lg:col-span-8 flex flex-col justify-center gap-6 relative z-10">
+                <div class="flex flex-col gap-3">
                     <div class="flex items-center gap-3">
-                        <span class="h-px w-12 bg-primary"></span>
-                        <span class="text-sm font-black uppercase tracking-[0.3em] text-primary">About my Practice</span>
+                        <span class="h-px w-10 bg-gradient-to-r from-[#2563EB] to-[#06B6D4]"></span>
+                        <span class="text-xs sm:text-sm font-black uppercase tracking-[0.26em] text-[#2563EB] dark:text-cyan-400" data-true-focus>About My Practice</span>
                     </div>
-                    <h1 class="text-4xl md:text-6xl font-black tracking-tight text-[#111418] dark:text-white leading-[0.95]">
-                        Navari Yashwanth Reddy <br />
-                        <span class="text-primary italic">Software Engineer</span>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[#102B46] dark:text-white leading-[1.06]" data-text-pressure>
+                        Navari Yashwanth Reddy
                     </h1>
+                    <div class="flex flex-wrap items-center gap-3 text-xl sm:text-2xl font-extrabold">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#06B6D4]">Software Engineer</span>
+                        <span class="text-slate-300 dark:text-slate-600">·</span>
+                        <span class="text-type-wrap text-sm sm:text-base font-bold text-[#64748B] dark:text-slate-300">
+                            <span data-text-type="Full-Stack Engineering|Backend Systems|Applied AI &amp; Systems|Scalable Applications">Full-Stack Engineering</span><span class="text-type-cursor" aria-hidden="true"></span>
+                        </span>
+                    </div>
                 </div>
 
                 <!-- QUICK FACTS BAR -->
-                <div class="flex flex-wrap gap-4">
-                    <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-                        <span class="material-symbols-outlined text-primary text-sm">location_on</span>
-                        <span class="text-xs font-bold text-slate-600 dark:text-slate-400">Hyderabad, India</span>
+                <div class="flex flex-wrap gap-3">
+                    <div class="flex items-center gap-2 px-4 py-2 rounded-xl glass-l1">
+                        <span class="material-symbols-outlined text-[#2563EB] dark:text-cyan-400 text-sm">location_on</span>
+                        <span class="text-xs font-bold text-[#17243A] dark:text-slate-300">Hyderabad, India</span>
                     </div>
-                    <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-                        <span class="material-symbols-outlined text-secondary text-sm">school</span>
-                        <span class="text-xs font-bold text-slate-600 dark:text-slate-400">Woxsen University</span>
+                    <div class="flex items-center gap-2 px-4 py-2 rounded-xl glass-l1">
+                        <span class="material-symbols-outlined text-[#06B6D4] text-sm">school</span>
+                        <span class="text-xs font-bold text-[#17243A] dark:text-slate-300">Woxsen University · B.Tech Data Science</span>
                     </div>
-                    <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-                        <span class="material-symbols-outlined text-amber-500 text-sm">bolt</span>
-                        <span class="text-xs font-bold text-slate-600 dark:text-slate-400">Open to Opportunities</span>
+                    <div class="flex items-center gap-2 px-4 py-2 rounded-xl glass-l1">
+                        <span class="material-symbols-outlined text-amber-500 text-sm">workspace_premium</span>
+                        <span class="text-xs font-bold text-[#17243A] dark:text-slate-300">Design Patent #470097-001</span>
                     </div>
                 </div>
 
-                <div class="max-w-2xl">
-                    <p class="text-lg md:text-xl leading-relaxed text-slate-600 dark:text-slate-300 font-medium opacity-90 text-justify">
+                <div class="max-w-2xl p-5 rounded-2xl glass-l1">
+                    <p class="text-base sm:text-lg leading-relaxed text-[#17243A] dark:text-slate-200 font-medium">
                         I am a dedicated Software Engineer with experience in application development, full-stack engineering, backend systems, databases, cloud technologies, and modern software development practices. I focus on designing clean, maintainable architectures and building reliable, scalable software products that solve real-world problems.
                     </p>
                 </div>
             </div>
         </section>
-        <!-- 1. ENGINEERING DNA -->
-        <section class="reveal mt-16">
-            <div class="flex flex-col gap-10">
-                <div class="flex flex-col gap-3 text-center items-center">
-                    <div class="inline-flex items-center justify-center p-3 rounded-2xl bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 mb-2">
-                        <span class="material-symbols-outlined text-3xl">fingerprint</span>
+
+        <!-- 1. MY ENGINEERING DNA (Interactive Dashboard) -->
+        <section id="about-dna" class="reveal">
+            <div class="flex flex-col gap-8">
+                <div class="flex flex-col gap-2.5 text-center items-center">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-l1 text-[#2563EB] dark:text-cyan-400 text-xs font-black uppercase tracking-widest">
+                        <span class="material-symbols-outlined text-base">fingerprint</span>
+                        <span>Technical Foundation</span>
                     </div>
-                    <h2 class="text-3xl md:text-4xl font-black tracking-tight text-slate-900 dark:text-white">My Engineering DNA</h2>
-                    <div class="h-1.5 w-16 bg-primary rounded-full"></div>
+                    <h2 class="text-3xl md:text-4xl font-black tracking-tight text-[#102B46] dark:text-white" data-true-focus>My Engineering DNA</h2>
                 </div>
-                <div class="max-w-5xl mx-auto w-full p-8 md:p-12 rounded-[2.5rem] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl relative overflow-hidden">
-                    <div class="absolute -right-20 -top-20 w-64 h-64 bg-primary/5 rounded-full blur-[80px]"></div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 relative z-10 items-center">
-                        <div class="flex flex-col justify-center gap-6">
-                            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Core Competencies</h3>
-                            <div class="space-y-5">
-                                <!-- Progress Bars -->
+
+                <div class="w-full p-6 sm:p-8 md:p-10 rounded-[2rem] glass-l2 relative overflow-hidden">
+                    <div class="absolute -right-20 -top-20 w-72 h-72 bg-blue-500/10 rounded-full blur-[80px] pointer-events-none"></div>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 relative z-10 items-center">
+                        <!-- Left: Verified Competencies -->
+                        <div class="lg:col-span-6 flex flex-col justify-center gap-5">
+                            <h3 class="text-xl font-black text-[#102B46] dark:text-white">Core Competencies</h3>
+                            <div class="space-y-4">
                                 <div>
-                                    <div class="flex justify-between text-sm font-bold mb-1.5"><span class="text-slate-700 dark:text-slate-300">Problem Solver</span><span class="text-primary">100%</span></div>
-                                    <div class="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full relative overflow-hidden" style="width: 100%"><div class="absolute inset-0 bg-white/20 animate-[shimmer_2s_infinite]"></div></div></div>
+                                    <div class="flex justify-between text-sm font-bold mb-1.5"><span class="text-[#17243A] dark:text-slate-200">Problem Solver</span><span class="text-[#2563EB] dark:text-cyan-400 font-mono">100%</span></div>
+                                    <div class="h-2.5 w-full bg-slate-200/70 dark:bg-slate-800 rounded-full overflow-hidden"><div class="dna-bar-fill h-full bg-gradient-to-r from-[#2563EB] to-[#06B6D4] rounded-full" style="--dna-w: 100%"></div></div>
                                 </div>
                                 <div>
-                                    <div class="flex justify-between text-sm font-bold mb-1.5"><span class="text-slate-700 dark:text-slate-300">Continuous Learning</span><span class="text-primary">100%</span></div>
-                                    <div class="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full relative overflow-hidden" style="width: 100%"><div class="absolute inset-0 bg-white/20 animate-[shimmer_2s_infinite]"></div></div></div>
+                                    <div class="flex justify-between text-sm font-bold mb-1.5"><span class="text-[#17243A] dark:text-slate-200">Continuous Learning</span><span class="text-[#2563EB] dark:text-cyan-400 font-mono">100%</span></div>
+                                    <div class="h-2.5 w-full bg-slate-200/70 dark:bg-slate-800 rounded-full overflow-hidden"><div class="dna-bar-fill h-full bg-gradient-to-r from-[#2563EB] to-[#06B6D4] rounded-full" style="--dna-w: 100%"></div></div>
                                 </div>
                                 <div>
-                                    <div class="flex justify-between text-sm font-bold mb-1.5"><span class="text-slate-700 dark:text-slate-300">Research Mindset</span><span class="text-primary">90%</span></div>
-                                    <div class="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 90%"></div></div>
+                                    <div class="flex justify-between text-sm font-bold mb-1.5"><span class="text-[#17243A] dark:text-slate-200">Research Mindset</span><span class="text-[#2563EB] dark:text-cyan-400 font-mono">90%</span></div>
+                                    <div class="h-2.5 w-full bg-slate-200/70 dark:bg-slate-800 rounded-full overflow-hidden"><div class="dna-bar-fill h-full bg-gradient-to-r from-[#2563EB] to-[#06B6D4] rounded-full" style="--dna-w: 90%"></div></div>
                                 </div>
                                 <div>
-                                    <div class="flex justify-between text-sm font-bold mb-1.5"><span class="text-slate-700 dark:text-slate-300">AI Innovation</span><span class="text-primary">90%</span></div>
-                                    <div class="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 90%"></div></div>
+                                    <div class="flex justify-between text-sm font-bold mb-1.5"><span class="text-[#17243A] dark:text-slate-200">AI Innovation</span><span class="text-[#2563EB] dark:text-cyan-400 font-mono">90%</span></div>
+                                    <div class="h-2.5 w-full bg-slate-200/70 dark:bg-slate-800 rounded-full overflow-hidden"><div class="dna-bar-fill h-full bg-gradient-to-r from-[#2563EB] to-[#06B6D4] rounded-full" style="--dna-w: 90%"></div></div>
                                 </div>
                                 <div>
-                                    <div class="flex justify-between text-sm font-bold mb-1.5"><span class="text-slate-700 dark:text-slate-300">System Design</span><span class="text-primary">85%</span></div>
-                                    <div class="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 85%"></div></div>
+                                    <div class="flex justify-between text-sm font-bold mb-1.5"><span class="text-[#17243A] dark:text-slate-200">System Design</span><span class="text-[#2563EB] dark:text-cyan-400 font-mono">85%</span></div>
+                                    <div class="h-2.5 w-full bg-slate-200/70 dark:bg-slate-800 rounded-full overflow-hidden"><div class="dna-bar-fill h-full bg-gradient-to-r from-[#2563EB] to-[#06B6D4] rounded-full" style="--dna-w: 85%"></div></div>
                                 </div>
                                 <div>
-                                    <div class="flex justify-between text-sm font-bold mb-1.5"><span class="text-slate-700 dark:text-slate-300">Product Thinking</span><span class="text-primary">80%</span></div>
-                                    <div class="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 80%"></div></div>
+                                    <div class="flex justify-between text-sm font-bold mb-1.5"><span class="text-[#17243A] dark:text-slate-200">Product Thinking</span><span class="text-[#2563EB] dark:text-cyan-400 font-mono">80%</span></div>
+                                    <div class="h-2.5 w-full bg-slate-200/70 dark:bg-slate-800 rounded-full overflow-hidden"><div class="dna-bar-fill h-full bg-gradient-to-r from-[#2563EB] to-[#06B6D4] rounded-full" style="--dna-w: 80%"></div></div>
                                 </div>
                             </div>
                         </div>
-                        <div class="flex items-center justify-center relative">
-                            <!-- Animated Radar/Circle visualization -->
-                            <div class="relative size-64 flex items-center justify-center">
-                                <div class="absolute inset-0 rounded-full border border-dashed border-slate-300 dark:border-slate-700 animate-[spin_20s_linear_infinite]"></div>
-                                <div class="absolute inset-4 rounded-full border border-slate-200 dark:border-slate-800 animate-[spin_15s_linear_infinite_reverse]"></div>
-                                <div class="absolute inset-12 rounded-full border border-primary/20 bg-primary/5"></div>
-                                <div class="size-24 rounded-full bg-gradient-to-tr from-primary to-indigo-600 shadow-xl shadow-primary/30 flex items-center justify-center text-white z-10 animate-pulse-slow">
-                                    <span class="material-symbols-outlined text-4xl">psychology</span>
+
+                        <!-- Right: Interactive Radial Engineering Visualization -->
+                        <div class="lg:col-span-6 flex flex-col items-center justify-center gap-5">
+                            <div class="relative size-64 sm:size-72 flex items-center justify-center">
+                                <div class="absolute inset-0 rounded-full border border-dashed border-blue-400/35 animate-[spin_22s_linear_infinite]"></div>
+                                <div class="absolute inset-5 rounded-full border border-cyan-400/30 animate-[spin_16s_linear_infinite_reverse]"></div>
+                                <div class="absolute inset-12 rounded-full border border-blue-500/20 bg-blue-500/5"></div>
+                                <div class="size-24 rounded-full bg-gradient-to-tr from-[#102B46] via-[#2563EB] to-[#06B6D4] shadow-xl shadow-blue-600/30 flex flex-col items-center justify-center text-white z-10">
+                                    <span class="material-symbols-outlined text-3xl">psychology</span>
+                                    <span class="text-[9px] font-black uppercase tracking-widest mt-0.5">DNA</span>
                                 </div>
-                                <!-- Orbiting Elements -->
-                                <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 size-12 rounded-full bg-white dark:bg-slate-800 shadow-md flex items-center justify-center text-primary text-xs font-black border border-slate-100 dark:border-slate-700">Code</div>
-                                <div class="absolute bottom-4 right-2 size-12 rounded-full bg-white dark:bg-slate-800 shadow-md flex items-center justify-center text-emerald-500 text-xs font-black border border-slate-100 dark:border-slate-700">Data</div>
-                                <div class="absolute bottom-4 left-2 size-12 rounded-full bg-white dark:bg-slate-800 shadow-md flex items-center justify-center text-purple-500 text-xs font-black border border-slate-100 dark:border-slate-700">UX</div>
+                                <!-- Interactive Capability Nodes -->
+                                <button type="button" class="dna-node-btn is-active absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-full glass-l1 text-[#2563EB] dark:text-cyan-300 text-xs font-black cursor-pointer"
+                                    data-dna-title="Software & Full-Stack Code"
+                                    data-dna-desc="React, TypeScript, REST APIs, databases, and scalable application architecture (MedStack, LifeLink, DeployPulse).">Code</button>
+                                <button type="button" class="dna-node-btn absolute top-1/4 right-0 translate-x-1/4 px-3 py-1.5 rounded-full glass-l1 text-emerald-600 dark:text-emerald-400 text-xs font-black cursor-pointer"
+                                    data-dna-title="Data & Applied ML"
+                                    data-dna-desc="Feature engineering, predictive modeling, and evaluation pipelines (StrokeGuard.ai, Cricbuzz LiveStats).">Data</button>
+                                <button type="button" class="dna-node-btn absolute bottom-1/4 right-0 translate-x-1/4 px-3 py-1.5 rounded-full glass-l1 text-cyan-600 dark:text-cyan-400 text-xs font-black cursor-pointer"
+                                    data-dna-title="Computer Vision & AI"
+                                    data-dna-desc="CNN inspection, visual inference, and AI assistants (Surface AI, ClipForge AI, SupportSphere).">AI / CV</button>
+                                <button type="button" class="dna-node-btn absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 px-3 py-1.5 rounded-full glass-l1 text-[#102B46] dark:text-blue-300 text-xs font-black cursor-pointer"
+                                    data-dna-title="Systems & IoT"
+                                    data-dna-desc="Connected hardware and network intelligence (Govt. of India Design Patent #470097-001, Smart Campus Network).">Systems</button>
+                                <button type="button" class="dna-node-btn absolute bottom-1/4 left-0 -translate-x-1/4 px-3 py-1.5 rounded-full glass-l1 text-violet-600 dark:text-violet-400 text-xs font-black cursor-pointer"
+                                    data-dna-title="Product & UX"
+                                    data-dna-desc="Human-centered interfaces, glassmorphism systems, and accessible responsive experiences.">UX</button>
+                            </div>
+                            <div class="w-full max-w-md p-4 rounded-2xl glass-l1 text-center">
+                                <div id="dna-inspector-title" class="text-xs font-black uppercase tracking-wider text-[#2563EB] dark:text-cyan-400">Software &amp; Full-Stack Code</div>
+                                <p id="dna-inspector-desc" class="text-xs text-[#64748B] dark:text-slate-300 mt-1 leading-relaxed">React, TypeScript, REST APIs, databases, and scalable application architecture (MedStack, LifeLink, DeployPulse).</p>
                             </div>
                         </div>
                     </div>
@@ -152,145 +185,142 @@
             </div>
         </section>
 
-        <!-- 2. NUMBERS THAT DEFINE ME -->
-        <section class="reveal mt-20">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
-                <!-- Stat 1 -->
-                <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col items-center justify-center text-center gap-2 hover:-translate-y-1 transition-transform group hover:border-primary/50">
-                    <span class="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 group-hover:scale-110 transition-transform">9+</span>
-                    <span class="text-sm font-black text-slate-500 uppercase tracking-wider mt-1">Projects Built</span>
+        <!-- 2. ENGINEERING METRICS -->
+        <section id="about-metrics" class="reveal">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 w-full">
+                <div class="p-6 sm:p-8 rounded-3xl glass-l2 flex flex-col items-center justify-center text-center gap-1.5 group">
+                    <span class="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#06B6D4] group-hover:scale-105 transition-transform" data-about-count="9" data-about-suffix="+">9+</span>
+                    <span class="text-xs font-black text-[#64748B] dark:text-slate-400 uppercase tracking-wider mt-1">Projects Built</span>
                 </div>
-                <!-- Stat 2 -->
-                <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col items-center justify-center text-center gap-2 hover:-translate-y-1 transition-transform group hover:border-emerald-500/50">
-                    <span class="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-teal-500 group-hover:scale-110 transition-transform">2+</span>
-                    <span class="text-sm font-black text-slate-500 uppercase tracking-wider mt-1">Certifications</span>
+                <div class="p-6 sm:p-8 rounded-3xl glass-l2 flex flex-col items-center justify-center text-center gap-1.5 group">
+                    <span class="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#10B981] to-[#06B6D4] group-hover:scale-105 transition-transform" data-about-count="2" data-about-suffix="+">2+</span>
+                    <span class="text-xs font-black text-[#64748B] dark:text-slate-400 uppercase tracking-wider mt-1">Certifications</span>
                 </div>
-                <!-- Stat 3 -->
-                <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col items-center justify-center text-center gap-2 hover:-translate-y-1 transition-transform group hover:border-amber-500/50">
-                    <span class="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-orange-500 group-hover:scale-110 transition-transform">1</span>
-                    <span class="text-sm font-black text-slate-500 uppercase tracking-wider mt-1">Govt. Patent</span>
+                <div class="p-6 sm:p-8 rounded-3xl glass-l2 flex flex-col items-center justify-center text-center gap-1.5 group">
+                    <span class="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-orange-500 group-hover:scale-105 transition-transform" data-about-count="1">1</span>
+                    <span class="text-xs font-black text-[#64748B] dark:text-slate-400 uppercase tracking-wider mt-1">Govt. Patent</span>
                 </div>
-                <!-- Stat 4 -->
-                <div class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col items-center justify-center text-center gap-2 hover:-translate-y-1 transition-transform group hover:border-purple-500/50">
-                    <span class="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-pink-500 group-hover:scale-110 transition-transform">∞</span>
-                    <span class="text-sm font-black text-slate-500 uppercase tracking-wider mt-1">Curiosity</span>
+                <div class="p-6 sm:p-8 rounded-3xl glass-l2 flex flex-col items-center justify-center text-center gap-1.5 group">
+                    <span class="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-indigo-500 group-hover:scale-105 transition-transform">∞</span>
+                    <span class="text-xs font-black text-[#64748B] dark:text-slate-400 uppercase tracking-wider mt-1">Curiosity</span>
                 </div>
             </div>
         </section>
 
-        <!-- 3. WHAT DRIVES ME -->
-        <section class="reveal mt-20">
-            <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-12 bg-slate-900 rounded-[3rem] p-10 md:p-16 relative overflow-hidden shadow-2xl">
-                <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
-                <div class="absolute -right-32 -bottom-32 w-96 h-96 bg-primary/30 blur-[100px] rounded-full"></div>
-                
-                <div class="md:w-[55%] relative z-10 flex flex-col gap-6">
-                    <div class="inline-flex items-center gap-2 text-primary font-black tracking-widest uppercase text-sm">
-                        <span class="h-px w-8 bg-primary"></span> Why I Build
+        <!-- 3. ENGINEERING PHILOSOPHY -->
+        <section id="about-philosophy" class="reveal">
+            <div class="w-full flex flex-col md:flex-row items-center gap-10 bg-gradient-to-br from-[#071729] via-[#102B46] to-[#071729] glass-l3-dark rounded-[2.5rem] p-8 sm:p-10 md:p-14 relative overflow-hidden">
+                <div class="absolute -right-28 -bottom-28 w-96 h-96 bg-[#2563EB]/25 blur-[110px] rounded-full pointer-events-none"></div>
+                <div class="absolute -left-24 -top-24 w-72 h-72 bg-[#06B6D4]/20 blur-[100px] rounded-full pointer-events-none"></div>
+
+                <div class="md:w-[58%] relative z-10 flex flex-col gap-5">
+                    <div class="inline-flex items-center gap-2 text-[#06B6D4] font-black tracking-widest uppercase text-xs">
+                        <span class="h-px w-8 bg-[#06B6D4]"></span> Why I Build
                     </div>
-                    <h3 class="text-3xl md:text-4xl font-black text-white leading-tight">I don't build projects simply to complete assignments.</h3>
-                    <p class="text-lg text-slate-300 leading-relaxed font-medium">
+                    <h3 class="text-3xl md:text-4xl font-black text-white leading-tight">
+                        I don't build projects simply to complete assignments.
+                    </h3>
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed font-medium">
                         I enjoy solving problems that impact real people. Whether it's an AI assistant, a healthcare platform, or an intelligent automation system, my goal is always the same:
                     </p>
-                    <p class="text-xl font-bold text-white leading-relaxed mt-2">
-                        Build software that is <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">useful</span>, <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-400">scalable</span>, and <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">meaningful</span>.
+                    <p class="text-xl font-bold text-white leading-relaxed">
+                        Build software that is <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">useful</span>, <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">scalable</span>, and <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-blue-400">meaningful</span>.
                     </p>
                 </div>
-                <div class="md:w-[45%] relative z-10 flex justify-center">
-                    <div class="size-64 md:size-80 relative">
-                        <div class="absolute inset-0 bg-gradient-to-tr from-primary/40 to-secondary/40 rounded-full blur-2xl"></div>
-                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover rounded-full border-4 border-slate-800 shadow-2xl relative z-10 grayscale hover:grayscale-0 transition-all duration-700" alt="Code driving impact" loading="lazy" decoding="async">
+                <div class="md:w-[42%] relative z-10 flex justify-center">
+                    <div class="size-60 sm:size-72 relative">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-[#2563EB]/40 to-[#06B6D4]/40 rounded-full blur-2xl"></div>
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover rounded-full border-2 border-cyan-400/35 shadow-2xl relative z-10 grayscale hover:grayscale-0 transition-all duration-700" alt="Code driving impact" loading="lazy" decoding="async">
                     </div>
                 </div>
             </div>
         </section>
+
+        <!-- Curved SVG Text Loop Transition -->
+        <div class="svg-text-loop-band py-2" aria-hidden="true">
+            <svg viewBox="0 0 1440 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <path id="about-curve-track" d="M -120 46 Q 360 12 720 44 T 1560 40" />
+                    <linearGradient id="about-curve-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#2563EB" stop-opacity="0.7" />
+                        <stop offset="50%" stop-color="#06B6D4" stop-opacity="0.82" />
+                        <stop offset="100%" stop-color="#10B981" stop-opacity="0.7" />
+                    </linearGradient>
+                </defs>
+                <text fill="url(#about-curve-grad)" font-size="12.5" font-weight="800" letter-spacing="0.22em" font-family="Plus Jakarta Sans, Inter, sans-serif">
+                    <textPath href="#about-curve-track" startOffset="0%" data-svg-text-loop data-speed="0.035">
+                        ENGINEERING · INNOVATION · SOFTWARE · ARCHITECTURE · EXECUTION · ENGINEERING · INNOVATION · SOFTWARE · ARCHITECTURE · EXECUTION ·
+                    </textPath>
+                </text>
+            </svg>
+        </div>
 
         <!-- 4. AREAS I LOVE SOLVING -->
-        <section class="reveal mt-24">
-            <div class="flex flex-col gap-10">
-                <div class="flex flex-col gap-3 items-center text-center">
-                    <h2 class="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Areas I Love Solving</h2>
-                    <div class="h-1.5 w-16 bg-primary rounded-full"></div>
+        <section id="about-domains" class="reveal">
+            <div class="flex flex-col gap-8">
+                <div class="flex flex-col gap-2.5 items-center text-center">
+                    <h2 class="text-3xl font-black tracking-tight text-[#102B46] dark:text-white" data-true-focus>Areas I Love Solving</h2>
+                    <div class="h-1.5 w-16 bg-gradient-to-r from-[#2563EB] to-[#06B6D4] rounded-full"></div>
                 </div>
-                
-                <div class="flex flex-wrap justify-center gap-4 max-w-4xl mx-auto">
-                    <!-- Badges for Domains -->
-                    <div class="px-6 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:scale-105 hover:border-blue-500 transition-all font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2.5 cursor-default hover:text-blue-500"><span class="text-xl">🧠</span> AI Applications</div>
-                    <div class="px-6 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:scale-105 hover:border-emerald-500 transition-all font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2.5 cursor-default hover:text-emerald-500"><span class="text-xl">🏥</span> Healthcare</div>
-                    <div class="px-6 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:scale-105 hover:border-amber-500 transition-all font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2.5 cursor-default hover:text-amber-500"><span class="text-xl">🎓</span> Education</div>
-                    <div class="px-6 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:scale-105 hover:border-purple-500 transition-all font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2.5 cursor-default hover:text-purple-500"><span class="text-xl">🏙️</span> Smart Cities</div>
-                    <div class="px-6 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:scale-105 hover:border-cyan-500 transition-all font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2.5 cursor-default hover:text-cyan-500"><span class="text-xl">⚙️</span> Automation</div>
-                    <div class="px-6 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:scale-105 hover:border-indigo-500 transition-all font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2.5 cursor-default hover:text-indigo-500"><span class="text-xl">👁️</span> Computer Vision</div>
-                    <div class="px-6 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:scale-105 hover:border-pink-500 transition-all font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2.5 cursor-default hover:text-pink-500"><span class="text-xl">📊</span> Data Analytics</div>
-                    <div class="px-6 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:scale-105 hover:border-red-500 transition-all font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2.5 cursor-default hover:text-red-500"><span class="text-xl">🛡️</span> Cybersecurity</div>
-                    <div class="px-6 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:scale-105 hover:border-orange-500 transition-all font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2.5 cursor-default hover:text-orange-500"><span class="text-xl">🏢</span> Enterprise Software</div>
+
+                <div class="flex flex-wrap justify-center gap-3.5 max-w-5xl mx-auto">
+                    <div class="domain-capsule px-5 py-3 rounded-2xl glass-l1 font-bold text-[#17243A] dark:text-slate-200 flex items-center gap-2.5 text-sm" title="Intelligent assistants and LLM workflows"><span class="material-symbols-outlined text-[#2563EB]">psychology</span><span>AI Applications</span></div>
+                    <div class="domain-capsule px-5 py-3 rounded-2xl glass-l1 font-bold text-[#17243A] dark:text-slate-200 flex items-center gap-2.5 text-sm" title="Clinical prediction & hospital management"><span class="material-symbols-outlined text-[#10B981]">medical_services</span><span>Healthcare</span></div>
+                    <div class="domain-capsule px-5 py-3 rounded-2xl glass-l1 font-bold text-[#17243A] dark:text-slate-200 flex items-center gap-2.5 text-sm" title="Learning tools and technical knowledge systems"><span class="material-symbols-outlined text-amber-500">school</span><span>Education</span></div>
+                    <div class="domain-capsule px-5 py-3 rounded-2xl glass-l1 font-bold text-[#17243A] dark:text-slate-200 flex items-center gap-2.5 text-sm" title="IoT sensor networks and campus telemetry"><span class="material-symbols-outlined text-violet-500">location_city</span><span>Smart Cities</span></div>
+                    <div class="domain-capsule px-5 py-3 rounded-2xl glass-l1 font-bold text-[#17243A] dark:text-slate-200 flex items-center gap-2.5 text-sm" title="CI/CD diagnostics and workflow automation"><span class="material-symbols-outlined text-[#06B6D4]">settings_suggest</span><span>Automation</span></div>
+                    <div class="domain-capsule px-5 py-3 rounded-2xl glass-l1 font-bold text-[#17243A] dark:text-slate-200 flex items-center gap-2.5 text-sm" title="Surface defect inspection and visual inference"><span class="material-symbols-outlined text-indigo-500">visibility</span><span>Computer Vision</span></div>
+                    <div class="domain-capsule px-5 py-3 rounded-2xl glass-l1 font-bold text-[#17243A] dark:text-slate-200 flex items-center gap-2.5 text-sm" title="Real-time telemetry and predictive analytics"><span class="material-symbols-outlined text-sky-500">analytics</span><span>Data Analytics</span></div>
+                    <div class="domain-capsule px-5 py-3 rounded-2xl glass-l1 font-bold text-[#17243A] dark:text-slate-200 flex items-center gap-2.5 text-sm" title="Secure network architecture & defensive tooling"><span class="material-symbols-outlined text-rose-500">shield</span><span>Cybersecurity</span></div>
+                    <div class="domain-capsule px-5 py-3 rounded-2xl glass-l1 font-bold text-[#17243A] dark:text-slate-200 flex items-center gap-2.5 text-sm" title="Full-stack business platforms and APIs"><span class="material-symbols-outlined text-orange-500">domain</span><span>Enterprise Software</span></div>
                 </div>
             </div>
         </section>
 
-        <!-- 5. MY WORKFLOW -->
-        <section class="reveal mt-24">
-            <div class="flex flex-col gap-10">
-                <div class="flex flex-col gap-3 items-center text-center">
-                    <h2 class="text-3xl font-black tracking-tight text-slate-900 dark:text-white">My Engineering Workflow</h2>
-                    <div class="h-1.5 w-16 bg-primary rounded-full"></div>
+        <!-- 5. MY ENGINEERING WORKFLOW -->
+        <section id="about-workflow" class="reveal">
+            <div class="flex flex-col gap-8">
+                <div class="flex flex-col gap-2.5 items-center text-center">
+                    <h2 class="text-3xl font-black tracking-tight text-[#102B46] dark:text-white">My Engineering Workflow</h2>
+                    <div class="h-1.5 w-16 bg-gradient-to-r from-[#2563EB] to-[#06B6D4] rounded-full"></div>
                 </div>
-                
-                <div class="relative w-full max-w-5xl mx-auto py-8">
-                    <!-- Horizontal Line -->
-                    <div class="hidden md:block absolute top-1/2 left-0 w-full h-1.5 bg-slate-100 dark:bg-slate-800 -translate-y-1/2 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-primary via-emerald-500 to-purple-500 w-full animate-[shimmer_3s_linear_infinite]"></div>
+
+                <div class="relative w-full p-6 sm:p-8 rounded-[2rem] glass-l2">
+                    <div class="hidden md:block absolute top-[56px] left-12 right-12 h-1 bg-slate-200/80 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div class="workflow-line-fill h-full w-full bg-gradient-to-r from-[#2563EB] via-[#06B6D4] to-[#10B981]"></div>
                     </div>
-                    
-                    <div class="flex flex-col md:flex-row justify-between items-center gap-8 md:gap-4 relative z-10 px-4">
-                        <!-- Step 1 -->
-                        <div class="flex flex-col items-center gap-3 group">
-                            <div class="size-16 rounded-full bg-white dark:bg-slate-900 border-4 border-slate-100 dark:border-slate-800 shadow-xl flex items-center justify-center text-primary group-hover:border-primary group-hover:scale-110 transition-all">
-                                <span class="material-symbols-outlined text-2xl">lightbulb</span>
-                            </div>
-                            <span class="font-black text-slate-700 dark:text-slate-300 text-sm tracking-wide">IDEA</span>
+                    <div class="md:hidden absolute top-10 bottom-10 left-[47px] w-1 bg-slate-200/80 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div class="workflow-line-vertical h-full w-full bg-gradient-to-b from-[#2563EB] via-[#06B6D4] to-[#10B981]"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-7 gap-5 md:gap-3 relative z-10">
+                        <div class="flex md:flex-col items-center md:text-center gap-4 md:gap-2.5 group">
+                            <div class="size-14 rounded-2xl glass-l1 flex items-center justify-center text-[#2563EB] shrink-0 group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-2xl">lightbulb</span></div>
+                            <div><span class="font-black text-[#102B46] dark:text-white text-xs tracking-wider block">DISCOVER</span><span class="text-[11px] text-[#64748B] dark:text-slate-400">Frame the problem</span></div>
                         </div>
-                        <!-- Step 2 -->
-                        <div class="flex flex-col items-center gap-3 group">
-                            <div class="size-16 rounded-full bg-white dark:bg-slate-900 border-4 border-slate-100 dark:border-slate-800 shadow-xl flex items-center justify-center text-indigo-500 group-hover:border-indigo-500 group-hover:scale-110 transition-all">
-                                <span class="material-symbols-outlined text-2xl">search</span>
-                            </div>
-                            <span class="font-black text-slate-700 dark:text-slate-300 text-sm tracking-wide">RESEARCH</span>
+                        <div class="flex md:flex-col items-center md:text-center gap-4 md:gap-2.5 group">
+                            <div class="size-14 rounded-2xl glass-l1 flex items-center justify-center text-indigo-500 shrink-0 group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-2xl">search</span></div>
+                            <div><span class="font-black text-[#102B46] dark:text-white text-xs tracking-wider block">RESEARCH</span><span class="text-[11px] text-[#64748B] dark:text-slate-400">Evaluate trade-offs</span></div>
                         </div>
-                        <!-- Step 3 -->
-                        <div class="flex flex-col items-center gap-3 group">
-                            <div class="size-16 rounded-full bg-white dark:bg-slate-900 border-4 border-slate-100 dark:border-slate-800 shadow-xl flex items-center justify-center text-pink-500 group-hover:border-pink-500 group-hover:scale-110 transition-all">
-                                <span class="material-symbols-outlined text-2xl">design_services</span>
-                            </div>
-                            <span class="font-black text-slate-700 dark:text-slate-300 text-sm tracking-wide">DESIGN</span>
+                        <div class="flex md:flex-col items-center md:text-center gap-4 md:gap-2.5 group">
+                            <div class="size-14 rounded-2xl glass-l1 flex items-center justify-center text-[#06B6D4] shrink-0 group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-2xl">design_services</span></div>
+                            <div><span class="font-black text-[#102B46] dark:text-white text-xs tracking-wider block">DESIGN</span><span class="text-[11px] text-[#64748B] dark:text-slate-400">Plan architecture</span></div>
                         </div>
-                        <!-- Step 4 -->
-                        <div class="flex flex-col items-center gap-3 group">
-                            <div class="size-16 rounded-full bg-white dark:bg-slate-900 border-4 border-slate-100 dark:border-slate-800 shadow-xl flex items-center justify-center text-emerald-500 group-hover:border-emerald-500 group-hover:scale-110 transition-all">
-                                <span class="material-symbols-outlined text-2xl">code</span>
-                            </div>
-                            <span class="font-black text-slate-700 dark:text-slate-300 text-sm tracking-wide">DEVELOP</span>
+                        <div class="flex md:flex-col items-center md:text-center gap-4 md:gap-2.5 group">
+                            <div class="size-14 rounded-2xl glass-l1 flex items-center justify-center text-[#10B981] shrink-0 group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-2xl">code</span></div>
+                            <div><span class="font-black text-[#102B46] dark:text-white text-xs tracking-wider block">DEVELOP</span><span class="text-[11px] text-[#64748B] dark:text-slate-400">Write clean code</span></div>
                         </div>
-                        <!-- Step 5 -->
-                        <div class="flex flex-col items-center gap-3 group">
-                            <div class="size-16 rounded-full bg-white dark:bg-slate-900 border-4 border-slate-100 dark:border-slate-800 shadow-xl flex items-center justify-center text-amber-500 group-hover:border-amber-500 group-hover:scale-110 transition-all">
-                                <span class="material-symbols-outlined text-2xl">bug_report</span>
-                            </div>
-                            <span class="font-black text-slate-700 dark:text-slate-300 text-sm tracking-wide">TEST</span>
+                        <div class="flex md:flex-col items-center md:text-center gap-4 md:gap-2.5 group">
+                            <div class="size-14 rounded-2xl glass-l1 flex items-center justify-center text-amber-500 shrink-0 group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-2xl">bug_report</span></div>
+                            <div><span class="font-black text-[#102B46] dark:text-white text-xs tracking-wider block">TEST</span><span class="text-[11px] text-[#64748B] dark:text-slate-400">Verify reliability</span></div>
                         </div>
-                        <!-- Step 6 -->
-                        <div class="flex flex-col items-center gap-3 group">
-                            <div class="size-16 rounded-full bg-white dark:bg-slate-900 border-4 border-slate-100 dark:border-slate-800 shadow-xl flex items-center justify-center text-cyan-500 group-hover:border-cyan-500 group-hover:scale-110 transition-all">
-                                <span class="material-symbols-outlined text-2xl">rocket_launch</span>
-                            </div>
-                            <span class="font-black text-slate-700 dark:text-slate-300 text-sm tracking-wide">DEPLOY</span>
+                        <div class="flex md:flex-col items-center md:text-center gap-4 md:gap-2.5 group">
+                            <div class="size-14 rounded-2xl glass-l1 flex items-center justify-center text-sky-500 shrink-0 group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-2xl">rocket_launch</span></div>
+                            <div><span class="font-black text-[#102B46] dark:text-white text-xs tracking-wider block">DEPLOY</span><span class="text-[11px] text-[#64748B] dark:text-slate-400">Ship to production</span></div>
                         </div>
-                        <!-- Step 7 -->
-                        <div class="flex flex-col items-center gap-3 group">
-                            <div class="size-16 rounded-full bg-white dark:bg-slate-900 border-4 border-slate-100 dark:border-slate-800 shadow-xl flex items-center justify-center text-purple-500 group-hover:border-purple-500 group-hover:scale-110 transition-all">
-                                <span class="material-symbols-outlined text-2xl">autorenew</span>
-                            </div>
-                            <span class="font-black text-slate-700 dark:text-slate-300 text-sm tracking-wide">ITERATE</span>
+                        <div class="flex md:flex-col items-center md:text-center gap-4 md:gap-2.5 group">
+                            <div class="size-14 rounded-2xl glass-l1 flex items-center justify-center text-violet-500 shrink-0 group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-2xl">autorenew</span></div>
+                            <div><span class="font-black text-[#102B46] dark:text-white text-xs tracking-wider block">IMPROVE</span><span class="text-[11px] text-[#64748B] dark:text-slate-400">Refine &amp; iterate</span></div>
                         </div>
                     </div>
                 </div>
@@ -298,48 +328,49 @@
         </section>
 
         <!-- 6. WHAT SETS ME APART -->
-        <section class="reveal mt-24">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto items-center">
-                <div class="flex flex-col gap-8">
-                    <div class="flex flex-col gap-3">
-                        <h2 class="text-3xl font-black tracking-tight text-slate-900 dark:text-white">What Sets Me Apart</h2>
-                        <div class="h-1.5 w-16 bg-primary rounded-full"></div>
+        <section id="about-apart" class="reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                <div class="flex flex-col gap-6">
+                    <div class="flex flex-col gap-2.5">
+                        <h2 class="text-3xl font-black tracking-tight text-[#102B46] dark:text-white">What Sets Me Apart</h2>
+                        <div class="h-1.5 w-16 bg-gradient-to-r from-[#2563EB] to-[#06B6D4] rounded-full"></div>
                     </div>
-                    
-                    <ul class="space-y-4">
-                        <li class="flex items-start gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-primary/50 transition-all">
-                            <div class="size-6 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-md"><span class="material-symbols-outlined text-[16px] font-bold">check</span></div>
-                            <span class="text-slate-700 dark:text-slate-300 font-medium">I don't just build websites. I design complete software systems.</span>
+
+                    <ul class="space-y-3.5">
+                        <li class="flex items-start gap-3.5 p-4 rounded-2xl glass-l2">
+                            <div class="size-6 rounded-full bg-[#10B981] text-white flex items-center justify-center shrink-0 mt-0.5"><span class="material-symbols-outlined text-[15px] font-bold">check</span></div>
+                            <span class="text-[#17243A] dark:text-slate-200 font-medium text-sm sm:text-base">I don't just build websites. I design complete software systems.</span>
                         </li>
-                        <li class="flex items-start gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-primary/50 transition-all">
-                            <div class="size-6 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-md"><span class="material-symbols-outlined text-[16px] font-bold">check</span></div>
-                            <span class="text-slate-700 dark:text-slate-300 font-medium">I combine AI capabilities with robust Full Stack Engineering.</span>
+                        <li class="flex items-start gap-3.5 p-4 rounded-2xl glass-l2">
+                            <div class="size-6 rounded-full bg-[#10B981] text-white flex items-center justify-center shrink-0 mt-0.5"><span class="material-symbols-outlined text-[15px] font-bold">check</span></div>
+                            <span class="text-[#17243A] dark:text-slate-200 font-medium text-sm sm:text-base">I combine AI capabilities with robust Full Stack Engineering.</span>
                         </li>
-                        <li class="flex items-start gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-primary/50 transition-all">
-                            <div class="size-6 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-md"><span class="material-symbols-outlined text-[16px] font-bold">check</span></div>
-                            <span class="text-slate-700 dark:text-slate-300 font-medium">I value clean code, documentation, and maintainable architecture.</span>
+                        <li class="flex items-start gap-3.5 p-4 rounded-2xl glass-l2">
+                            <div class="size-6 rounded-full bg-[#10B981] text-white flex items-center justify-center shrink-0 mt-0.5"><span class="material-symbols-outlined text-[15px] font-bold">check</span></div>
+                            <span class="text-[#17243A] dark:text-slate-200 font-medium text-sm sm:text-base">I value clean code, documentation, and maintainable architecture.</span>
                         </li>
-                        <li class="flex items-start gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-primary/50 transition-all">
-                            <div class="size-6 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-md"><span class="material-symbols-outlined text-[16px] font-bold">check</span></div>
-                            <span class="text-slate-700 dark:text-slate-300 font-medium">I thrive on solving complex problems that require analytical depth.</span>
+                        <li class="flex items-start gap-3.5 p-4 rounded-2xl glass-l2">
+                            <div class="size-6 rounded-full bg-[#10B981] text-white flex items-center justify-center shrink-0 mt-0.5"><span class="material-symbols-outlined text-[15px] font-bold">check</span></div>
+                            <span class="text-[#17243A] dark:text-slate-200 font-medium text-sm sm:text-base">I thrive on solving complex problems that require analytical depth.</span>
                         </li>
-                        <li class="flex items-start gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-primary/50 transition-all">
-                            <div class="size-6 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-md"><span class="material-symbols-outlined text-[16px] font-bold">check</span></div>
-                            <span class="text-slate-700 dark:text-slate-300 font-medium">I believe good software must be scalable, not just functional.</span>
+                        <li class="flex items-start gap-3.5 p-4 rounded-2xl glass-l2">
+                            <div class="size-6 rounded-full bg-[#10B981] text-white flex items-center justify-center shrink-0 mt-0.5"><span class="material-symbols-outlined text-[15px] font-bold">check</span></div>
+                            <span class="text-[#17243A] dark:text-slate-200 font-medium text-sm sm:text-base">I believe good software must be scalable, not just functional.</span>
                         </li>
                     </ul>
                 </div>
+
                 <div class="relative">
-                    <div class="absolute inset-0 bg-gradient-to-br from-primary to-indigo-600 rounded-[3rem] -rotate-3 scale-105 opacity-20 dark:opacity-40 blur-xl"></div>
-                    <div class="bg-slate-900 border border-slate-800 rounded-[3rem] p-10 relative z-10 shadow-2xl">
-                        <div class="flex flex-col items-center text-center gap-6">
-                            <div class="size-16 bg-white/10 rounded-full flex items-center justify-center">
-                                <span class="material-symbols-outlined text-3xl text-primary">format_quote</span>
+                    <div class="absolute inset-0 bg-gradient-to-br from-[#2563EB]/25 to-[#06B6D4]/25 rounded-[2.5rem] blur-2xl"></div>
+                    <div class="bg-gradient-to-br from-[#071729] to-[#102B46] glass-l3-dark rounded-[2.5rem] p-8 sm:p-10 relative z-10">
+                        <div class="flex flex-col items-center text-center gap-5">
+                            <div class="size-14 bg-white/10 border border-cyan-400/30 rounded-full flex items-center justify-center">
+                                <span class="material-symbols-outlined text-3xl text-[#06B6D4]">format_quote</span>
                             </div>
                             <p class="text-xl md:text-2xl font-black text-white leading-relaxed">
                                 "Technology should solve problems, not create complexity."
                             </p>
-                            <p class="text-slate-400 font-medium leading-relaxed">
+                            <p class="text-slate-300 font-medium leading-relaxed text-sm sm:text-base">
                                 I believe great software is built through simplicity, clean architecture, continuous learning, and empathy for users.
                             </p>
                         </div>
@@ -348,112 +379,153 @@
             </div>
         </section>
 
-        <!-- 7. BEYOND CODING -->
-        <section class="reveal mt-24">
-            <div class="flex flex-col gap-10">
-                <div class="flex flex-col gap-3 items-center text-center">
-                    <h2 class="text-3xl font-black tracking-tight text-slate-900 dark:text-white">When I'm Not Coding</h2>
-                    <div class="h-1.5 w-16 bg-secondary rounded-full"></div>
+        <!-- 7. WHEN I'M NOT CODING -->
+        <section id="about-interests" class="reveal">
+            <div class="flex flex-col gap-8">
+                <div class="flex flex-col gap-2.5 items-center text-center">
+                    <h2 class="text-3xl font-black tracking-tight text-[#102B46] dark:text-white">When I'm Not Coding</h2>
+                    <div class="h-1.5 w-16 bg-gradient-to-r from-[#2563EB] to-[#10B981] rounded-full"></div>
                 </div>
-                
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-5xl mx-auto w-full">
-                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-4 hover:border-blue-500/50 hover:shadow-lg transition-all group hover:-translate-y-1">
-                        <div class="size-12 rounded-xl bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform"><span class="material-symbols-outlined">menu_book</span></div>
-                        <span class="font-bold text-slate-700 dark:text-slate-300">Reading Research</span>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 w-full">
+                    <div class="about-tilt-card p-6 rounded-2xl glass-l2 flex items-start gap-4">
+                        <div class="size-11 rounded-xl bg-blue-500/10 text-[#2563EB] flex items-center justify-center shrink-0"><span class="material-symbols-outlined">menu_book</span></div>
+                        <div><h3 class="font-bold text-[#102B46] dark:text-white text-sm">Reading Research</h3><p class="text-xs text-[#64748B] dark:text-slate-400 mt-1">Studying engineering papers and systems case studies.</p></div>
                     </div>
-                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-4 hover:border-emerald-500/50 hover:shadow-lg transition-all group hover:-translate-y-1">
-                        <div class="size-12 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform"><span class="material-symbols-outlined">explore</span></div>
-                        <span class="font-bold text-slate-700 dark:text-slate-300">Exploring New Tech</span>
+                    <div class="about-tilt-card p-6 rounded-2xl glass-l2 flex items-start gap-4">
+                        <div class="size-11 rounded-xl bg-emerald-500/10 text-[#10B981] flex items-center justify-center shrink-0"><span class="material-symbols-outlined">explore</span></div>
+                        <div><h3 class="font-bold text-[#102B46] dark:text-white text-sm">Exploring New Technologies</h3><p class="text-xs text-[#64748B] dark:text-slate-400 mt-1">Testing modern frameworks, tooling, and cloud primitives.</p></div>
                     </div>
-                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-4 hover:border-amber-500/50 hover:shadow-lg transition-all group hover:-translate-y-1">
-                        <div class="size-12 rounded-xl bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform"><span class="material-symbols-outlined">emoji_events</span></div>
-                        <span class="font-bold text-slate-700 dark:text-slate-300">Hackathons &amp; Events</span>
+                    <div class="about-tilt-card p-6 rounded-2xl glass-l2 flex items-start gap-4">
+                        <div class="size-11 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0"><span class="material-symbols-outlined">emoji_events</span></div>
+                        <div><h3 class="font-bold text-[#102B46] dark:text-white text-sm">Hackathons &amp; Events</h3><p class="text-xs text-[#64748B] dark:text-slate-400 mt-1">Collaborating under tight sprints to ship prototypes.</p></div>
                     </div>
-                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-4 hover:border-purple-500/50 hover:shadow-lg transition-all group hover:-translate-y-1">
-                        <div class="size-12 rounded-xl bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform"><span class="material-symbols-outlined">tips_and_updates</span></div>
-                        <span class="font-bold text-slate-700 dark:text-slate-300">Designing Products</span>
+                    <div class="about-tilt-card p-6 rounded-2xl glass-l2 flex items-start gap-4">
+                        <div class="size-11 rounded-xl bg-violet-500/10 text-violet-500 flex items-center justify-center shrink-0"><span class="material-symbols-outlined">tips_and_updates</span></div>
+                        <div><h3 class="font-bold text-[#102B46] dark:text-white text-sm">Designing Products</h3><p class="text-xs text-[#64748B] dark:text-slate-400 mt-1">Refining user flows, interface clarity, and ergonomics.</p></div>
                     </div>
-                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-4 hover:border-orange-500/50 hover:shadow-lg transition-all group hover:-translate-y-1">
-                        <div class="size-12 rounded-xl bg-orange-50 dark:bg-orange-900/20 text-orange-600 dark:text-orange-400 flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform"><span class="material-symbols-outlined">local_cafe</span></div>
-                        <span class="font-bold text-slate-700 dark:text-slate-300">Learning Architecture</span>
+                    <div class="about-tilt-card p-6 rounded-2xl glass-l2 flex items-start gap-4">
+                        <div class="size-11 rounded-xl bg-cyan-500/10 text-[#06B6D4] flex items-center justify-center shrink-0"><span class="material-symbols-outlined">hub</span></div>
+                        <div><h3 class="font-bold text-[#102B46] dark:text-white text-sm">Learning Architecture</h3><p class="text-xs text-[#64748B] dark:text-slate-400 mt-1">Deepening system design and scalability patterns.</p></div>
                     </div>
-                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center gap-4 hover:border-pink-500/50 hover:shadow-lg transition-all group hover:-translate-y-1">
-                        <div class="size-12 rounded-xl bg-pink-50 dark:bg-pink-900/20 text-pink-600 dark:text-pink-400 flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform"><span class="material-symbols-outlined">diversity_3</span></div>
-                        <span class="font-bold text-slate-700 dark:text-slate-300">Mentoring Peers</span>
+                    <div class="about-tilt-card p-6 rounded-2xl glass-l2 flex items-start gap-4">
+                        <div class="size-11 rounded-xl bg-pink-500/10 text-pink-500 flex items-center justify-center shrink-0"><span class="material-symbols-outlined">diversity_3</span></div>
+                        <div><h3 class="font-bold text-[#102B46] dark:text-white text-sm">Mentoring Peers</h3><p class="text-xs text-[#64748B] dark:text-slate-400 mt-1">Sharing practical software workflows and debugging tips.</p></div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 8. LEARNING ROADMAP -->
-        <section class="reveal mt-24">
-            <div class="max-w-5xl mx-auto p-10 md:p-14 rounded-[3rem] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 relative overflow-hidden shadow-xl">
-                <div class="absolute -left-20 -bottom-20 w-64 h-64 bg-primary/5 rounded-full blur-[80px]"></div>
-                <div class="flex flex-col md:flex-row gap-12 relative z-10">
-                    <div class="md:w-[35%] flex flex-col gap-4">
-                        <div class="inline-flex items-center justify-center size-14 rounded-2xl bg-gradient-to-br from-primary to-indigo-600 text-white shadow-lg shadow-primary/30 mb-2">
-                            <span class="material-symbols-outlined text-3xl">trending_up</span>
+        <!-- 8. CURRENTLY LEARNING -->
+        <section id="about-learning" class="reveal">
+            <div class="w-full p-8 md:p-12 rounded-[2.5rem] glass-l2 relative overflow-hidden">
+                <div class="flex flex-col md:flex-row gap-10 relative z-10 items-start md:items-center">
+                    <div class="md:w-[38%] flex flex-col gap-3">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-l1 w-fit text-[10.5px] font-black uppercase tracking-widest text-[#10B981]">
+                            <span class="size-2 rounded-full bg-[#10B981] animate-pulse"></span>
+                            <span>Active Exploration</span>
                         </div>
-                        <h3 class="text-3xl font-black text-slate-900 dark:text-white leading-tight">Currently Learning</h3>
-                        <p class="text-slate-600 dark:text-slate-400 font-medium text-base">Always expanding my knowledge base to stay ahead of the curve and build better systems.</p>
+                        <h3 class="text-3xl font-black text-[#102B46] dark:text-white leading-tight">Currently Learning</h3>
+                        <p class="text-[#64748B] dark:text-slate-300 font-medium text-sm sm:text-base leading-relaxed">
+                            Always expanding my knowledge base to stay ahead of the curve and build more resilient systems.
+                        </p>
                     </div>
-                    <div class="md:w-[65%] flex flex-col gap-6 justify-center">
-                        <div>
-                            <div class="flex justify-between text-sm font-bold mb-2"><span class="text-slate-700 dark:text-slate-300">Agentic AI &amp; LLMs</span></div>
-                            <div class="h-2.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full animate-[shimmer_2s_infinite]" style="width: 85%"></div></div>
+                    <div class="md:w-[62%] grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+                        <div class="p-4 rounded-2xl glass-l1 flex items-center gap-3">
+                            <span class="material-symbols-outlined text-[#2563EB]">smart_toy</span>
+                            <span class="text-sm font-bold text-[#17243A] dark:text-slate-200">Agentic AI &amp; LLMs</span>
                         </div>
-                        <div>
-                            <div class="flex justify-between text-sm font-bold mb-2"><span class="text-slate-700 dark:text-slate-300">RAG Systems Architecture</span></div>
-                            <div class="h-2.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full animate-[shimmer_2.5s_infinite]" style="width: 75%"></div></div>
+                        <div class="p-4 rounded-2xl glass-l1 flex items-center gap-3">
+                            <span class="material-symbols-outlined text-[#06B6D4]">account_tree</span>
+                            <span class="text-sm font-bold text-[#17243A] dark:text-slate-200">RAG Systems Architecture</span>
                         </div>
-                        <div>
-                            <div class="flex justify-between text-sm font-bold mb-2"><span class="text-slate-700 dark:text-slate-300">Distributed Cloud Systems</span></div>
-                            <div class="h-2.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full animate-[shimmer_3s_infinite]" style="width: 65%"></div></div>
+                        <div class="p-4 rounded-2xl glass-l1 flex items-center gap-3">
+                            <span class="material-symbols-outlined text-[#10B981]">cloud_sync</span>
+                            <span class="text-sm font-bold text-[#17243A] dark:text-slate-200">Distributed Cloud Systems</span>
                         </div>
-                        <div>
-                            <div class="flex justify-between text-sm font-bold mb-2"><span class="text-slate-700 dark:text-slate-300">Advanced MLOps</span></div>
-                            <div class="h-2.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full animate-[shimmer_2.2s_infinite]" style="width: 70%"></div></div>
+                        <div class="p-4 rounded-2xl glass-l1 flex items-center gap-3">
+                            <span class="material-symbols-outlined text-violet-500">precision_manufacturing</span>
+                            <span class="text-sm font-bold text-[#17243A] dark:text-slate-200">Advanced MLOps</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 9. MY NORTH STAR -->
-        <section class="reveal mt-32 mb-16 relative">
-            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[150%] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent pointer-events-none -z-10"></div>
-            
-            <div class="max-w-4xl mx-auto text-center flex flex-col items-center gap-8 px-4">
-                <span class="material-symbols-outlined text-5xl text-primary animate-pulse-slow drop-shadow-[0_0_15px_rgba(37,99,235,0.5)]">magic_button</span>
-                <h2 class="text-3xl md:text-5xl font-black text-slate-900 dark:text-white leading-[1.3] tracking-tight">
-                    "My goal isn't just to become a software engineer. <br/><br/>
-                    It's to build <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-cyan-500">intelligent systems</span> that improve how people live, learn, and work."
+        <!-- 9. ENGINEERING PRINCIPLES -->
+        <section id="about-principles" class="reveal">
+            <div class="flex flex-col gap-8">
+                <div class="flex flex-col gap-2.5 items-center text-center">
+                    <h2 class="text-3xl font-black tracking-tight text-[#102B46] dark:text-white" data-true-focus>Principles Behind My Engineering</h2>
+                    <div class="h-1.5 w-16 bg-gradient-to-r from-[#2563EB] to-[#06B6D4] rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <article class="relative p-6 rounded-3xl glass-l2 flex flex-col gap-3 overflow-hidden">
+                        <span class="principle-bg-num" aria-hidden="true">01</span>
+                        <div class="size-10 rounded-xl bg-blue-500/10 text-[#2563EB] flex items-center justify-center"><span class="material-symbols-outlined">target</span></div>
+                        <h3 class="text-base font-black text-[#102B46] dark:text-white">Build With Purpose</h3>
+                        <p class="text-xs sm:text-sm text-[#64748B] dark:text-slate-300 leading-relaxed">Every implementation should solve a meaningful problem.</p>
+                    </article>
+                    <article class="relative p-6 rounded-3xl glass-l2 flex flex-col gap-3 overflow-hidden">
+                        <span class="principle-bg-num" aria-hidden="true">02</span>
+                        <div class="size-10 rounded-xl bg-cyan-500/10 text-[#06B6D4] flex items-center justify-center"><span class="material-symbols-outlined">verified_user</span></div>
+                        <h3 class="text-base font-black text-[#102B46] dark:text-white">Engineer For Reliability</h3>
+                        <p class="text-xs sm:text-sm text-[#64748B] dark:text-slate-300 leading-relaxed">Prioritize maintainability, reliability and thoughtful architecture.</p>
+                    </article>
+                    <article class="relative p-6 rounded-3xl glass-l2 flex flex-col gap-3 overflow-hidden">
+                        <span class="principle-bg-num" aria-hidden="true">03</span>
+                        <div class="size-10 rounded-xl bg-emerald-500/10 text-[#10B981] flex items-center justify-center"><span class="material-symbols-outlined">terminal</span></div>
+                        <h3 class="text-base font-black text-[#102B46] dark:text-white">Learn Through Implementation</h3>
+                        <p class="text-xs sm:text-sm text-[#64748B] dark:text-slate-300 leading-relaxed">Translate technical knowledge into working applications.</p>
+                    </article>
+                    <article class="relative p-6 rounded-3xl glass-l2 flex flex-col gap-3 overflow-hidden">
+                        <span class="principle-bg-num" aria-hidden="true">04</span>
+                        <div class="size-10 rounded-xl bg-violet-500/10 text-violet-500 flex items-center justify-center"><span class="material-symbols-outlined">cycle</span></div>
+                        <h3 class="text-base font-black text-[#102B46] dark:text-white">Improve Continuously</h3>
+                        <p class="text-xs sm:text-sm text-[#64748B] dark:text-slate-300 leading-relaxed">Treat feedback, testing and iteration as part of engineering.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. SIGNATURE QUOTE SECTION -->
+        <section id="about-quote" class="reveal relative py-6">
+            <div class="max-w-4xl mx-auto text-center flex flex-col items-center gap-7 px-4">
+                <span class="material-symbols-outlined text-5xl text-[#2563EB]">magic_button</span>
+                <h2 class="text-3xl md:text-5xl font-black text-[#102B46] dark:text-white leading-[1.25] tracking-tight" data-text-pressure>
+                    "My goal isn't just to become a software engineer. <br class="hidden sm:block"/>
+                    It's to build <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#06B6D4]">intelligent systems</span> that improve how people live, learn, and work."
                 </h2>
-                
-                <div class="flex flex-wrap justify-center items-center gap-4 mt-8">
-                    <button onclick="window.location.href='contact.html'" class="px-8 py-4 rounded-xl bg-primary text-white font-black tracking-wide hover:bg-blue-700 hover:scale-105 transition-all shadow-xl shadow-primary/25">Get In Touch</button>
-                    <button onclick="window.location.href='resume.html'" class="px-8 py-4 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800 font-black tracking-wide hover:bg-slate-50 dark:hover:bg-slate-800 hover:-translate-y-1 transition-all shadow-sm">View Resume</button>
+                <div class="flex flex-wrap justify-center items-center gap-4">
+                    <a href="contact.html" class="px-8 py-4 rounded-xl bg-[#2563EB] text-white font-black tracking-wide hover:bg-blue-700 hover:-translate-y-0.5 transition-all shadow-xl shadow-blue-600/25">Get In Touch</a>
+                    <a href="resume.html" class="px-8 py-4 rounded-xl glass-l2 text-[#102B46] dark:text-white font-black tracking-wide">View Resume</a>
                 </div>
             </div>
         </section>
 
-        <!-- Live GitHub Activity & Tech Stack Breakdown Widget -->
-        <section class="reveal mt-24 max-w-5xl mx-auto w-full">
-            <div class="flex flex-col gap-3 items-center text-center mb-10">
-                <span class="text-sm font-black uppercase tracking-widest text-primary flex items-center gap-2">
-                    <span class="material-symbols-outlined text-[18px]">equalizer</span> Real-Time Analytics
-                </span>
-                <h2 class="text-3xl font-black tracking-tight text-slate-900 dark:text-white">
-                    GitHub <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-cyan-500">Activity & Stack</span> Breakdown
-                </h2>
-                <p class="max-w-md text-slate-500 dark:text-slate-400 text-sm">
-                    Live metrics synced directly from my GitHub repositories.
-                </p>
-            </div>
-            <div id="github-activity-widget" class="w-full">
-                <div class="flex flex-col items-center justify-center py-12 text-slate-400">
-                    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mb-3"></div>
-                    <p class="font-mono text-xs tracking-widest uppercase font-bold animate-pulse">Syncing GitHub Repositories...</p>
+        <!-- 11. LIVE GITHUB ACTIVITY & TECH STACK BREAKDOWN -->
+        <section class="reveal w-full">
+            <div class="p-6 sm:p-8 rounded-[2rem] glass-l2">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="text-xs font-black uppercase tracking-widest text-[#2563EB] dark:text-cyan-400 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-[18px]">equalizer</span> Real-Time Analytics
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-[#102B46] dark:text-white mt-1">
+                            GitHub <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2563EB] to-[#06B6D4]">Activity &amp; Stack</span> Breakdown
+                        </h2>
+                    </div>
+                    <a href="https://github.com/YashwanthNavari" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl glass-l1 text-xs font-bold text-[#102B46] dark:text-white hover:border-[#2563EB] w-fit">
+                        <span>View GitHub Profile</span>
+                        <span class="material-symbols-outlined text-sm">arrow_outward</span>
+                    </a>
+                </div>
+                <div id="github-activity-widget" class="w-full">
+                    <div class="flex flex-col items-center justify-center py-12 text-slate-400">
+                        <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mb-3"></div>
+                        <p class="font-mono text-xs tracking-widest uppercase font-bold animate-pulse">Syncing GitHub Repositories...</p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -624,6 +696,7 @@
     <script type="module" src="js/lanyard-react-mount.js"></script>
     <script src="js/lazy-loader.js" defer></script>
     <script src="js/motion-system.js" defer></script>
+    <script src="js/about-signature.js" defer></script>
 </body>
 
 </html>
