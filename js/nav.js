@@ -273,10 +273,21 @@ document.addEventListener("DOMContentLoaded", () => {
     // 5. Inject the new navigation bar into the body
     document.body.insertAdjacentHTML("afterbegin", navHTML);
 
-    // Add top clearance to <main> (not <body>) so page backgrounds extend seamlessly to y=0 behind the floating navbar
-    const mainTarget = document.querySelector('main') || Array.from(document.body.children).find((el) => el.id !== 'main-nav-container' && el.id !== 'mobile-menu' && el.id !== 'cinematic-transition-overlay' && el.id !== 'toast-container' && el.tagName !== 'SCRIPT');
-    if (mainTarget) {
-        mainTarget.classList.add("pt-16", "sm:pt-20", "md:pt-24");
+    // Reserve exact navbar clearance right before <main> without padding <body> or colliding with <main>'s py-* classes
+    const mainEl = document.querySelector('main');
+    if (mainEl && mainEl.parentNode) {
+        if (!document.getElementById('nav-spacer')) {
+            const spacer = document.createElement('div');
+            spacer.id = 'nav-spacer';
+            spacer.setAttribute('aria-hidden', 'true');
+            spacer.className = 'h-16 sm:h-20 md:h-24 w-full shrink-0 pointer-events-none';
+            mainEl.parentNode.insertBefore(spacer, mainEl);
+        }
+    } else {
+        const fallbackTarget = Array.from(document.body.children).find((el) => el.id !== 'main-nav-container' && el.id !== 'mobile-menu' && el.id !== 'cinematic-transition-overlay' && el.id !== 'toast-container' && el.tagName !== 'SCRIPT');
+        if (fallbackTarget) {
+            fallbackTarget.classList.add("pt-16", "sm:pt-20", "md:pt-24");
+        }
     }
 
     // 6. Scroll-state glass refinement (without changing navbar dimensions)
