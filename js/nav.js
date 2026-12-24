@@ -273,8 +273,11 @@ document.addEventListener("DOMContentLoaded", () => {
     // 5. Inject the new navigation bar into the body
     document.body.insertAdjacentHTML("afterbegin", navHTML);
 
-    // Add padding to body to account for fixed header
-    document.body.classList.add("pt-16", "sm:pt-20", "md:pt-24");
+    // Add top clearance to <main> (not <body>) so page backgrounds extend seamlessly to y=0 behind the floating navbar
+    const mainTarget = document.querySelector('main') || Array.from(document.body.children).find((el) => el.id !== 'main-nav-container' && el.id !== 'mobile-menu' && el.id !== 'cinematic-transition-overlay' && el.id !== 'toast-container' && el.tagName !== 'SCRIPT');
+    if (mainTarget) {
+        mainTarget.classList.add("pt-16", "sm:pt-20", "md:pt-24");
+    }
 
     // 6. Scroll-state glass refinement (without changing navbar dimensions)
     const headerEl = document.getElementById('main-nav-header');

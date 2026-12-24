@@ -485,23 +485,7 @@ body {
     border-radius: 40% 60% 70% 30% / 40% 70% 30% 60%;
 }
 
-/* ?? 30. NAV GLASSMORPHISM & REFERENCE 2 GRADIENT UPGRADE ?? */
-#main-nav-header {
-    background: linear-gradient(100deg, #F0F6FF 0%, #E8F0FF 50%, #E1EAFE 100%) !important;
-    backdrop-filter: blur(16px) saturate(140%) !important;
-    -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.85) !important;
-    box-shadow: 0 10px 30px -4px rgba(180, 205, 245, 0.25), 0 4px 12px rgba(0, 0, 0, 0.03) !important;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-#main-nav-header.scrolled {
-    box-shadow: 0 14px 36px -4px rgba(160, 195, 240, 0.35), 0 6px 16px rgba(0, 0, 0, 0.05) !important;
-}
-.dark #main-nav-header {
-    background: linear-gradient(100deg, #F0F6FF 0%, #E8F0FF 50%, #E1EAFE 100%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.9) !important;
-    box-shadow: 0 12px 36px -4px rgba(0, 0, 0, 0.35), 0 0 20px rgba(180, 210, 255, 0.2) !important;
-}
+/* Nav glassmorphism is managed by css/liquid-glass-nav.css */
 
 /* ?? REFERENCE 1: LET'S CONNECT CURVED BUTTON (LOCKED DIMENSIONS) ?? */
 .lets-connect-btn,
