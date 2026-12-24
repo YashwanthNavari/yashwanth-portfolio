@@ -1,0 +1,208 @@
+/* ==========================================================================
+   GLOBAL GLASS SURFACE SYSTEM & COORDINATED TEXT ANIMATIONS
+   ========================================================================== */
+
+:root {
+    --motion-heading: 800ms;
+    --motion-paragraph: 600ms;
+    --motion-card: 680ms;
+    --motion-hover: 320ms;
+    --motion-focus: 520ms;
+    --motion-icon: 280ms;
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --------------------------------------------------------------------------
+   1. Three-Tier Glass Surface System
+   -------------------------------------------------------------------------- */
+.glass-l1 {
+    background: rgba(255, 255, 255, 0.58);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow: 0 8px 24px rgba(30, 60, 100, 0.045);
+    transition:
+        transform var(--motion-hover) var(--ease-smooth),
+        border-color var(--motion-hover) ease,
+        box-shadow var(--motion-hover) ease;
+}
+
+.dark .glass-l1 {
+    background: rgba(15, 23, 42, 0.58);
+    border-color: rgba(148, 163, 184, 0.2);
+    box-shadow: 0 8px 24px rgba(2, 6, 23, 0.35);
+}
+
+.glass-l2 {
+    position: relative;
+    background: rgba(255, 255, 255, 0.68);
+    backdrop-filter: blur(22px) saturate(155%);
+    -webkit-backdrop-filter: blur(22px) saturate(155%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+        0 16px 48px rgba(30, 60, 100, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.94);
+    transition:
+        transform var(--motion-hover) var(--ease-smooth),
+        border-color var(--motion-hover) ease,
+        box-shadow var(--motion-hover) ease;
+}
+
+.dark .glass-l2 {
+    background: rgba(15, 23, 42, 0.74);
+    border-color: rgba(148, 163, 184, 0.22);
+    box-shadow:
+        0 18px 48px rgba(2, 6, 23, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-l3 {
+    position: relative;
+    background: rgba(255, 255, 255, 0.74);
+    backdrop-filter: blur(26px) saturate(165%);
+    -webkit-backdrop-filter: blur(26px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+        0 24px 64px rgba(15, 23, 42, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    transition:
+        transform var(--motion-hover) var(--ease-smooth),
+        border-color var(--motion-hover) ease,
+        box-shadow var(--motion-hover) ease;
+}
+
+.dark .glass-l3,
+.glass-l3-dark {
+    background: rgba(15, 23, 42, 0.68);
+    backdrop-filter: blur(26px) saturate(160%);
+    -webkit-backdrop-filter: blur(26px) saturate(160%);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    box-shadow:
+        0 24px 64px rgba(2, 6, 23, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .glass-l2:hover {
+        transform: translateY(-3px);
+        border-color: rgba(59, 130, 246, 0.35);
+        box-shadow:
+            0 22px 54px rgba(37, 99, 235, 0.11),
+            inset 0 1px 0 rgba(255, 255, 255, 0.98);
+    }
+
+    .dark .glass-l2:hover {
+        border-color: rgba(56, 189, 248, 0.38);
+        box-shadow:
+            0 22px 54px rgba(2, 6, 23, 0.62),
+            inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   2. Text Type — Typewriter Effect
+   -------------------------------------------------------------------------- */
+.text-type-wrap {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.4em;
+}
+
+.text-type-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.05em;
+    margin-left: 3px;
+    background: currentColor;
+    vertical-align: -0.1em;
+    animation: textTypeBlink 0.95s steps(2, start) infinite;
+}
+
+@keyframes textTypeBlink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   3. True Focus — Sequential Word Focus
+   -------------------------------------------------------------------------- */
+.true-focus-word {
+    display: inline-block;
+    filter: blur(4px);
+    opacity: 0.42;
+    transform: translateY(4px);
+    transition:
+        filter var(--motion-focus) var(--ease-smooth),
+        opacity var(--motion-focus) ease,
+        transform var(--motion-focus) var(--ease-smooth);
+    will-change: filter, opacity, transform;
+}
+
+.true-focus-word.is-focused {
+    filter: blur(0);
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   4. Text Pressure — Desktop Pointer-Responsive Typography
+   -------------------------------------------------------------------------- */
+.tp-char {
+    display: inline-block;
+    transition: transform 220ms var(--ease-smooth), opacity 220ms ease;
+    transform-origin: center bottom;
+}
+
+/* --------------------------------------------------------------------------
+   5. Curved SVG Text Loop Separator
+   -------------------------------------------------------------------------- */
+.svg-text-loop-band {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    user-select: none;
+    pointer-events: none;
+}
+
+.svg-text-loop-band svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+/* --------------------------------------------------------------------------
+   6. Smooth Section Transition Bands
+   -------------------------------------------------------------------------- */
+.section-transition-light-to-dark {
+    background: linear-gradient(180deg, rgba(248, 250, 252, 0) 0%, rgba(15, 23, 42, 0.06) 100%);
+}
+
+.dark .section-transition-light-to-dark {
+    background: linear-gradient(180deg, rgba(2, 6, 23, 0) 0%, rgba(2, 6, 23, 0.7) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .text-type-cursor {
+        animation: none !important;
+        opacity: 0.6;
+    }
+
+    .true-focus-word {
+        filter: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .tp-char {
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .glass-l1,
+    .glass-l2,
+    .glass-l3 {
+        transition: none !important;
+    }
+}
